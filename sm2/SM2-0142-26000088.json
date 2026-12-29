@@ -1,12 +1,12 @@
 {
  "docNo": "SM2-0142-26000088",
  "send": {
-  "at": "2026-12-29T16:20:53+00:00",
-  "nonce": "6643307E7010",
+  "at": "2026-12-29T16:26:30+00:00",
+  "nonce": "1367A47F1594",
   "http": 200,
   "request": {
-   "messageId": "81D89F5DC726E12F96D6DBD0696C7EEF",
-   "posTerminal": "KJ-1",
+   "messageId": "1EB73E09C314D98FF87CE09973672E47",
+   "posTerminal": "SM2-1",
    "channel": "External",
    "data": [
     {
@@ -462,18 +462,18 @@
   },
   "response": {
    "response": {
-    "requestStreamConnectionTime": 1798561253834,
-    "responseDataSentTime": 1798561253842,
-    "requestDataLoadedTime": 1798561253842,
+    "requestStreamConnectionTime": 1798561590442,
+    "responseDataSentTime": 1798561590448,
+    "requestDataLoadedTime": 1798561590448,
     "status": -1,
     "error": {
-     "message": "Physical Touchpoints cannot be targeted by the External Order Loader.",
+     "message": "Value TVA normale does not resolve to an instance of FinancialMgmtTaxRate",
      "messageType": "Error",
      "title": ""
     },
     "totalRows": 0
    }
   },
-  "runId": "52562459485"
+  "runId": "52563490940"
  }
 }
