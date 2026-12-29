@@ -1,0 +1,11 @@
+{
+ "at": "2026-12-29T16:19:26+00:00",
+ "nonce": "C13917E4AB64",
+ "http": 200,
+ "url": "/ws/org.openbravo.api.ExportService/Order/byDocumentNo?documentNo=PING-SM2&_pageSize=1",
+ "response": {
+  "data": [],
+  "links": null
+ },
+ "runId": "52562178726"
+}
