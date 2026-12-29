@@ -1,0 +1,54 @@
+name: SM2 démo -> Openbravo
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "send | watch | ping"
+        required: true
+        default: ping
+      docno:
+        description: "N° de commande SM2 (documentNo)"
+        required: true
+        default: _ping
+      payload:
+        description: "Requête External Order Loader (JSON), pour action=send"
+        required: false
+        default: ""
+      minutes:
+        description: "Durée du suivi des règlements"
+        required: false
+        default: "20"
+      nonce:
+        description: "Identifiant d'appel (fourni par le site)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sm2-${{ inputs.docno }}
+  cancel-in-progress: true
+
+jobs:
+  bridge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: sm2_bridge.py
+          sparse-checkout-cone-mode: false
+      - name: Appel des API Openbravo
+        env:
+          OB_URL: ${{ secrets.OB_URL }}
+          OB_USER: ${{ secrets.OB_USER }}
+          OB_PASSWORD: ${{ secrets.OB_PASSWORD }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ACTION: ${{ inputs.action }}
+          DOCNO: ${{ inputs.docno }}
+          PAYLOAD: ${{ inputs.payload }}
+          MINUTES: ${{ inputs.minutes }}
+          NONCE: ${{ inputs.nonce }}
+        run: python3 sm2_bridge.py
