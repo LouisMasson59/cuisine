@@ -324,13 +324,20 @@ table.dt code{font-size:11px;color:#475569}
         <fieldset><legend>Mode de connexion</legend>
           <div class="grid3">
             <label class="f">Mode<select data-s="mode">
-              <option value="direct">API Openbravo (Basic Auth)</option>
+              <option value="github">API Openbravo via GitHub Actions (recommandé)</option>
+              <option value="direct">API Openbravo en direct depuis le navigateur</option>
               <option value="sim">Simulation (aucun appel réseau)</option></select></label>
-            <label class="f" style="grid-column:span 2">URL Openbravo (avec le contexte)<input data-s="base" placeholder="https://serveur/openbravo"></label>
-            <label class="f">Utilisateur<input data-s="user" autocomplete="off"></label>
-            <label class="f">Mot de passe<input data-s="pwd" type="password" autocomplete="new-password"></label>
+            <label class="f" data-m="github">Dépôt GitHub (compte/dépôt)<input data-s="repo" placeholder="louis-masson/sm2-demo"></label>
+            <label class="f" data-m="github">Jeton GitHub (fine-grained)<input data-s="ghtoken" type="password" autocomplete="new-password" placeholder="github_pat_…"></label>
+            <label class="f" data-m="github">Workflow<input data-s="workflow"></label>
+            <label class="f" data-m="github">Branche du workflow<input data-s="ref"></label>
+            <label class="f" data-m="direct" style="grid-column:span 2">URL Openbravo (avec le contexte)<input data-s="base" placeholder="https://serveur/openbravo"></label>
+            <label class="f" data-m="direct">Utilisateur<input data-s="user" autocomplete="off"></label>
+            <label class="f" data-m="direct">Mot de passe<input data-s="pwd" type="password" autocomplete="new-password"></label>
           </div>
-          <p class="hint">Identifiants conservés uniquement dans ce navigateur. Simulation : pour répéter la démo, ou en secours si le réseau tombe.</p>
+          <p class="hint" data-m="github">GitHub Actions : le site déclenche le workflow, qui appelle Openbravo côté serveur (pas de CORS). URL et identifiants Openbravo dans les secrets du dépôt. Jeton : accès à ce seul dépôt, droits Actions en écriture et Contents en lecture.</p>
+          <p class="hint" data-m="direct">Direct : le serveur Openbravo doit autoriser l'origine de ce site (CORS). Identifiants conservés uniquement dans ce navigateur.</p>
+          <p class="hint" data-m="sim">Simulation : pour répéter la démo, ou en secours si le réseau tombe.</p>
         </fieldset>
         <fieldset><legend>Commande Openbravo</legend>
           <div class="grid3">
@@ -734,9 +741,9 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;
 function toast(m, ms = 2800) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), ms); }
 
 /* ---------------- Paramètres ---------------- */
-const DEF_SET = {mode:'direct', base:'', user:'', pwd:'', terminal:'SM2-0001', bp:'', rep:'', tax:'TVA normale', delivery:'PickAndCarry', receipt:'Print', lock:'1', store:'0142', pos:''};
+const DEF_SET = {mode:'github', repo:'', ghtoken:'', workflow:'sm2-openbravo.yml', ref:'main', base:'', user:'', pwd:'', terminal:'SM2-0001', bp:'', rep:'', tax:'TVA normale', delivery:'PickAndCarry', receipt:'Print', lock:'1', store:'0142', pos:''};
 let S = Object.assign({}, DEF_SET, load(LS.set, {}));
-if (S.mode !== 'sim') S.mode = 'direct';
+if (!['sim', 'direct', 'github'].includes(S.mode)) S.mode = 'github';
 
 /* ---------------- Catalogue ---------------- */
 const FUR = Object.fromEntries(CAT.furniture.map(f => [f.key, f]));
@@ -965,12 +972,71 @@ async function api(method, path, body, label) {
     ok = status >= 200 && status < 300 && !(res && res.response && res.response.status === -1);
   } catch (e) {
     status = 'ERR'; ok = false;
-    res = e instanceof TypeError ? 'Appel bloqué par le navigateur (CORS) ou serveur injoignable : vérifier l\'URL et que le serveur autorise l\'origine de ce site.' : e.message;
+    res = e instanceof TypeError ? await diagnose(S.base.replace(/\/+$/, '') + path) : e.message;
   }
   logCall({method, url:shown, label, req:body, res, status, ok, ms:Math.round(performance.now() - t0), ts});
   return {status, res, ok};
 }
 
+/* ---------------- GitHub Actions : déclenchement du workflow et lecture du résultat ---------------- */
+const GH_DATA = 'sm2-data';
+async function gh(method, path, body, accept) {
+  if (!S.repo || !S.ghtoken) throw new Error('Dépôt ou jeton GitHub non renseigné (Paramètres API).');
+  const r = await fetch(`https://api.github.com/repos/${S.repo}${path}`, {method, cache:'no-store',
+    headers:{'Authorization':'Bearer ' + S.ghtoken, 'Accept':accept || 'application/vnd.github+json', 'X-GitHub-Api-Version':'2022-11-28', ...(body ? {'Content-Type':'application/json'} : {})},
+    body:body ? JSON.stringify(body) : undefined});
+  const txt = await r.text(); let res; try { res = JSON.parse(txt); } catch (e) { res = txt; }
+  return {status:r.status, res};
+}
+async function ghDispatch(action, docNo, payload, label) {
+  const nonce = hex32().slice(0, 12), t0 = performance.now(), ts = new Date().toLocaleTimeString('fr-FR');
+  const inputs = {action, docno:docNo, payload:payload ? JSON.stringify(payload) : '', minutes:'20', nonce};
+  let r; try { r = await gh('POST', `/actions/workflows/${S.workflow}/dispatches`, {ref:S.ref || 'main', inputs}); } catch (e) { r = {status:'ERR', res:e.message}; }
+  const ok = r.status === 204;
+  logCall({method:'POST', url:`api.github.com · workflow ${S.workflow} (${action})`, label, req:{ref:S.ref || 'main', inputs:Object.assign({}, inputs, {payload:payload || ''})}, res:ok ? 'Workflow déclenché (HTTP 204). Résultat Openbravo dans ~30 s.' : r.res, status:r.status, ok, ms:Math.round(performance.now() - t0), ts});
+  return ok ? nonce : null;
+}
+async function ghRead(file) {
+  try { const r = await gh('GET', `/contents/sm2/${encodeURIComponent(file)}.json?ref=${GH_DATA}`, null, 'application/vnd.github.raw+json'); return r.status === 200 && typeof r.res === 'object' ? r.res : null; }
+  catch (e) { return null; }
+}
+/* Lit le fichier écrit par le workflow et rejoue ses appels Openbravo dans le flux API */
+async function ghSync(docNo) {
+  const o = ORD[docNo]; if (!o) return;
+  const rec = await ghRead(docNo); if (!rec) return;
+  o.gh = o.gh || {};
+  if (rec.send && rec.send.nonce !== o.gh.sendSeen && (!o.pendingNonce || rec.send.nonce === o.pendingNonce)) {
+    o.gh.sendSeen = rec.send.nonce;
+    const ok = rec.send.http === 200 && rec.send.response && rec.send.response.response && rec.send.response.response.status === 0;
+    logCall({method:'POST', url:'(via GitHub Actions) ' + PATH_OL, label:'Order Loader · création commande', req:rec.send.request, res:rec.send.response, status:rec.send.http, ok, ms:'—', ts:new Date(rec.send.at).toLocaleTimeString('fr-FR')});
+    if (o.pendingNonce === rec.send.nonce) {
+      delete o.pendingNonce;
+      if (ok) { o.sentAt = o.sentAt || rec.send.at; toast(`Commande ${docNo} transmise à la caisse.`); }
+      else { const e = rec.send.response && rec.send.response.response && rec.send.response.response.error; toast('Échec de l\'envoi : ' + (e ? e.message : 'voir le flux API'), 6000); openDrawer(true); if (!o.sentAt) delete ORD[docNo]; }
+    }
+  }
+  if (rec.watch) o.gh.watch = rec.watch;
+  if (rec.status && rec.status.at !== o.gh.statusSeen && ORD[docNo]) {
+    o.gh.statusSeen = rec.status.at;
+    const ok = rec.status.http === 200;
+    logCall({method:'GET', url:'(via GitHub Actions) ' + rec.status.url, label:'Suivi · Order/byDocumentNo', req:null, res:rec.status.response, status:rec.status.http, ok, ms:'—', ts:new Date(rec.status.at).toLocaleTimeString('fr-FR')});
+    applyStatus(o, ok, rec.status.response, rec.status.http, rec.status.at);
+  }
+  save(LS.ord, ORD); renderAll();
+}
+
+/* Diagnostic d'un appel bloqué : CORS, contenu mixte, page sans réseau ou serveur injoignable */
+async function diagnose(url) {
+  const origin = location.origin === 'null' || location.protocol === 'file:' ? 'null (fichier ouvert en local)' : location.origin;
+  if (location.protocol === 'https:' && url.startsWith('http:')) return `Contenu mixte : la page est en https et l'URL Openbravo en http. Utiliser l'URL https du serveur.`;
+  if (location.protocol !== 'http:' && location.protocol !== 'https:') return `Page ouverte hors d'un site web (${location.protocol}) : ouvrir le site depuis son URL GitHub Pages.`;
+  try {
+    await fetch(url, {mode:'no-cors', cache:'no-store'});
+    return `Le serveur répond, mais refuse les appels venant de l'origine ${origin} (CORS). Il doit autoriser cette origine, ainsi que les en-têtes Authorization et Content-Type, et répondre aux requêtes OPTIONS sans authentification.`;
+  } catch (e2) {
+    return `Serveur injoignable depuis cette page (URL, DNS ou réseau), ou page qui bloque les appels réseau (aperçu intégré). URL appelée : ${url}`;
+  }
+}
 /* Simulation : reproduit les réponses documentées (idempotence messageId incluse) */
 async function simServer(method, path, body) {
   await new Promise(r => setTimeout(r, 350 + Math.random() * 400));
@@ -1011,6 +1077,13 @@ async function sendOrder(resend = false) {
   const messageId = (prev && prev.messageId) || hex32();
   const payload = (prev && prev.payload && resend) ? prev.payload : buildPayload(messageId);
   $('#btn-send').disabled = true;
+  if (S.mode === 'github') {
+    const nonce = await ghDispatch('send', P.docNo, payload, resend ? 'Déclenchement · renvoi (même messageId)' : 'Déclenchement · envoi en caisse');
+    if (!nonce) { toast('Déclenchement du workflow refusé : voir le flux API.', 6000); openDrawer(true); $('#btn-send').disabled = false; return; }
+    ORD[P.docNo] = Object.assign(prev || {}, {docNo:P.docNo, project:P.no, client:`${P.client.civ} ${P.client.nom}`, date:today(), gross:payload.data[0].grossAmount, messageId, payload, pendingNonce:nonce, dispatchedAt:new Date().toISOString()});
+    save(LS.ord, ORD); renderAll(); toast('Envoi lancé via GitHub Actions : résultat Openbravo dans environ 30 s.', 4000);
+    return;
+  }
   const r = await api('POST', PATH_OL, payload, resend ? 'Order Loader · renvoi (même messageId)' : 'Order Loader · création commande');
   const c = computeLines();
   if (r.ok) {
@@ -1027,16 +1100,24 @@ async function sendOrder(resend = false) {
 const DOCST = {CO:'Réservée (Booked)', CL:'Clôturée', DR:'Brouillon', VO:'Annulée', WP:'Non payée', IP:'En cours'};
 async function refreshStatus(docNo = P.docNo, quiet = false) {
   const o = ORD[docNo]; if (!o || !o.sentAt) return;
+  if (S.mode === 'github') {
+    const w = o.gh && o.gh.watch, active = w && w.active && new Date(w.until) > new Date();
+    if (!quiet && !active) { await ghDispatch('watch', docNo, null, 'Déclenchement · relance du suivi'); toast('Suivi relancé via GitHub Actions (20 min).'); }
+    return ghSync(docNo);
+  }
   const r = await api('GET', PATH_GET + '?documentNo=' + encodeURIComponent(docNo), null, 'Suivi · Order/byDocumentNo');
-  const d = r.ok && r.res && r.res.data && r.res.data[0];
+  applyStatus(o, r.ok, r.res, r.status, new Date().toISOString());
+  save(LS.ord, ORD); renderHeader(); renderCommande(); renderOrders();
+}
+function applyStatus(o, ok, res, http, at) {
+  const d = ok && res && res.data && res.data[0];
   if (d) {
     const pays = (d.payments || []).map(p => ({name:p.name || (p.paymentMethod && p.paymentMethod.description) || p.paymentType, type:p.paymentType, amount:+(p.amount ?? p.paidAmount ?? 0), date:p.paymentDate || p.creationDate}));
     const paid = r2(pays.reduce((s, p) => s + p.amount, 0));
-    o.status = {found:true, docStatus:d.docStatus, gross:d.grossAmount, paid, rest:r2(d.grossAmount - paid), pays, isCancelled:d.isCancelled, isDelivered:d.isDelivered, terminal:d.touchpoint || d.terminal, readAt:new Date().toISOString()};
+    o.status = {found:true, docStatus:d.docStatus, gross:d.grossAmount, paid, rest:r2(d.grossAmount - paid), pays, isCancelled:d.isCancelled, isDelivered:d.isDelivered, terminal:d.touchpoint || d.terminal, readAt:at};
   } else {
-    o.status = Object.assign(o.status || {}, {found:false, readAt:new Date().toISOString(), err:r.status});
+    o.status = Object.assign(o.status || {}, {found:false, readAt:at, err:http});
   }
-  save(LS.ord, ORD); renderHeader(); renderCommande(); renderOrders();
 }
 function sm2Status(o) {
   if (!o || !o.sentAt) return ['Devis', ''];
@@ -1059,8 +1140,10 @@ function renderCommande() {
   const curIdx = steps.findIndex(x => !x[1]);
   $('#timeline').innerHTML = steps.map(([l, ok], i) => `<div class="step ${ok ? 'ok' : (i === curIdx ? 'cur' : '')}"><span class="dot">${ok ? '✓' : i + 1}</span><div>${l}</div></div>`).join('');
   $('#cmd-kv').innerHTML = `<dt>N° de commande</dt><dd class="mono">${P.docNo}</dd><dt>Référence projet</dt><dd class="mono">${P.no}</dd><dt>Client</dt><dd>${esc(P.client.civ + ' ' + P.client.nom)}</dd><dt>Date</dt><dd>${new Date(P.validatedAt || Date.now()).toLocaleDateString('fr-FR')}</dd><dt>Montant TTC</dt><dd>${eur(gross)}</dd><dt>Lignes</dt><dd>${c.lines.length}</dd><dt>Touchpoint</dt><dd class="mono">${esc(S.terminal)}</dd>`;
-  $('#btn-send').disabled = isSent;
-  $('#btn-send').innerHTML = isSent ? '✓ Transmise à la caisse' : '⇪ Envoyer en caisse (External Order Loader)';
+  const pending = !!(o && o.pendingNonce);
+  $('#auto').parentElement.style.display = S.mode === 'github' ? 'none' : '';
+  $('#btn-send').disabled = isSent || pending;
+  $('#btn-send').innerHTML = isSent ? '✓ Transmise à la caisse' : pending ? '⏳ Transmission en cours (GitHub Actions)…' : '⇪ Envoyer en caisse (External Order Loader)';
   $('#send-info').innerHTML = isSent ? `Transmise le ${new Date(o.sentAt).toLocaleString('fr-FR')} · messageId <span class="mono">${o.messageId}</span> · <button class="btn link" id="btn-resend">renvoyer (test d'idempotence)</button>` : 'Une seule requête POST, API standard, aucune ressaisie en caisse.';
   $('#btn-pos').disabled = !isSent;
   $('#pos-hint').innerHTML = `Ouvre la caisse Openbravo et copie le n° <b class="mono">${P.docNo}</b> : le vendeur le recherche dans la caisse, charge la commande et encaisse.` + (S.pos ? '' : ' <span style="color:var(--warn)">(URL de la caisse à renseigner dans Paramètres API)</span>');
@@ -1074,7 +1157,8 @@ function renderCommande() {
   $('#track-kpis').innerHTML = `<div class="kpi"><small>Total TTC</small><b>${eur(gross)}</b></div><div class="kpi"><small>Réglé en caisse</small><b style="color:var(--ok)">${eur(paid)}</b></div><div class="kpi"><small>Reste dû</small><b style="color:${rest > 0 ? 'var(--warn)' : 'var(--ok)'}">${eur(rest)}</b></div>`;
   const pays = (s && s.pays) || [];
   $('#pay-table').innerHTML = '<tr><th>Date</th><th>Mode de règlement</th><th class="n">Montant</th></tr>' + (pays.length ? pays.map(p => `<tr><td>${p.date ? new Date(p.date).toLocaleString('fr-FR') : '—'}</td><td>${esc(p.name || PT[p.type] || p.type || '—')}${p.type && PT[p.type] && p.name !== PT[p.type] ? ` <span class="hint">(${PT[p.type]})</span>` : ''}</td><td class="n">${eur(p.amount)}</td></tr>`).join('') : '<tr><td colspan="3" class="hint">Aucun règlement reçu pour le moment.</td></tr>');
-  $('#track-read').textContent = s && s.readAt ? `Dernière lecture : ${new Date(s.readAt).toLocaleTimeString('fr-FR')}` : '';
+  const w = o.gh && o.gh.watch, wa = S.mode === 'github' && w && w.active && new Date(w.until) > new Date();
+  $('#track-read').textContent = (s && s.readAt ? `Dernière lecture Openbravo : ${new Date(s.readAt).toLocaleTimeString('fr-FR')}` : '') + (S.mode === 'github' ? (wa ? ` · suivi GitHub Actions actif jusqu'à ${new Date(w.until).toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'})}` : ' · suivi inactif : « Actualiser » le relance') : '');
   $('#simbar').innerHTML = S.mode === 'sim' ? `<div class="simbar"><span>Mode simulation : ces boutons remplacent l'encaissement réel en caisse (répétition de la démo).</span><button class="btn" data-sim="acompte">Simuler : acompte 30 % en carte bancaire</button><button class="btn" data-sim="solde">Simuler : solde par chèque</button></div>` : '';
 }
 
@@ -1093,11 +1177,12 @@ function renderHeader() {
   $('#p-badge').textContent = l; $('#p-badge').className = 'badge ' + c;
   $('#m-store').textContent = `Lille-Lomme · ${S.store}`;
   $('#m-date').textContent = new Date().toLocaleDateString('fr-FR', {weekday:'short', day:'2-digit', month:'short', year:'numeric'});
-  const live = S.mode !== 'sim'; $('#m-mode').textContent = live ? 'API Openbravo' : 'Simulation'; $('#m-mode').className = 'mode ' + (live ? 'live' : 'sim');
+  const live = S.mode !== 'sim'; $('#m-mode').textContent = live ? (S.mode === 'github' ? 'API Openbravo · GitHub Actions' : 'API Openbravo') : 'Simulation'; $('#m-mode').className = 'mode ' + (live ? 'live' : 'sim');
   $$('.tab').forEach(t => t.classList.toggle('done', (t.dataset.tab === 'client') || (t.dataset.tab === 'impl') || (t.dataset.tab === 'chiffrage' && P.status !== 'devis') || (t.dataset.tab === 'commande' && sent() && ORD[P.docNo].status && ORD[P.docNo].status.paid >= ORD[P.docNo].status.gross - 0.005)));
 }
 function renderClient() { $$('[data-c]').forEach(el => { el.value = P.client[el.dataset.c] || ''; }); }
-function renderParams() { $$('[data-s]').forEach(el => { el.value = S[el.dataset.s] ?? ''; }); }
+function renderParams() { $$('[data-s]').forEach(el => { el.value = S[el.dataset.s] ?? ''; }); showModeFields(S.mode); }
+function showModeFields(m) { $$('[data-m]').forEach(el => { el.style.display = el.dataset.m === m ? '' : 'none'; }); }
 function renderAll() { renderHeader(); renderClient(); renderImpl(); renderQuote(); renderCommande(); renderOrders(); }
 
 /* ---------------- Interactions ---------------- */
@@ -1123,6 +1208,7 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('change', e => {
   const el = e.target;
+  if (el.dataset.s === 'mode') { showModeFields(el.value); return; }
   if (el.dataset.c) { P.client[el.dataset.c] = el.value; saveP(); renderHeader(); }
   else if (sent()) return;
   else if (el.name === 'h') { P.handle = el.value; saveP(); renderImpl(); renderQuote(); }
@@ -1145,12 +1231,35 @@ $('#btn-drawer').onclick = () => openDrawer(); $('#drawer-hd').onclick = () => o
 $('#btn-save').onclick = () => { $$('[data-s]').forEach(el => S[el.dataset.s] = el.value.trim()); save(LS.set, S); renderAll(); toast('Paramètres enregistrés.'); };
 $('#btn-test').onclick = async () => {
   $('#btn-save').click();
+  if (S.mode === 'github') {
+    const out = m => { $('#test-res').textContent = m; };
+    let r; try { r = await gh('GET', `/actions/workflows/${S.workflow}`); } catch (e) { return out('✗ ' + e.message); }
+    if (r.status !== 200) return out(r.status === 401 ? '✗ Jeton GitHub refusé.' : `✗ Workflow ${S.workflow} introuvable dans ${S.repo} (HTTP ${r.status}).`);
+    const nonce = await ghDispatch('ping', '_ping', null, 'Déclenchement · test Openbravo');
+    if (!nonce) return out('✗ Déclenchement refusé : le jeton doit avoir le droit Actions en écriture.');
+    out('⏳ Workflow lancé, réponse d\'Openbravo attendue sous 30 à 60 s…');
+    for (let i = 0; i < 30; i++) {
+      await new Promise(res => setTimeout(res, 4000));
+      const p = await ghRead('_ping');
+      if (p && p.nonce === nonce) {
+        logCall({method:'GET', url:'(via GitHub Actions) ' + p.url, label:'Test de connexion Openbravo', req:null, res:p.response, status:p.http, ok:p.http === 200 || p.http === 400, ms:'—', ts:new Date(p.at).toLocaleTimeString('fr-FR')});
+        return out(p.http === 200 || p.http === 400 ? `✓ Openbravo joignable depuis GitHub Actions (HTTP ${p.http}${p.http === 400 ? ', aucune commande PING : normal' : ''}).` : p.http === 401 ? '✗ Openbravo refuse les identifiants (secrets OB_USER / OB_PASSWORD).' : `✗ HTTP ${p.http} : voir le flux API et le journal du workflow.`);
+      }
+    }
+    return out('✗ Pas de réponse du workflow après 2 min : voir l\'onglet Actions du dépôt.');
+  }
   const r = await api('GET', PATH_GET + '?documentNo=PING-SM2&_pageSize=1', null, 'Test de connexion');
   const m = r.status === 'ERR' ? '✗ ' + r.res : r.status === 401 || r.status === 403 ? `✗ HTTP ${r.status} : identifiants refusés.` : (r.status === 200 || r.status === 400) ? `✓ API joignable (HTTP ${r.status}${r.status === 400 ? ', aucune commande PING : normal' : ''}).` : `? HTTP ${r.status} : voir le flux API.`;
   $('#test-res').textContent = m;
 };
 $('#btn-reset').onclick = () => { if (!confirm('Effacer projets, commandes et données de simulation de ce navigateur ? (les paramètres sont conservés)')) return; [LS.prj, LS.ord, LS.sim].forEach(k => localStorage.removeItem(k)); ORD = {}; P = newProject(); saveP(); renderAll(); toast('Données de démo réinitialisées.'); };
-setInterval(() => { if ($('#auto').checked && $('#pane-commande').classList.contains('on') && sent()) refreshStatus(P.docNo, true); }, 10000);
+setInterval(() => { if (S.mode !== 'github' && $('#auto').checked && $('#pane-commande').classList.contains('on') && sent()) refreshStatus(P.docNo, true); }, 10000);
+setInterval(() => {
+  if (S.mode !== 'github') return;
+  const o = ORD[P.docNo]; if (!o) return;
+  const soldee = o.status && o.status.found && o.status.paid >= o.status.gross - 0.005;
+  if (o.pendingNonce || (o.sentAt && !soldee)) ghSync(P.docNo);
+}, 5000);
 
 saveP(); renderAll(); renderLog(0);
 </script>
