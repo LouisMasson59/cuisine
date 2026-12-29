@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SM2 · Démo cuisine → caisse Openbravo</title>
+<style>
+:root{
+  --bar:#1E2733; --bar2:#2A3542; --side:#26303C; --accent:#0E7490; --accent2:#0B5F77;
+  --bg:#ECEEF1; --panel:#FFFFFF; --line:#CDD2D9; --line2:#E3E6EA; --txt:#1F2933; --mute:#66717E;
+  --ok:#2F855A; --warn:#B7791F; --err:#C53030; --info:#2B6CB0; --zebra:#F6F7F9; --sel:#E1F1F5;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:13px/1.4 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--txt);background:var(--bg)}
+button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+.topbar{height:42px;background:var(--bar);color:#E5E9EE;display:flex;align-items:center;gap:18px;padding:0 12px;border-bottom:3px solid var(--accent)}
+.brand{display:flex;align-items:baseline;gap:8px;font-weight:700;letter-spacing:.5px}
+.brand b{font-size:18px;color:#fff;background:var(--accent);padding:1px 7px;border-radius:3px}
+.brand span{font-weight:400;color:#AEB8C4;font-size:12px}
+.demo-tag{font-size:10px;text-transform:uppercase;letter-spacing:1px;border:1px solid #6B7785;color:#C9D1DA;padding:1px 6px;border-radius:2px}
+.topbar .sp{flex:1}
+.topbar .meta{font-size:12px;color:#C3CBD5;display:flex;gap:16px;align-items:center}
+.topbar .meta strong{color:#fff;font-weight:600}
+.mode{font-size:11px;padding:2px 8px;border-radius:10px;font-weight:600}
+.mode.sim{background:#4A5563;color:#fff}.mode.live{background:#2F855A;color:#fff}
+.tb-btn{background:var(--bar2);border:1px solid #3B4757;color:#E5E9EE;padding:4px 10px;border-radius:3px;font-size:12px}
+.tb-btn:hover{background:#344152}
+.layout{display:flex;height:calc(100% - 42px)}
+nav.side{width:186px;background:var(--side);color:#C9D1DA;flex-shrink:0;padding:8px 0;overflow:auto}
+nav.side .grp{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#7E8A98;padding:12px 14px 4px}
+nav.side a{display:flex;align-items:center;gap:9px;padding:7px 14px;color:inherit;text-decoration:none;border-left:3px solid transparent;font-size:13px}
+nav.side a:hover{background:#2E3946}
+nav.side a.on{background:#33404F;border-left-color:var(--accent);color:#fff}
+nav.side a.off{opacity:.45;cursor:not-allowed}
+nav.side .ico{width:16px;text-align:center;opacity:.85}
+main{flex:1;overflow:auto;padding:12px 14px 60px}
+.view{display:none}.view.on{display:block}
+.ph{background:var(--panel);border:1px solid var(--line);border-radius:3px;display:flex;align-items:center;gap:16px;padding:8px 12px;margin-bottom:8px}
+.ph h1{font-size:16px;margin:0;font-weight:600}
+.ph .sub{color:var(--mute);font-size:12px}
+.ph .sp{flex:1}
+.badge{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px;background:#E2E8F0;color:#334155;white-space:nowrap}
+.badge.blue{background:#DBEAFE;color:#1E40AF}.badge.amber{background:#FEF3C7;color:#92400E}.badge.green{background:#D1FAE5;color:#065F46}.badge.red{background:#FEE2E2;color:#991B1B}
+.btn{border:1px solid var(--line);background:#F8F9FA;padding:5px 12px;border-radius:3px;color:var(--txt);display:inline-flex;align-items:center;gap:6px}
+.btn:hover{background:#EEF0F3}
+.btn.pri{background:var(--accent);border-color:var(--accent2);color:#fff;font-weight:600}
+.btn.pri:hover{background:var(--accent2)}
+.btn.big{padding:9px 18px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.link{border:none;background:none;color:var(--accent);padding:2px 4px;text-decoration:underline}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin-bottom:0}
+.tab{padding:7px 16px;border:1px solid var(--line);border-bottom:none;background:#E4E7EB;color:var(--mute);border-radius:3px 3px 0 0;position:relative;top:1px}
+.tab.on{background:var(--panel);color:var(--txt);font-weight:600}
+.tab .n{display:inline-block;width:17px;height:17px;border-radius:50%;background:#C4CAD2;color:#fff;font-size:10px;line-height:17px;text-align:center;margin-right:6px}
+.tab.on .n{background:var(--accent)}
+.tab.done .n{background:var(--ok)}
+.pane{display:none;background:var(--panel);border:1px solid var(--line);border-top:none;padding:12px;border-radius:0 0 3px 3px}
+.pane.on{display:block}
+fieldset{border:1px solid var(--line2);border-radius:3px;margin:0 0 10px;padding:8px 10px 10px}
+legend{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--mute);padding:0 4px;font-weight:600}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 14px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 14px}
+label.f{display:flex;flex-direction:column;gap:3px;font-size:11px;color:var(--mute)}
+label.f input,label.f select,label.f textarea{border:1px solid var(--line);border-radius:2px;padding:5px 7px;background:#FCFCFD;font-size:13px}
+label.f input:focus,label.f select:focus{outline:2px solid #A5D8E6;border-color:var(--accent)}
+.hint{font-size:11px;color:var(--mute)}
+.impl{display:grid;grid-template-columns:260px minmax(0,1fr) 280px;gap:10px}
+.swatches{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.sw{border:1px solid var(--line);border-radius:3px;padding:5px;display:flex;gap:7px;align-items:center;background:#fff;text-align:left;font-size:12px}
+.sw i{width:26px;height:26px;border-radius:2px;border:1px solid rgba(0,0,0,.2);flex-shrink:0}
+.sw.on{outline:2px solid var(--accent);border-color:var(--accent);background:var(--sel)}
+.sw small{display:block;color:var(--mute);font-size:10px}
+.opt{display:flex;align-items:center;gap:7px;padding:3px 0;font-size:12.5px}
+.opt input{margin:0}
+.opt .pr{margin-left:auto;color:var(--mute);font-size:11px}
+.radio-row{display:flex;flex-direction:column;gap:3px}
+.canvas{border:1px solid var(--line2);background:linear-gradient(#FBFBFC,#F1F2F4);border-radius:3px;padding:8px}
+.canvas svg{width:100%;height:auto;display:block}
+.presets{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;align-items:center}
+.presets .lbl{font-size:11px;color:var(--mute);margin-right:4px}
+.rowlist{margin-top:8px}
+.rowlist h4{margin:6px 0 4px;font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:4px;min-height:28px}
+.chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:#fff;border-radius:3px;padding:2px 2px 2px 7px;font-size:12px}
+.chip b{font-weight:600}
+.chip button{border:none;background:#EEF0F3;border-radius:2px;width:20px;height:20px;padding:0;color:var(--mute);font-size:11px}
+.chip button:hover{background:#DDE1E6;color:var(--txt)}
+.chip.app{background:#F1F5F9}
+.cat{max-height:560px;overflow:auto}
+.cat .it{display:flex;align-items:center;gap:6px;padding:5px 2px;border-bottom:1px solid var(--line2);font-size:12.5px}
+.cat .it .nm{flex:1}
+.cat .it .w{border:1px solid var(--line);background:#fff;border-radius:2px;padding:2px 6px;font-size:11px}
+.cat .it .w:hover{background:var(--sel);border-color:var(--accent)}
+.cat h5{margin:10px 0 2px;font-size:11px;text-transform:uppercase;color:var(--mute);letter-spacing:.8px}
+.warns{margin-top:6px;display:flex;flex-direction:column;gap:3px}
+.warn{font-size:12px;color:var(--warn);background:#FFFAEB;border:1px solid #F6E0A8;border-radius:2px;padding:3px 8px}
+.kpis{display:flex;gap:10px;margin:8px 0}
+.kpi{flex:1;border:1px solid var(--line2);border-radius:3px;padding:6px 10px;background:#FAFBFC}
+.kpi small{display:block;color:var(--mute);font-size:11px}
+.kpi b{font-size:17px}
+table.dt{width:100%;border-collapse:collapse;font-size:12.5px}
+table.dt th{background:#E9ECF0;text-align:left;font-weight:600;padding:5px 7px;border:1px solid var(--line);font-size:11.5px;color:#3D4651}
+table.dt td{padding:4px 7px;border:1px solid var(--line2)}
+table.dt tr:nth-child(even) td{background:var(--zebra)}
+table.dt td.n,table.dt th.n{text-align:right;font-variant-numeric:tabular-nums}
+table.dt tr.grp td{background:#F0F3F6!important;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:#4B5563}
+table.dt tr.tot td{font-weight:700;background:#F3F7F9!important}
+table.dt code{font-size:11px;color:#475569}
+.cols{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:12px}
+.card{border:1px solid var(--line);border-radius:3px;background:#fff;margin-bottom:10px}
+.card > h3{margin:0;font-size:12px;text-transform:uppercase;letter-spacing:.8px;padding:7px 10px;background:#F3F5F7;border-bottom:1px solid var(--line2);color:#3D4651;display:flex;align-items:center;gap:8px}
+.card > h3 .sp{flex:1}
+.card .bd{padding:10px}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:4px 10px;font-size:12.5px}
+.kv dt{color:var(--mute)}.kv dd{margin:0;font-weight:500}
+.timeline{display:flex;gap:0;margin:6px 0 10px}
+.step{flex:1;text-align:center;position:relative;font-size:11.5px;color:var(--mute)}
+.step:before{content:"";position:absolute;top:10px;left:-50%;width:100%;height:3px;background:#D5DAE0;z-index:0}
+.step:first-child:before{display:none}
+.step .dot{width:22px;height:22px;border-radius:50%;background:#D5DAE0;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;position:relative;z-index:1}
+.step.ok{color:var(--txt);font-weight:600}.step.ok .dot{background:var(--ok)}.step.ok:before{background:var(--ok)}
+.step.cur .dot{background:var(--warn)}
+.step div{margin-top:4px}
+.banner{padding:8px 12px;border-radius:3px;margin-bottom:10px;font-size:12.5px;display:flex;gap:10px;align-items:center}
+.banner.info{background:#EBF8FF;border:1px solid #BEE3F8;color:#2C5282}
+.banner.ok{background:#F0FFF4;border:1px solid #C6F6D5;color:#22543D}
+.banner.err{background:#FFF5F5;border:1px solid #FED7D7;color:#822727}
+.banner.warn{background:#FFFAEB;border:1px solid #F6E0A8;color:#744210}
+.locked .editable{pointer-events:none;opacity:.6}
+.mono{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:12px}
+#drawer{position:fixed;left:186px;right:0;bottom:0;background:#141B24;color:#D7DEE6;border-top:3px solid var(--accent);transform:translateY(calc(100% - 30px));transition:transform .2s;z-index:20;height:46vh;display:flex;flex-direction:column}
+#drawer.open{transform:none}
+#drawer .hd{height:30px;display:flex;align-items:center;gap:12px;padding:0 12px;cursor:pointer;font-size:12px;flex-shrink:0;background:#1B2430}
+#drawer .hd b{color:#fff}
+#drawer .hd .cnt{background:var(--accent);color:#fff;border-radius:9px;padding:0 7px;font-size:11px}
+#drawer .body{flex:1;display:grid;grid-template-columns:330px 1fr;min-height:0}
+#drawer .list{overflow:auto;border-right:1px solid #2A3542}
+#drawer .ent{padding:6px 10px;border-bottom:1px solid #222C38;cursor:pointer;font-size:12px}
+#drawer .ent:hover,#drawer .ent.on{background:#222D3A}
+#drawer .ent .m{font-weight:700;margin-right:6px}
+#drawer .ent .m.POST{color:#F6AD55}#drawer .ent .m.GET{color:#68D391}
+#drawer .ent .st{float:right;font-weight:700}
+#drawer .ent .st.ok{color:#68D391}#drawer .ent .st.ko{color:#FC8181}
+#drawer .ent .u{display:block;color:#8A97A6;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#drawer .det{overflow:auto;padding:8px 12px;display:grid;grid-template-columns:1fr 1fr;gap:12px;min-height:0}
+#drawer .det h6{margin:0 0 4px;color:#8A97A6;font-size:10px;text-transform:uppercase;letter-spacing:1px}
+#drawer pre{margin:0;white-space:pre-wrap;word-break:break-word;font-size:11.5px;color:#C8E1F0;font-family:ui-monospace,Consolas,Menlo,monospace}
+.toast{position:fixed;top:54px;right:16px;background:#1E2733;color:#fff;padding:9px 14px;border-radius:3px;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:50;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:420px}
+.toast.on{opacity:1}
+.empty{padding:20px;text-align:center;color:var(--mute)}
+.simbar{display:flex;gap:6px;flex-wrap:wrap;padding:8px;border:1px dashed #A0AEC0;border-radius:3px;background:#F7FAFC;margin-top:8px}
+.simbar span{font-size:11px;color:var(--mute);width:100%}
+@media print{.topbar,nav.side,#drawer,.tabs,.ph .btn,.noprint{display:none!important}main{padding:0}.pane{display:none!important}#pane-chiffrage{display:block!important;border:none}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><b>SM2</b><span>Gestion commerciale cuisiniste</span></div>
+  <span class="demo-tag">Environnement de démonstration</span>
+  <div class="sp"></div>
+  <div class="meta">
+    <span>Concession <strong id="m-store">Lille-Lomme · 0142</strong></span>
+    <span>Vendeur <strong>C. Martin</strong></span>
+    <span id="m-date"></span>
+    <span id="m-mode" class="mode sim">Simulation</span>
+  </div>
+  <button class="tb-btn" id="btn-drawer">⇅ Flux API</button>
+</header>
+<div class="layout">
+  <nav class="side">
+    <div class="grp">Commerce</div>
+    <a class="off"><span class="ico">▦</span>Tableau de bord</a>
+    <a class="off"><span class="ico">☺</span>Clients</a>
+    <a href="#projet" data-view="projet" class="on"><span class="ico">✎</span>Projet cuisine</a>
+    <a href="#commandes" data-view="commandes"><span class="ico">☰</span>Commandes</a>
+    <div class="grp">Exploitation</div>
+    <a class="off"><span class="ico">◷</span>Planning pose</a>
+    <a class="off"><span class="ico">⚙</span>SAV</a>
+    <a class="off"><span class="ico">∑</span>Statistiques</a>
+    <div class="grp">Intégration</div>
+    <a href="#params" data-view="params"><span class="ico">⇄</span>Paramètres API</a>
+  </nav>
+  <main>
+    <!-- ============ PROJET ============ -->
+    <section class="view on" id="view-projet">
+      <div class="ph">
+        <div><h1 id="p-title">Projet</h1><div class="sub" id="p-sub"></div></div>
+        <span id="p-badge" class="badge">Devis</span>
+        <div class="sp"></div>
+        <button class="btn" id="btn-new">＋ Nouveau projet</button>
+        <button class="btn" id="btn-print">⎙ Imprimer le devis</button>
+      </div>
+      <div class="tabs">
+        <button class="tab on" data-tab="client"><span class="n">1</span>Client</button>
+        <button class="tab" data-tab="impl"><span class="n">2</span>Implantation</button>
+        <button class="tab" data-tab="chiffrage"><span class="n">3</span>Chiffrage</button>
+        <button class="tab" data-tab="commande"><span class="n">4</span>Commande &amp; règlements</button>
+      </div>
+
+      <div class="pane on" id="pane-client">
+        <div class="editable">
+        <fieldset><legend>Identité</legend>
+          <div class="grid4">
+            <label class="f">Civilité<select data-c="civ"><option>M. et Mme</option><option>M.</option><option>Mme</option></select></label>
+            <label class="f">Nom<input data-c="nom"></label>
+            <label class="f">Prénom<input data-c="prenom"></label>
+            <label class="f">Type de client<select data-c="type"><option>Particulier</option><option>Professionnel</option></select></label>
+          </div>
+        </fieldset>
+        <fieldset><legend>Coordonnées</legend>
+          <div class="grid4">
+            <label class="f" style="grid-column:span 2">Adresse<input data-c="adr"></label>
+            <label class="f">Code postal<input data-c="cp"></label>
+            <label class="f">Ville<input data-c="ville"></label>
+            <label class="f">Téléphone<input data-c="tel"></label>
+            <label class="f">E-mail<input data-c="mail"></label>
+          </div>
+        </fieldset>
+        <fieldset><legend>Projet</legend>
+          <div class="grid4">
+            <label class="f">Nature<select data-c="nature"><option>Rénovation</option><option>Construction neuve</option></select></label>
+            <label class="f">Pièce<select data-c="piece"><option>Cuisine</option><option>Cuisine ouverte sur séjour</option></select></label>
+            <label class="f">Pose souhaitée<input data-c="pose" type="month"></label>
+            <label class="f">Origine<select data-c="origine"><option>Visite magasin</option><option>Site web</option><option>Recommandation</option></select></label>
+          </div>
+        </fieldset>
+        </div>
+        <div style="text-align:right"><button class="btn pri" data-goto="impl">Suivant : implantation →</button></div>
+      </div>
+
+      <div class="pane" id="pane-impl">
+        <div id="lockbanner"></div>
+        <div class="impl editable">
+          <div>
+            <fieldset><legend>Finition façades</legend><div class="swatches" id="sw-finish"></div></fieldset>
+            <fieldset><legend>Poignées</legend><div class="radio-row" id="r-handle"></div></fieldset>
+            <fieldset><legend>Plan de travail</legend><div class="radio-row" id="r-worktop"></div></fieldset>
+            <fieldset><legend>Électroménager</legend><div id="c-app"></div></fieldset>
+            <fieldset><legend>Options &amp; services</legend><div id="c-opt"></div></fieldset>
+          </div>
+          <div>
+            <div class="presets"><span class="lbl">Modèles d'implantation :</span><span id="presets"></span></div>
+            <div class="canvas"><svg id="elev" viewBox="0 0 500 260"></svg></div>
+            <div class="kpis" id="impl-kpis"></div>
+            <div class="warns" id="warns"></div>
+            <div class="rowlist">
+              <h4>Rangée haute (de gauche à droite)</h4><div class="chips" id="row-wall"></div>
+              <h4>Rangée basse et colonnes</h4><div class="chips" id="row-base"></div>
+            </div>
+          </div>
+          <div>
+            <fieldset><legend>Catalogue · ajouter un module</legend><div class="cat" id="catalog"></div></fieldset>
+          </div>
+        </div>
+        <div style="text-align:right;margin-top:6px"><button class="btn pri" data-goto="chiffrage">Suivant : chiffrage →</button></div>
+      </div>
+
+      <div class="pane" id="pane-chiffrage">
+        <div class="cols">
+          <div>
+            <table class="dt" id="quote"></table>
+          </div>
+          <div>
+            <div class="card"><h3>Totaux</h3><div class="bd"><table class="dt" id="totals"></table></div></div>
+            <div class="card"><h3>Échéancier de règlement</h3><div class="bd">
+              <table class="dt" id="sched"></table>
+              <p class="hint">Les règlements sont encaissés en caisse certifiée ; SM2 reçoit le statut en retour.</p>
+            </div></div>
+            <div class="noprint" style="text-align:right"><button class="btn pri big" id="btn-validate">Valider le devis → commande</button></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pane" id="pane-commande">
+        <div id="cmd-empty" class="empty">Validez d'abord le devis dans l'onglet « Chiffrage ».</div>
+        <div id="cmd-body" style="display:none">
+          <div class="timeline" id="timeline"></div>
+          <div class="cols">
+            <div>
+              <div class="card"><h3>Suivi des règlements <span class="hint" style="text-transform:none;letter-spacing:0">· lecture API Openbravo (Order/byDocumentNo)</span><span class="sp"></span>
+                <label class="opt" style="text-transform:none;letter-spacing:0;font-weight:400"><input type="checkbox" id="auto"> actualisation auto (10 s)</label>
+                <button class="btn" id="btn-refresh">⟳ Actualiser</button></h3>
+                <div class="bd">
+                  <div id="track-msg"></div>
+                  <div class="kpis" id="track-kpis"></div>
+                  <table class="dt" id="pay-table"></table>
+                  <div class="hint" id="track-read" style="margin-top:6px"></div>
+                  <div id="simbar"></div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="card"><h3>Document de commande</h3><div class="bd">
+                <dl class="kv" id="cmd-kv"></dl>
+                <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px">
+                  <button class="btn pri big" id="btn-send">⇪ Envoyer en caisse (External Order Loader)</button>
+                  <div class="hint" id="send-info"></div>
+                </div>
+              </div></div>
+              <div class="card"><h3>Encaissement en magasin</h3><div class="bd">
+                <button class="btn pri big" id="btn-pos" style="width:100%;justify-content:center">€ Encaisser dans la caisse</button>
+                <p class="hint" id="pos-hint">Ouvre la caisse Openbravo et copie le numéro de commande : il suffit de le rechercher dans la caisse pour charger la commande et encaisser.</p>
+              </div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COMMANDES ============ -->
+    <section class="view" id="view-commandes">
+      <div class="ph"><div><h1>Commandes</h1><div class="sub">Commandes transmises à la caisse depuis ce poste</div></div><div class="sp"></div>
+        <button class="btn" id="btn-refresh-all">⟳ Actualiser les statuts</button></div>
+      <div class="pane on" style="border-top:1px solid var(--line)"><table class="dt" id="orders"></table></div>
+    </section>
+
+    <!-- ============ PARAMÈTRES ============ -->
+    <section class="view" id="view-params">
+      <div class="ph"><div><h1>Paramètres API</h1><div class="sub">Connexion du SM2 de démonstration aux API standard Openbravo</div></div></div>
+      <div class="pane on" style="border-top:1px solid var(--line)">
+        <fieldset><legend>Mode de connexion</legend>
+          <div class="grid3">
+            <label class="f">Mode<select data-s="mode">
+              <option value="direct">API Openbravo (Basic Auth)</option>
+              <option value="sim">Simulation (aucun appel réseau)</option></select></label>
+            <label class="f" style="grid-column:span 2">URL Openbravo (avec le contexte)<input data-s="base" placeholder="https://serveur/openbravo"></label>
+            <label class="f">Utilisateur<input data-s="user" autocomplete="off"></label>
+            <label class="f">Mot de passe<input data-s="pwd" type="password" autocomplete="new-password"></label>
+          </div>
+          <p class="hint">Identifiants conservés uniquement dans ce navigateur. Simulation : pour répéter la démo, ou en secours si le réseau tombe.</p>
+        </fieldset>
+        <fieldset><legend>Commande Openbravo</legend>
+          <div class="grid3">
+            <label class="f">Touchpoint (posTerminal, type External)<input data-s="terminal"></label>
+            <label class="f">Client (businessPartner, client anonyme du magasin)<input data-s="bp"></label>
+            <label class="f">Vendeur (salesRepresentative, optionnel)<input data-s="rep"></label>
+            <label class="f">Taux de TVA (search key)<input data-s="tax"></label>
+            <label class="f">Mode de livraison des lignes<select data-s="delivery"><option>PickAndCarry</option><option>HomeDelivery</option><option>PickupInStore</option></select></label>
+            <label class="f">Justificatif<select data-s="receipt"><option>Print</option><option>Email</option><option>Email and Print</option><option>None</option></select></label>
+            <label class="f">Verrouiller la commande en caisse<select data-s="lock"><option value="1">Oui (isEditable / allowAddProduct = false)</option><option value="0">Non</option></select></label>
+            <label class="f">Code magasin (numérotation)<input data-s="store"></label>
+            <label class="f">URL de la caisse (bouton Encaisser)<input data-s="pos" placeholder="https://serveur/openbravo/web/pos/"></label>
+          </div>
+        </fieldset>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button class="btn pri" id="btn-save">Enregistrer</button>
+          <button class="btn" id="btn-test">Tester la connexion</button>
+          <button class="btn" id="btn-reset">Réinitialiser les données de démo</button>
+          <span id="test-res" class="hint"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="drawer">
+  <div class="hd" id="drawer-hd"><b>Flux API</b><span class="cnt" id="drawer-cnt">0</span><span style="color:#8A97A6">Appels SM2 → Openbravo (requête et réponse)</span><span style="flex:1"></span><span id="drawer-arrow">▲</span></div>
+  <div class="body"><div class="list" id="log-list"></div><div class="det" id="log-det"><div><h6>Requête</h6><pre>—</pre></div><div><h6>Réponse</h6><pre>—</pre></div></div></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const CAT = {
+ "finishes": [
+  {
+   "code": "MATTWHITE",
+   "name": "Matt White",
+   "fr": "Blanc mat",
+   "sku": "WHT",
+   "coef": 1.0,
+   "color": "#F4F2EE"
+  },
+  {
+   "code": "SAGEGREEN",
+   "name": "Sage Green",
+   "fr": "Vert sauge",
+   "sku": "SAG",
+   "coef": 1.1,
+   "color": "#9CAF97"
+  },
+  {
+   "code": "NAVYBLUE",
+   "name": "Navy Blue",
+   "fr": "Bleu nuit",
+   "sku": "NAV",
+   "coef": 1.1,
+   "color": "#2B3A55"
+  },
+  {
+   "code": "NATURALOAK",
+   "name": "Natural Oak",
+   "fr": "Chêne naturel",
+   "sku": "OAK",
+   "coef": 1.15,
+   "color": "#C9A27A"
+  }
+ ],
+ "furniture": [
+  {
+   "key": "MB1P",
+   "fr": "Meuble bas 1 porte",
+   "row": "base",
+   "prices": {
+    "40": 169,
+    "60": 199
+   },
+   "fronts": {
+    "40": 1,
+    "60": 1
+   }
+  },
+  {
+   "key": "MB2P",
+   "fr": "Meuble bas 2 portes",
+   "row": "base",
+   "prices": {
+    "80": 279,
+    "90": 299
+   },
+   "fronts": {
+    "80": 2,
+    "90": 2
+   }
+  },
+  {
+   "key": "MBT3",
+   "fr": "Meuble bas 3 tiroirs",
+   "row": "base",
+   "prices": {
+    "60": 329,
+    "80": 379
+   },
+   "fronts": {
+    "60": 3,
+    "80": 3
+   }
+  },
+  {
+   "key": "MSE",
+   "fr": "Meuble sous-évier",
+   "row": "base",
+   "prices": {
+    "80": 249,
+    "90": 269
+   },
+   "fronts": {
+    "80": 2,
+    "90": 2
+   }
+  },
+  {
+   "key": "MBF",
+   "fr": "Meuble bas four encastrable",
+   "row": "base",
+   "prices": {
+    "60": 219
+   },
+   "fronts": {
+    "60": 1
+   }
+  },
+  {
+   "key": "MH1P",
+   "fr": "Meuble haut 1 porte",
+   "row": "wall",
+   "prices": {
+    "40": 119,
+    "60": 149
+   },
+   "fronts": {
+    "40": 1,
+    "60": 1
+   }
+  },
+  {
+   "key": "MH2P",
+   "fr": "Meuble haut 2 portes",
+   "row": "wall",
+   "prices": {
+    "80": 199,
+    "90": 219
+   },
+   "fronts": {
+    "80": 2,
+    "90": 2
+   }
+  },
+  {
+   "key": "COL",
+   "fr": "Colonne réfrigérateur",
+   "row": "tall",
+   "prices": {
+    "60": 499
+   },
+   "fronts": {
+    "60": 2
+   }
+  }
+ ],
+ "items": [
+  {
+   "sku": "SCH-PDT-BET-300",
+   "fr": "Plan de travail stratifié effet béton 300 cm",
+   "fam": "worktop",
+   "price": 289,
+   "type": "I"
+  },
+  {
+   "sku": "SCH-PDT-CHE-300",
+   "fr": "Plan de travail stratifié effet chêne 300 cm",
+   "fam": "worktop",
+   "price": 289,
+   "type": "I"
+  },
+  {
+   "sku": "SCH-PDT-QTZ-300",
+   "fr": "Plan de travail quartz blanc 300 cm",
+   "fam": "worktop",
+   "price": 1190,
+   "type": "I"
+  },
+  {
+   "sku": "SCH-CRED-300",
+   "fr": "Crédence assortie 300 cm",
+   "fam": "worktop",
+   "price": 179,
+   "type": "I"
+  },
+  {
+   "sku": "SCH-PLIN-240",
+   "fr": "Plinthe 240 cm",
+   "fam": "worktop",
+   "price": 39,
+   "type": "I"
+  },
+  {
+   "sku": "SCH-POIG-INX",
+   "fr": "Poignée barre inox",
+   "fam": "accessory",
+   "price": 12,
+   "type": "I"
+  },
+  {
+   "sku": "SCH-POIG-NOI",
+   "fr": "Poignée barre noir mat",
+   "fam": "accessory",
+   "price": 14,
+   "type": "I"
+  },
+  {
+   "sku": "SCH-EVI-1B",
+   "fr": "Évier inox 1 bac avec égouttoir",
+   "fam": "accessory",
+   "price": 189,
+   "type": "I"
+  },
+  {
+   "sku": "SCH-MIT-DCH",
+   "fr": "Mitigeur à douchette extractible",
+   "fam": "accessory",
+   "price": 159,
+   "type": "I"
+  },
+  {
+   "sku": "SCH-LED-SM",
+   "fr": "Kit éclairage LED sous meuble",
+   "fam": "accessory",
+   "price": 79,
+   "type": "I"
+  },
+  {
+   "sku": "SCH-EM-FOUR",
+   "fr": "Four multifonction pyrolyse 71 L",
+   "fam": "appliance",
+   "price": 699,
+   "type": "I"
+  },
+  {
+   "sku": "SCH-EM-IND",
+   "fr": "Table induction 4 foyers",
+   "fam": "appliance",
+   "price": 549,
+   "type": "I"
+  },
+  {
+   "sku": "SCH-EM-HOTTE",
+   "fr": "Hotte décorative murale 60 cm",
+   "fam": "appliance",
+   "price": 399,
+   "type": "I"
+  },
+  {
+   "sku": "SCH-EM-LVV",
+   "fr": "Lave-vaisselle tout intégrable 60 cm",
+   "fam": "appliance",
+   "price": 649,
+   "type": "I"
+  },
+  {
+   "sku": "SCH-EM-REF",
+   "fr": "Réfrigérateur-congélateur intégrable 178 cm",
+   "fam": "appliance",
+   "price": 899,
+   "type": "I"
+  },
+  {
+   "sku": "SCH-SRV-METRE",
+   "fr": "Métré technique à domicile",
+   "fam": "service",
+   "price": 99,
+   "type": "S"
+  },
+  {
+   "sku": "SCH-SRV-LIV",
+   "fr": "Livraison cuisine",
+   "fam": "service",
+   "price": 149,
+   "type": "S"
+  },
+  {
+   "sku": "SCH-SRV-POSE",
+   "fr": "Pose par module",
+   "fam": "service",
+   "price": 69,
+   "type": "S"
+  },
+  {
+   "sku": "SCH-SRV-PDT",
+   "fr": "Pose plan de travail",
+   "fam": "service",
+   "price": 149,
+   "type": "S"
+  },
+  {
+   "sku": "SCH-SRV-RAC",
+   "fr": "Raccordement électroménager",
+   "fam": "service",
+   "price": 59,
+   "type": "S"
+  }
+ ],
+ "prices": {
+  "SCH-MB1P-WHT-40": 169,
+  "SCH-MB1P-WHT-60": 199,
+  "SCH-MB1P-SAG-40": 189,
+  "SCH-MB1P-SAG-60": 219,
+  "SCH-MB1P-NAV-40": 189,
+  "SCH-MB1P-NAV-60": 219,
+  "SCH-MB1P-OAK-40": 189,
+  "SCH-MB1P-OAK-60": 229,
+  "SCH-MB2P-WHT-80": 279,
+  "SCH-MB2P-WHT-90": 299,
+  "SCH-MB2P-SAG-80": 309,
+  "SCH-MB2P-SAG-90": 329,
+  "SCH-MB2P-NAV-80": 309,
+  "SCH-MB2P-NAV-90": 329,
+  "SCH-MB2P-OAK-80": 319,
+  "SCH-MB2P-OAK-90": 339,
+  "SCH-MBT3-WHT-60": 329,
+  "SCH-MBT3-WHT-80": 379,
+  "SCH-MBT3-SAG-60": 359,
+  "SCH-MBT3-SAG-80": 419,
+  "SCH-MBT3-NAV-60": 359,
+  "SCH-MBT3-NAV-80": 419,
+  "SCH-MBT3-OAK-60": 379,
+  "SCH-MBT3-OAK-80": 439,
+  "SCH-MSE-WHT-80": 249,
+  "SCH-MSE-WHT-90": 269,
+  "SCH-MSE-SAG-80": 269,
+  "SCH-MSE-SAG-90": 299,
+  "SCH-MSE-NAV-80": 269,
+  "SCH-MSE-NAV-90": 299,
+  "SCH-MSE-OAK-80": 289,
+  "SCH-MSE-OAK-90": 309,
+  "SCH-MBF-WHT-60": 219,
+  "SCH-MBF-SAG-60": 239,
+  "SCH-MBF-NAV-60": 239,
+  "SCH-MBF-OAK-60": 249,
+  "SCH-MH1P-WHT-40": 119,
+  "SCH-MH1P-WHT-60": 149,
+  "SCH-MH1P-SAG-40": 129,
+  "SCH-MH1P-SAG-60": 159,
+  "SCH-MH1P-NAV-40": 129,
+  "SCH-MH1P-NAV-60": 159,
+  "SCH-MH1P-OAK-40": 139,
+  "SCH-MH1P-OAK-60": 169,
+  "SCH-MH2P-WHT-80": 199,
+  "SCH-MH2P-WHT-90": 219,
+  "SCH-MH2P-SAG-80": 219,
+  "SCH-MH2P-SAG-90": 239,
+  "SCH-MH2P-NAV-80": 219,
+  "SCH-MH2P-NAV-90": 239,
+  "SCH-MH2P-OAK-80": 229,
+  "SCH-MH2P-OAK-90": 249,
+  "SCH-COL-WHT-60": 499,
+  "SCH-COL-SAG-60": 549,
+  "SCH-COL-NAV-60": 549,
+  "SCH-COL-OAK-60": 569,
+  "SCH-PDT-BET-300": 289,
+  "SCH-PDT-CHE-300": 289,
+  "SCH-PDT-QTZ-300": 1190,
+  "SCH-CRED-300": 179,
+  "SCH-PLIN-240": 39,
+  "SCH-POIG-INX": 12,
+  "SCH-POIG-NOI": 14,
+  "SCH-EVI-1B": 189,
+  "SCH-MIT-DCH": 159,
+  "SCH-LED-SM": 79,
+  "SCH-EM-FOUR": 699,
+  "SCH-EM-IND": 549,
+  "SCH-EM-HOTTE": 399,
+  "SCH-EM-LVV": 649,
+  "SCH-EM-REF": 899,
+  "SCH-SRV-METRE": 99,
+  "SCH-SRV-LIV": 149,
+  "SCH-SRV-POSE": 69,
+  "SCH-SRV-PDT": 149,
+  "SCH-SRV-RAC": 59
+ }
+};
+const PATH_OL = '/org.openbravo.mobile.core.service.jsonrest/org.openbravo.retail.posterminal.ExternalOrderLoader';
+const PATH_GET = '/ws/org.openbravo.api.ExportService/Order/byDocumentNo';
+const LS = {set:'sm2demo.settings', prj:'sm2demo.project', ord:'sm2demo.orders', sim:'sm2demo.sim', seq:'sm2demo.seq'};
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const r2 = x => Math.round((x + Number.EPSILON) * 100) / 100;
+const eur = x => new Intl.NumberFormat('fr-FR', {style:'currency', currency:'EUR'}).format(x || 0);
+const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch(e) { return d; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {} };
+const today = () => new Date().toISOString().slice(0, 10);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(m, ms = 2800) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), ms); }
+
+/* ---------------- Paramètres ---------------- */
+const DEF_SET = {mode:'direct', base:'', user:'', pwd:'', terminal:'SM2-0001', bp:'', rep:'', tax:'TVA normale', delivery:'PickAndCarry', receipt:'Print', lock:'1', store:'0142', pos:''};
+let S = Object.assign({}, DEF_SET, load(LS.set, {}));
+if (S.mode !== 'sim') S.mode = 'direct';
+
+/* ---------------- Catalogue ---------------- */
+const FUR = Object.fromEntries(CAT.furniture.map(f => [f.key, f]));
+const ITEM = Object.fromEntries(CAT.items.map(i => [i.sku, i]));
+const FIN = Object.fromEntries(CAT.finishes.map(f => [f.code, f]));
+const SLOT = {LVV:{sku:'SCH-EM-LVV', fr:'Lave-vaisselle intégrable', row:'base', w:60}, HOTTE:{sku:'SCH-EM-HOTTE', fr:'Hotte murale', row:'wall', w:60}};
+const WORKTOPS = [['SCH-PDT-BET-300', '#A3A19C'], ['SCH-PDT-CHE-300', '#B98B5E'], ['SCH-PDT-QTZ-300', '#EEEDE9']];
+const HANDLES = [['SCH-POIG-NOI', '#222'], ['SCH-POIG-INX', '#AEB4BA']];
+const APPS = [['four', 'SCH-EM-FOUR', 'dans le meuble bas four'], ['ind', 'SCH-EM-IND', 'sur le meuble bas four'], ['ref', 'SCH-EM-REF', 'dans la colonne']];
+const OPTS = [['evier', 'Évier inox + mitigeur', 'si meuble sous-évier'], ['credence', 'Crédence assortie', ''], ['led', 'Éclairage LED sous meubles hauts', ''], ['livraison', 'Livraison', ''], ['pose', 'Pose et raccordements', ''], ['metre', 'Métré technique à domicile', '']];
+const PRESETS = {
+  'Linéaire 3,20 m': {base:[['COL',60],['MBT3',60],['MBF',60],['MSE',80],['LVV',60]], wall:[['MH1P',60],['HOTTE',60],['MH2P',80],['MH1P',60]], app:{four:1, ind:1, ref:1}},
+  'Compacte 2,40 m': {base:[['MBT3',60],['MBF',60],['MSE',80],['MB1P',40]], wall:[['MH1P',60],['HOTTE',60],['MH2P',80],['MH1P',40]], app:{four:1, ind:1, ref:0}},
+  'Grande 4,40 m': {base:[['COL',60],['MB2P',90],['MBF',60],['MBT3',80],['MSE',90],['LVV',60]], wall:[['MH2P',90],['HOTTE',60],['MH2P',80],['MH2P',90],['MH1P',60]], app:{four:1, ind:1, ref:1}},
+};
+const skuOf = (t, w, fin) => SLOT[t] ? SLOT[t].sku : `SCH-${t}-${FIN[fin].sku}-${w}`;
+const priceOf = sku => CAT.prices[sku];
+const labelOf = (t, w) => SLOT[t] ? SLOT[t].fr : `${FUR[t].fr} ${w}`;
+
+/* ---------------- Projet ---------------- */
+function nextSeq() { const s = load(LS.seq, 86) + 1; save(LS.seq, s); return s; }
+function newProject(presetName = 'Linéaire 3,20 m') {
+  const seq = nextSeq(), yy = String(new Date().getFullYear()).slice(-2);
+  const p = PRESETS[presetName];
+  return {
+    seq, no:`PRJ-${S.store}-${yy}-${String(seq).padStart(4,'0')}`, docNo:`SM2-${S.store}-${yy}${String(seq).padStart(6,'0')}`,
+    client:{civ:'M. et Mme', nom:'Lefebvre', prenom:'Claire et Thomas', type:'Particulier', adr:'12 rue des Tilleuls', cp:'59160', ville:'Lomme', tel:'06 12 34 56 78', mail:'lefebvre.demo@example.com', nature:'Rénovation', piece:'Cuisine', pose:'', origine:'Visite magasin'},
+    finish:'SAGEGREEN', handle:'SCH-POIG-NOI', worktop:'SCH-PDT-BET-300',
+    opt:{evier:1, credence:0, led:1, livraison:1, pose:1, metre:0},
+    app:Object.assign({}, p.app), base:p.base.map(([t,w]) => ({t,w})), wall:p.wall.map(([t,w]) => ({t,w})),
+    status:'devis', validatedAt:null
+  };
+}
+let P = load(LS.prj, null) || newProject();
+let ORD = load(LS.ord, {});
+const saveP = () => save(LS.prj, P);
+const sent = () => !!(ORD[P.docNo] && ORD[P.docNo].sentAt);
+
+/* ---------------- Lignes de commande ---------------- */
+function computeLines() {
+  const L = new Map();
+  const add = (sku, qty, fam, label) => { if (!qty) return; const e = L.get(sku) || {sku, qty:0, fam, label:label || (ITEM[sku] && ITEM[sku].fr) || sku, pu:priceOf(sku)}; e.qty += qty; L.set(sku, e); };
+  const fin = FIN[P.finish];
+  let fronts = 0, modules = 0, apps = 0, wallMods = 0;
+  for (const m of [...P.base, ...P.wall]) {
+    if (SLOT[m.t]) { add(SLOT[m.t].sku, 1, 'app'); apps++; if (m.t === 'LVV') fronts++; continue; }
+    const f = FUR[m.t]; add(skuOf(m.t, m.w, P.finish), 1, 'fur', `${f.fr} ${m.w} cm · ${fin.fr}`);
+    fronts += f.fronts[m.w] || 1; modules++; if (f.row === 'wall') wallMods++;
+  }
+  const hasMSE = P.base.some(m => m.t === 'MSE'), hasMBF = P.base.some(m => m.t === 'MBF'), hasCOL = P.base.some(m => m.t === 'COL');
+  const wtLen = P.base.filter(m => m.t !== 'COL').reduce((s, m) => s + m.w, 0);
+  const baseLen = P.base.reduce((s, m) => s + m.w, 0);
+  if (wtLen) add(P.worktop, Math.ceil(wtLen / 300), 'wt');
+  if (P.opt.credence && wtLen) add('SCH-CRED-300', Math.ceil(wtLen / 300), 'wt');
+  if (baseLen) add('SCH-PLIN-240', Math.ceil(baseLen / 240), 'wt');
+  add(P.handle, fronts, 'wt');
+  if (P.opt.evier && hasMSE) { add('SCH-EVI-1B', 1, 'wt'); add('SCH-MIT-DCH', 1, 'wt'); }
+  if (P.opt.led && wallMods) add('SCH-LED-SM', wallMods, 'wt');
+  for (const [k, sku] of APPS) if (P.app[k]) { add(sku, 1, 'app'); apps++; }
+  if (P.opt.metre) add('SCH-SRV-METRE', 1, 'srv');
+  if (P.opt.livraison) add('SCH-SRV-LIV', 1, 'srv');
+  if (P.opt.pose) { add('SCH-SRV-POSE', modules, 'srv'); if (wtLen) add('SCH-SRV-PDT', 1, 'srv'); add('SCH-SRV-RAC', apps, 'srv'); }
+  const order = {fur:0, wt:1, app:2, srv:3};
+  const lines = [...L.values()].sort((a, b) => order[a.fam] - order[b.fam]).map(e => {
+    const gross = r2(e.pu * e.qty), net = r2(gross / 1.2); return Object.assign(e, {gross, net, tax:r2(gross - net)});
+  });
+  const gross = r2(lines.reduce((s, l) => s + l.gross, 0)), net = r2(lines.reduce((s, l) => s + l.net, 0));
+  const warns = [];
+  if (P.app.four && !hasMBF) warns.push('Four sélectionné sans meuble bas four : ajoutez un « Meuble bas four encastrable 60 ».');
+  if (P.app.ind && !hasMBF) warns.push('Table induction : prévoir un meuble bas four (ou un meuble bas 60) sous la plaque.');
+  if (P.app.ref && !hasCOL) warns.push('Réfrigérateur intégrable sans colonne : ajoutez une « Colonne réfrigérateur 60 ».');
+  if (P.app.ind && !P.wall.some(m => m.t === 'HOTTE')) warns.push('Aucune hotte au-dessus de la plaque.');
+  return {lines, gross, net, tax:r2(gross - net), baseLen, wtLen, modules, fronts, warns};
+}
+
+/* ---------------- Rendu : implantation ---------------- */
+function renderImpl() {
+  $('#sw-finish').innerHTML = CAT.finishes.map(f => `<button class="sw ${P.finish === f.code ? 'on' : ''}" data-fin="${f.code}"><i style="background:${f.color}"></i><span>${f.fr}<small>${f.coef === 1 ? 'prix de base' : '+' + Math.round((f.coef - 1) * 100) + ' %'}</small></span></button>`).join('');
+  $('#r-handle').innerHTML = HANDLES.map(([s]) => `<label class="opt"><input type="radio" name="h" value="${s}" ${P.handle === s ? 'checked' : ''}>${ITEM[s].fr}<span class="pr">${eur(ITEM[s].price)} /u</span></label>`).join('');
+  $('#r-worktop').innerHTML = WORKTOPS.map(([s]) => `<label class="opt"><input type="radio" name="wt" value="${s}" ${P.worktop === s ? 'checked' : ''}>${ITEM[s].fr.replace('Plan de travail ', '')}<span class="pr">${eur(ITEM[s].price)}</span></label>`).join('');
+  $('#c-app').innerHTML = APPS.map(([k, s, h]) => `<label class="opt"><input type="checkbox" data-app="${k}" ${P.app[k] ? 'checked' : ''}>${ITEM[s].fr}<span class="pr">${eur(ITEM[s].price)}</span></label>`).join('') + '<div class="hint">Hotte et lave-vaisselle : à placer dans les rangées depuis le catalogue.</div>';
+  $('#c-opt').innerHTML = OPTS.map(([k, l, h]) => `<label class="opt"><input type="checkbox" data-opt="${k}" ${P.opt[k] ? 'checked' : ''}>${l}${h ? `<span class="pr">${h}</span>` : ''}</label>`).join('');
+  $('#presets').innerHTML = Object.keys(PRESETS).map(n => `<button class="btn" data-preset="${n}">${n}</button>`).join(' ');
+  const cat = [['Meubles bas', 'base'], ['Meubles hauts', 'wall'], ['Colonnes', 'tall']].map(([t, row]) =>
+    `<h5>${t}</h5>` + CAT.furniture.filter(f => f.row === row).map(f => `<div class="it"><span class="nm">${f.fr}</span>${Object.keys(f.prices).map(w => `<button class="w" data-add="${f.key}" data-w="${w}" title="${eur(priceOf(skuOf(f.key, +w, P.finish)))}">${w}</button>`).join('')}</div>`).join('')).join('')
+    + `<h5>Électroménager encastré</h5>` + Object.entries(SLOT).map(([k, s]) => `<div class="it"><span class="nm">${ITEM[s.sku].fr}</span><button class="w" data-add="${k}" data-w="60" title="${eur(ITEM[s.sku].price)}">60</button></div>`).join('');
+  $('#catalog').innerHTML = cat;
+  const chip = (m, row, i) => `<span class="chip ${SLOT[m.t] ? 'app' : ''}"><b>${esc(labelOf(m.t, m.w))}</b><button data-mv="${row}:${i}:-1" title="Déplacer à gauche">◀</button><button data-mv="${row}:${i}:1" title="Déplacer à droite">▶</button><button data-rm="${row}:${i}" title="Retirer">✕</button></span>`;
+  $('#row-wall').innerHTML = P.wall.map((m, i) => chip(m, 'wall', i)).join('') || '<span class="hint">vide</span>';
+  $('#row-base').innerHTML = P.base.map((m, i) => chip(m, 'base', i)).join('') || '<span class="hint">vide</span>';
+  const c = computeLines();
+  $('#impl-kpis').innerHTML = `<div class="kpi"><small>Linéaire</small><b>${(c.baseLen / 100).toFixed(2).replace('.', ',')} m</b></div><div class="kpi"><small>Modules</small><b>${c.modules}</b></div><div class="kpi"><small>Façades</small><b>${c.fronts}</b></div><div class="kpi"><small>Total TTC</small><b>${eur(c.gross)}</b></div>`;
+  $('#warns').innerHTML = c.warns.map(w => `<div class="warn">⚠ ${esc(w)}</div>`).join('');
+  drawElevation(c);
+  $('#lockbanner').innerHTML = sent() ? '<div class="banner info">🔒 Commande transmise à la caisse : implantation figée. Toute modification passera par un avenant.</div>' : '';
+  $('#pane-impl').classList.toggle('locked', sent());
+  $('#pane-client').classList.toggle('locked', sent());
+}
+
+function drawElevation(c) {
+  const fin = FIN[P.finish], fc = fin.color, dark = shade(fc, -28), hc = HANDLES.find(h => h[0] === P.handle)[1];
+  const wtc = WORKTOPS.find(w => w[0] === P.worktop)[1];
+  const lum = (n => ((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 255000)(parseInt(fc.slice(1), 16)), lbl = lum < 0.5 ? '#C9D2DE' : dark;
+  const H = 250, y = h => H - h; // h en cm depuis le sol
+  const total = Math.max(c.baseLen, P.wall.reduce((s, m) => s + m.w, 0) + leadCol(), 200);
+  const W = total + 40; let s = '';
+  s += `<rect x="0" y="0" width="${W}" height="${y(0)}" fill="#F7F6F3"/><rect x="0" y="${y(0)}" width="${W}" height="10" fill="#D9D5CE"/>`;
+  s += `<line x1="0" y1="${y(0)}" x2="${W}" y2="${y(0)}" stroke="#8C877F" stroke-width="0.6"/>`;
+  const ox = 20; let x = ox;
+  const door = (x0, y0, w, h, hx, hy, vertical = true) => `<rect x="${x0 + 1}" y="${y0 + 1}" width="${w - 2}" height="${h - 2}" fill="${fc}" stroke="${dark}" stroke-width="0.5"/>` + (vertical ? `<rect x="${hx}" y="${hy}" width="1.4" height="14" rx="0.7" fill="${hc}"/>` : `<rect x="${hx}" y="${hy}" width="16" height="1.4" rx="0.7" fill="${hc}"/>`);
+  // rangée basse
+  for (const m of P.base) {
+    const w = m.w;
+    if (m.t === 'COL') {
+      const top = y(220), bot = y(10);
+      s += `<rect x="${x}" y="${top}" width="${w}" height="${bot - top}" fill="${dark}"/>`;
+      s += door(x, top, w, 128, x + w - 6, top + 100) + door(x, top + 128, w, bot - top - 128, x + w - 6, top + 132);
+      if (P.app.ref) s += `<text x="${x + w / 2}" y="${top + 64}" font-size="5" text-anchor="middle" fill="${lbl}">réfrigérateur</text>`;
+    } else {
+      const top = y(82), bot = y(10), h = bot - top;
+      s += `<rect x="${x}" y="${top}" width="${w}" height="${h}" fill="${dark}"/>`;
+      if (m.t === 'MBT3') { for (let k = 0; k < 3; k++) s += door(x, top + k * h / 3, w, h / 3, x + w / 2 - 8, top + k * h / 3 + 4, false); }
+      else if (m.t === 'MB2P' || m.t === 'MSE') { s += door(x, top, w / 2, h, x + w / 2 - 5, top + 5) + door(x + w / 2, top, w / 2, h, x + w / 2 + 3.6, top + 5); }
+      else if (m.t === 'MBF') {
+        if (P.app.four) { s += `<rect x="${x + 2}" y="${top + 2}" width="${w - 4}" height="${h - 16}" fill="#2B2B2E" stroke="#111" stroke-width="0.5"/><rect x="${x + 6}" y="${top + 10}" width="${w - 12}" height="${h - 30}" fill="#3C3F45"/><rect x="${x + 8}" y="${top + 5}" width="${w - 16}" height="1.4" fill="#BFC4CA"/>`; s += door(x, bot - 14, w, 14, x + w / 2 - 8, bot - 8, false); }
+        else s += door(x, top, w, h, x + w - 6, top + 5);
+      }
+      else if (m.t === 'LVV') { s += door(x, top, w, h, x + w / 2 - 8, top + 4, false) + `<text x="${x + w / 2}" y="${top + h / 2 + 2}" font-size="5" text-anchor="middle" fill="${lbl}">lave-vaisselle</text>`; }
+      else s += door(x, top, w, h, x + w - 6, top + 5);
+      // plan de travail, plinthe
+      s += `<rect x="${x - 0.2}" y="${y(86)}" width="${w + 0.4}" height="4" fill="${wtc}" stroke="#7A766F" stroke-width="0.3"/>`;
+      if (m.t === 'MBF' && P.app.ind) s += `<rect x="${x + 3}" y="${y(87.8)}" width="${w - 6}" height="1.8" rx="0.4" fill="#151517"/>`;
+      if (m.t === 'MSE' && P.opt.evier) s += `<rect x="${x + w / 2 - 22}" y="${y(86.6)}" width="44" height="0.8" fill="#8E959C"/><path d="M${x + w / 2 + 14} ${y(86)} v-18 q0 -6 -6 -6 h-4" fill="none" stroke="#9AA1A8" stroke-width="1.4"/>`;
+      if (P.opt.credence) s += `<rect x="${x}" y="${y(150)}" width="${w}" height="${y(86) - y(150)}" fill="${wtc}" opacity="0.35"/>`;
+    }
+    s += `<rect x="${x}" y="${y(10)}" width="${w}" height="10" fill="${shade(fc, -40)}"/>`;
+    s += `<text x="${x + w / 2}" y="${y(0) + 7}" font-size="4.6" text-anchor="middle" fill="#57524B">${m.t === 'LVV' ? 'LV' : m.t} ${w}</text>`;
+    x += w;
+  }
+  // rangée haute
+  x = ox + leadCol();
+  for (const m of P.wall) {
+    const w = m.w, top = y(220), h = 70;
+    if (m.t === 'HOTTE') {
+      s += `<rect x="${x + w / 2 - 11}" y="${top}" width="22" height="${y(165) - top}" fill="#C9CED3" stroke="#8F969D" stroke-width="0.4"/><path d="M${x + 4} ${y(155)} L${x + w - 4} ${y(155)} L${x + w / 2 + 14} ${y(165)} L${x + w / 2 - 14} ${y(165)} Z" fill="#BFC5CB" stroke="#8F969D" stroke-width="0.4"/>`;
+    } else {
+      s += `<rect x="${x}" y="${top}" width="${w}" height="${h}" fill="${dark}"/>`;
+      if (m.t === 'MH2P') s += door(x, top, w / 2, h, x + w / 2 - 5, top + h - 19) + door(x + w / 2, top, w / 2, h, x + w / 2 + 3.6, top + h - 19);
+      else s += door(x, top, w, h, x + w - 6, top + h - 19);
+      if (P.opt.led) s += `<rect x="${x + 3}" y="${top + h}" width="${w - 6}" height="1" fill="#FFD54A"/><rect x="${x + 3}" y="${top + h + 1}" width="${w - 6}" height="10" fill="url(#glow)"/>`;
+    }
+    x += w;
+  }
+  // cote
+  const L = c.baseLen;
+  s += `<g stroke="#57524B" stroke-width="0.4"><line x1="${ox}" y1="${y(0) + 9}" x2="${ox}" y2="${y(0) + 13}"/><line x1="${ox + L}" y1="${y(0) + 9}" x2="${ox + L}" y2="${y(0) + 13}"/><line x1="${ox}" y1="${y(0) + 11}" x2="${ox + L}" y2="${y(0) + 11}"/></g>`;
+  const svg = $('#elev');
+  svg.setAttribute('viewBox', `0 0 ${W} ${H + 26}`);
+  svg.innerHTML = `<defs><linearGradient id="glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9A8" stop-opacity=".8"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></linearGradient></defs>` + s
+    + `<text x="${ox + L / 2}" y="${H + 22}" font-size="6" text-anchor="middle" fill="#3D3A35" font-weight="600">${(L / 100).toFixed(2).replace('.', ',')} m · ${esc(fin.fr)}</text>`;
+}
+const leadCol = () => { let s = 0; for (const m of P.base) { if (m.t === 'COL') s += m.w; else break; } return s; };
+function shade(hex, pct) { const n = parseInt(hex.slice(1), 16); const f = v => Math.max(0, Math.min(255, Math.round(v + (pct / 100) * (pct < 0 ? v : 255 - v)))); return '#' + [n >> 16, (n >> 8) & 255, n & 255].map(f).map(v => v.toString(16).padStart(2, '0')).join(''); }
+
+/* ---------------- Rendu : chiffrage ---------------- */
+const FAM = {fur:'Mobilier', wt:'Plans de travail, finitions et accessoires', app:'Électroménager', srv:'Prestations'};
+function renderQuote() {
+  const c = computeLines(); let h = '<tr><th>Référence</th><th>Désignation</th><th class="n">Qté</th><th class="n">PU TTC</th><th class="n">Total TTC</th></tr>', cur = '';
+  for (const l of c.lines) {
+    if (l.fam !== cur) { cur = l.fam; const sub = c.lines.filter(x => x.fam === cur).reduce((s, x) => s + x.gross, 0); h += `<tr class="grp"><td colspan="4">${FAM[cur]}</td><td class="n">${eur(sub)}</td></tr>`; }
+    h += `<tr><td><code>${l.sku}</code></td><td>${esc(l.label)}</td><td class="n">${l.qty}</td><td class="n">${eur(l.pu)}</td><td class="n">${eur(l.gross)}</td></tr>`;
+  }
+  $('#quote').innerHTML = h;
+  $('#totals').innerHTML = `<tr><td>Total HT</td><td class="n">${eur(c.net)}</td></tr><tr><td>TVA 20 %</td><td class="n">${eur(c.tax)}</td></tr><tr class="tot"><td>Total TTC</td><td class="n">${eur(c.gross)}</td></tr><tr><td>Nombre de lignes</td><td class="n">${c.lines.length}</td></tr>`;
+  const ac = r2(c.gross * 0.3);
+  $('#sched').innerHTML = `<tr><th>Échéance</th><th>Exigible</th><th class="n">Montant</th></tr><tr><td>Acompte 30 %</td><td>À la commande</td><td class="n">${eur(ac)}</td></tr><tr><td>Solde</td><td>À la pose</td><td class="n">${eur(r2(c.gross - ac))}</td></tr>`;
+  $('#btn-validate').disabled = P.status !== 'devis' || !c.lines.length;
+  $('#btn-validate').textContent = P.status === 'devis' ? 'Valider le devis → commande' : 'Devis validé ✓';
+}
+
+/* ---------------- Payload External Order Loader ---------------- */
+const hex32 = () => [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+function buildPayload(messageId) {
+  const c = computeLines(), cl = P.client, lock = S.lock === '1';
+  const lines = c.lines.map((l, i) => ({
+    lineNo:(i + 1) * 10, product:l.sku, qty:l.qty, grossAmount:l.gross, grossListPrice:l.pu, baseGrossUnitPrice:l.pu,
+    netAmount:l.net, taxAmount:l.tax, deliveryMode:S.delivery, description:l.label.slice(0, 255),
+    taxLines:[{tax:S.tax, rate:20, netAmount:l.net, taxAmount:l.tax}]
+  }));
+  const o = {
+    documentNo:P.docNo, orderDate:today(), pOSSBusinessDate:today(), orderReference:P.no,
+    description:`Projet cuisine ${P.no} - ${cl.civ} ${cl.nom} - ${cl.cp} ${cl.ville} - acompte 30 % à la commande, solde à la pose`.slice(0, 255),
+    currency:'EUR', step:'create', grossAmount:c.gross, netAmount:c.net, businessPartner:S.bp || 'A_RENSEIGNER',
+    priceIncludesTax:true, deliveryReceiptOption:S.receipt, obpos2Isdraftorder:false,
+    lines, taxes:[{tax:S.tax, rate:20, grossAmount:c.gross, netAmount:c.net, taxAmount:c.tax}]
+  };
+  if (S.receipt.startsWith('Email')) o.deliveryReceiptDestination = cl.mail;
+  if (S.rep) o.salesRepresentative = S.rep;
+  if (lock) Object.assign(o, {isEditable:false, allowAddProduct:false, isCustomerUneditable:true});
+  return {messageId, posTerminal:S.terminal, channel:'External', data:[o]};
+}
+
+/* ---------------- Couche API (réel / simulation) + journal ---------------- */
+const LOG = [];
+function logCall(e) { LOG.unshift(e); renderLog(0); }
+function renderLog(sel) {
+  $('#drawer-cnt').textContent = LOG.length;
+  $('#log-list').innerHTML = LOG.map((e, i) => `<div class="ent ${i === sel ? 'on' : ''}" data-log="${i}"><span class="m ${e.method}">${e.method}</span>${esc(e.label)}<span class="st ${e.ok ? 'ok' : 'ko'}">${e.status}</span><span class="u">${esc(e.url)} · ${e.ms} ms · ${e.ts}</span></div>`).join('') || '<div class="ent">Aucun appel pour le moment.</div>';
+  const e = LOG[sel];
+  if (e) $('#log-det').innerHTML = `<div><h6>Requête · ${e.method} ${esc(e.url)}</h6><pre>${esc(e.req ? JSON.stringify(e.req, null, 2) : '(pas de corps)')}</pre></div><div><h6>Réponse · HTTP ${e.status}</h6><pre>${esc(typeof e.res === 'string' ? e.res : JSON.stringify(e.res, null, 2))}</pre></div>`;
+}
+async function api(method, path, body, label) {
+  const t0 = performance.now(), ts = new Date().toLocaleTimeString('fr-FR');
+  const shown = (S.mode === 'sim' ? '(simulation) ' : '') + path;
+  let status, res, ok;
+  try {
+    if (S.mode === 'sim') { ({status, res} = await simServer(method, path, body)); }
+    else {
+      if (!S.base) throw new Error("URL Openbravo non renseignée (Paramètres API).");
+      const h = {'Accept':'application/json'};
+      if (body) h['Content-Type'] = 'application/json';
+      if (S.user) h['Authorization'] = 'Basic ' + btoa(unescape(encodeURIComponent(S.user + ':' + S.pwd)));
+      const r = await fetch(S.base.replace(/\/+$/, '') + path, {method, headers:h, body:body ? JSON.stringify(body) : undefined});
+      status = r.status; const txt = await r.text(); try { res = JSON.parse(txt); } catch(e) { res = txt; }
+    }
+    ok = status >= 200 && status < 300 && !(res && res.response && res.response.status === -1);
+  } catch (e) {
+    status = 'ERR'; ok = false;
+    res = e instanceof TypeError ? 'Appel bloqué par le navigateur (CORS) ou serveur injoignable : vérifier l\'URL et que le serveur autorise l\'origine de ce site.' : e.message;
+  }
+  logCall({method, url:shown, label, req:body, res, status, ok, ms:Math.round(performance.now() - t0), ts});
+  return {status, res, ok};
+}
+
+/* Simulation : reproduit les réponses documentées (idempotence messageId incluse) */
+async function simServer(method, path, body) {
+  await new Promise(r => setTimeout(r, 350 + Math.random() * 400));
+  const db = load(LS.sim, {orders:{}, msg:{}});
+  if (method === 'POST' && path === PATH_OL) {
+    if (db.msg[body.messageId]) return {status:200, res:db.msg[body.messageId]};
+    const o = body.data[0];
+    if (!o.documentNo || o.documentNo.length > 25) return {status:400, res:{response:{status:-1, error:{message:'The documentNo field cannot exceed 25 characters in External Order Loader requests.', messageType:'Error'}, totalRows:0}}};
+    if (db.orders[o.documentNo]) return {status:200, res:{response:{status:-1, error:{message:`An order with document number ${o.documentNo} already exists`, messageType:'Error'}, totalRows:0}}};
+    db.orders[o.documentNo] = {id:hex32(), documentNo:o.documentNo, orderDate:o.orderDate, businessDate:o.pOSSBusinessDate, terminal:body.posTerminal, touchpoint:body.posTerminal,
+      businessPartner:o.businessPartner, currency:'EUR', grossAmount:o.grossAmount, netAmount:o.netAmount, description:o.description, docStatus:'CO', isLayaway:true, isCancelled:false, isDelivered:false,
+      lines:o.lines.map(l => ({product:l.product, quantity:l.qty, grossAmount:l.grossAmount})), payments:[]};
+    const res = {response:{status:0, result:'0', contextInfo:{userId:'100', roleId:'463683CFA16C40C0A4EC8CF934114146', orgId:'D270A5AC50874F8BA67A88EE977F8E3B', clientId:'39363B0921BB4293B48383844325E84C'}}};
+    db.msg[body.messageId] = res; save(LS.sim, db); return {status:200, res};
+  }
+  if (method === 'GET' && path.startsWith(PATH_GET)) {
+    const dn = decodeURIComponent(path.split('documentNo=')[1] || '');
+    const o = db.orders[dn];
+    if (!o) return {status:400, res:{errors:[{status:400, title:'Bad Request', detail:'empty data array'}]}};
+    return {status:200, res:{data:[o], links:null}};
+  }
+  return {status:404, res:'not found'};
+}
+function simPay(kind) {
+  const db = load(LS.sim, {orders:{}, msg:{}}), o = db.orders[P.docNo]; if (!o) return toast('Commande inconnue côté simulation : envoyez-la d\'abord.');
+  const paid = o.payments.reduce((s, p) => s + p.amount, 0), rest = r2(o.grossAmount - paid);
+  const amt = kind === 'acompte' ? r2(o.grossAmount * 0.3) : rest; if (amt <= 0) return toast('Commande déjà soldée.');
+  const pt = kind === 'acompte' ? {name:'Carte bancaire', paymentType:'CreditDebit'} : {name:'Chèque', paymentType:'Check'};
+  o.payments.push(Object.assign({id:hex32(), currency:'EUR', amount:amt, paidAmount:amt, rate:1, paymentDate:new Date().toISOString(), lineNo:o.payments.length + 1}, pt));
+  if (r2(paid + amt) >= o.grossAmount) { o.docStatus = 'CO'; o.isLayaway = false; }
+  save(LS.sim, db); toast(`Simulation : règlement ${pt.name} de ${eur(amt)} enregistré en caisse.`); refreshStatus();
+}
+
+/* ---------------- Envoi & suivi ---------------- */
+async function sendOrder(resend = false) {
+  const prev = ORD[P.docNo];
+  if (prev && prev.sentAt && !resend) return;
+  const messageId = (prev && prev.messageId) || hex32();
+  const payload = (prev && prev.payload && resend) ? prev.payload : buildPayload(messageId);
+  $('#btn-send').disabled = true;
+  const r = await api('POST', PATH_OL, payload, resend ? 'Order Loader · renvoi (même messageId)' : 'Order Loader · création commande');
+  const c = computeLines();
+  if (r.ok) {
+    ORD[P.docNo] = Object.assign(prev || {}, {docNo:P.docNo, project:P.no, client:`${P.client.civ} ${P.client.nom}`, date:today(), gross:payload.data[0].grossAmount, messageId, payload, sentAt:(prev && prev.sentAt) || new Date().toISOString()});
+    save(LS.ord, ORD);
+    toast(resend ? 'Renvoi accepté : même messageId, aucune commande en double.' : `Commande ${P.docNo} transmise à la caisse.`);
+    renderAll(); setTimeout(refreshStatus, 1200);
+  } else {
+    const m = r.res && r.res.response && r.res.response.error ? r.res.response.error.message : (typeof r.res === 'string' ? r.res : 'voir le flux API');
+    toast('Échec de l\'envoi : ' + m, 6000); openDrawer(true);
+    $('#btn-send').disabled = false;
+  }
+}
+const DOCST = {CO:'Réservée (Booked)', CL:'Clôturée', DR:'Brouillon', VO:'Annulée', WP:'Non payée', IP:'En cours'};
+async function refreshStatus(docNo = P.docNo, quiet = false) {
+  const o = ORD[docNo]; if (!o || !o.sentAt) return;
+  const r = await api('GET', PATH_GET + '?documentNo=' + encodeURIComponent(docNo), null, 'Suivi · Order/byDocumentNo');
+  const d = r.ok && r.res && r.res.data && r.res.data[0];
+  if (d) {
+    const pays = (d.payments || []).map(p => ({name:p.name || (p.paymentMethod && p.paymentMethod.description) || p.paymentType, type:p.paymentType, amount:+(p.amount ?? p.paidAmount ?? 0), date:p.paymentDate || p.creationDate}));
+    const paid = r2(pays.reduce((s, p) => s + p.amount, 0));
+    o.status = {found:true, docStatus:d.docStatus, gross:d.grossAmount, paid, rest:r2(d.grossAmount - paid), pays, isCancelled:d.isCancelled, isDelivered:d.isDelivered, terminal:d.touchpoint || d.terminal, readAt:new Date().toISOString()};
+  } else {
+    o.status = Object.assign(o.status || {}, {found:false, readAt:new Date().toISOString(), err:r.status});
+  }
+  save(LS.ord, ORD); renderHeader(); renderCommande(); renderOrders();
+}
+function sm2Status(o) {
+  if (!o || !o.sentAt) return ['Devis', ''];
+  const s = o.status;
+  if (!s || !s.found) return ['Transmise à la caisse', 'blue'];
+  if (s.isCancelled) return ['Annulée', 'red'];
+  if (s.paid >= s.gross - 0.005) return ['Soldée', 'green'];
+  if (s.paid > 0) return [`Acompte encaissé (${Math.round(s.paid / s.gross * 100)} %)`, 'amber'];
+  return ['En attente de règlement', 'blue'];
+}
+const PT = {Cash:'Espèces', Check:'Chèque', CreditDebit:'Carte bancaire', Financing:'Financement', Voucher:'Avoir', GiftCard:'Carte cadeau'};
+
+function renderCommande() {
+  const o = ORD[P.docNo], c = computeLines(), validated = P.status !== 'devis';
+  $('#cmd-empty').style.display = validated ? 'none' : ''; $('#cmd-body').style.display = validated ? '' : 'none';
+  if (!validated) return;
+  const s = o && o.status, isSent = !!(o && o.sentAt);
+  const gross = isSent ? o.gross : c.gross;
+  const steps = [['Devis validé', true], ['Transmise à la caisse', isSent], ['Intégrée dans Openbravo', !!(s && s.found)], ['Acompte encaissé', !!(s && s.paid > 0)], ['Soldée', !!(s && s.found && s.paid >= s.gross - 0.005)]];
+  const curIdx = steps.findIndex(x => !x[1]);
+  $('#timeline').innerHTML = steps.map(([l, ok], i) => `<div class="step ${ok ? 'ok' : (i === curIdx ? 'cur' : '')}"><span class="dot">${ok ? '✓' : i + 1}</span><div>${l}</div></div>`).join('');
+  $('#cmd-kv').innerHTML = `<dt>N° de commande</dt><dd class="mono">${P.docNo}</dd><dt>Référence projet</dt><dd class="mono">${P.no}</dd><dt>Client</dt><dd>${esc(P.client.civ + ' ' + P.client.nom)}</dd><dt>Date</dt><dd>${new Date(P.validatedAt || Date.now()).toLocaleDateString('fr-FR')}</dd><dt>Montant TTC</dt><dd>${eur(gross)}</dd><dt>Lignes</dt><dd>${c.lines.length}</dd><dt>Touchpoint</dt><dd class="mono">${esc(S.terminal)}</dd>`;
+  $('#btn-send').disabled = isSent;
+  $('#btn-send').innerHTML = isSent ? '✓ Transmise à la caisse' : '⇪ Envoyer en caisse (External Order Loader)';
+  $('#send-info').innerHTML = isSent ? `Transmise le ${new Date(o.sentAt).toLocaleString('fr-FR')} · messageId <span class="mono">${o.messageId}</span> · <button class="btn link" id="btn-resend">renvoyer (test d'idempotence)</button>` : 'Une seule requête POST, API standard, aucune ressaisie en caisse.';
+  $('#btn-pos').disabled = !isSent;
+  $('#pos-hint').innerHTML = `Ouvre la caisse Openbravo et copie le n° <b class="mono">${P.docNo}</b> : le vendeur le recherche dans la caisse, charge la commande et encaisse.` + (S.pos ? '' : ' <span style="color:var(--warn)">(URL de la caisse à renseigner dans Paramètres API)</span>');
+  // suivi
+  if (!isSent) { $('#track-msg').innerHTML = '<div class="banner info">La commande n\'est pas encore transmise à la caisse.</div>'; $('#track-kpis').innerHTML = ''; $('#pay-table').innerHTML = ''; $('#track-read').textContent = ''; $('#simbar').innerHTML = ''; return; }
+  const [lab, col] = sm2Status(o);
+  $('#track-msg').innerHTML = !s ? '<div class="banner info">Lecture du statut en cours…</div>'
+    : !s.found ? `<div class="banner warn">Commande pas encore visible via l'API (intégration en cours ou paramétrage à vérifier). Dernière réponse : HTTP ${esc(s.err)}.</div>`
+    : `<div class="banner ${col === 'green' ? 'ok' : 'info'}">Statut SM2 : <b>${lab}</b> · statut Openbravo : ${DOCST[s.docStatus] || esc(s.docStatus)}${s.isDelivered ? ' · livrée' : ''}</div>`;
+  const paid = s && s.found ? s.paid : 0, rest = r2(gross - paid);
+  $('#track-kpis').innerHTML = `<div class="kpi"><small>Total TTC</small><b>${eur(gross)}</b></div><div class="kpi"><small>Réglé en caisse</small><b style="color:var(--ok)">${eur(paid)}</b></div><div class="kpi"><small>Reste dû</small><b style="color:${rest > 0 ? 'var(--warn)' : 'var(--ok)'}">${eur(rest)}</b></div>`;
+  const pays = (s && s.pays) || [];
+  $('#pay-table').innerHTML = '<tr><th>Date</th><th>Mode de règlement</th><th class="n">Montant</th></tr>' + (pays.length ? pays.map(p => `<tr><td>${p.date ? new Date(p.date).toLocaleString('fr-FR') : '—'}</td><td>${esc(p.name || PT[p.type] || p.type || '—')}${p.type && PT[p.type] && p.name !== PT[p.type] ? ` <span class="hint">(${PT[p.type]})</span>` : ''}</td><td class="n">${eur(p.amount)}</td></tr>`).join('') : '<tr><td colspan="3" class="hint">Aucun règlement reçu pour le moment.</td></tr>');
+  $('#track-read').textContent = s && s.readAt ? `Dernière lecture : ${new Date(s.readAt).toLocaleTimeString('fr-FR')}` : '';
+  $('#simbar').innerHTML = S.mode === 'sim' ? `<div class="simbar"><span>Mode simulation : ces boutons remplacent l'encaissement réel en caisse (répétition de la démo).</span><button class="btn" data-sim="acompte">Simuler : acompte 30 % en carte bancaire</button><button class="btn" data-sim="solde">Simuler : solde par chèque</button></div>` : '';
+}
+
+function renderOrders() {
+  const rows = Object.values(ORD).filter(o => o.sentAt).sort((a, b) => b.sentAt.localeCompare(a.sentAt));
+  $('#orders').innerHTML = '<tr><th>N° commande</th><th>Projet</th><th>Client</th><th>Date</th><th class="n">Total TTC</th><th class="n">Réglé</th><th class="n">Reste dû</th><th>Statut</th><th></th></tr>' + (rows.map(o => {
+    const [l, c] = sm2Status(o), s = o.status || {};
+    return `<tr><td class="mono">${o.docNo}</td><td class="mono">${o.project}</td><td>${esc(o.client)}</td><td>${new Date(o.sentAt).toLocaleDateString('fr-FR')}</td><td class="n">${eur(o.gross)}</td><td class="n">${s.found ? eur(s.paid) : '—'}</td><td class="n">${s.found ? eur(s.rest) : '—'}</td><td><span class="badge ${c}">${l}</span></td><td><button class="btn link" data-refresh="${o.docNo}">actualiser</button></td></tr>`;
+  }).join('') || '<tr><td colspan="9" class="empty">Aucune commande transmise depuis ce poste.</td></tr>');
+}
+
+function renderHeader() {
+  $('#p-title').textContent = `Projet ${P.no}`;
+  $('#p-sub').textContent = `${P.client.civ} ${P.client.nom} · ${P.client.cp} ${P.client.ville} · ${P.client.nature}`;
+  const [l, c] = P.status === 'devis' ? ['Devis', ''] : (sent() ? sm2Status(ORD[P.docNo]) : ['Commande validée', 'blue']);
+  $('#p-badge').textContent = l; $('#p-badge').className = 'badge ' + c;
+  $('#m-store').textContent = `Lille-Lomme · ${S.store}`;
+  $('#m-date').textContent = new Date().toLocaleDateString('fr-FR', {weekday:'short', day:'2-digit', month:'short', year:'numeric'});
+  const live = S.mode !== 'sim'; $('#m-mode').textContent = live ? 'API Openbravo' : 'Simulation'; $('#m-mode').className = 'mode ' + (live ? 'live' : 'sim');
+  $$('.tab').forEach(t => t.classList.toggle('done', (t.dataset.tab === 'client') || (t.dataset.tab === 'impl') || (t.dataset.tab === 'chiffrage' && P.status !== 'devis') || (t.dataset.tab === 'commande' && sent() && ORD[P.docNo].status && ORD[P.docNo].status.paid >= ORD[P.docNo].status.gross - 0.005)));
+}
+function renderClient() { $$('[data-c]').forEach(el => { el.value = P.client[el.dataset.c] || ''; }); }
+function renderParams() { $$('[data-s]').forEach(el => { el.value = S[el.dataset.s] ?? ''; }); }
+function renderAll() { renderHeader(); renderClient(); renderImpl(); renderQuote(); renderCommande(); renderOrders(); }
+
+/* ---------------- Interactions ---------------- */
+function showTab(t) { $$('.tab').forEach(x => x.classList.toggle('on', x.dataset.tab === t)); $$('.pane[id^="pane-"]').forEach(x => x.classList.toggle('on', x.id === 'pane-' + t)); if (t === 'commande' && sent()) refreshStatus(); }
+function showView(v) { $$('nav.side a[data-view]').forEach(a => a.classList.toggle('on', a.dataset.view === v)); $$('.view').forEach(x => x.classList.toggle('on', x.id === 'view-' + v)); if (v === 'params') renderParams(); if (v === 'commandes') renderOrders(); }
+function openDrawer(f) { $('#drawer').classList.toggle('open', f ?? !$('#drawer').classList.contains('open')); $('#drawer-arrow').textContent = $('#drawer').classList.contains('open') ? '▼' : '▲'; }
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button, a'); if (!b) return;
+  const d = b.dataset;
+  if (d.view) { e.preventDefault(); showView(d.view); }
+  else if (d.tab) showTab(d.tab);
+  else if (d.goto) showTab(d.goto);
+  else if (d.fin && !sent()) { P.finish = d.fin; saveP(); renderImpl(); renderQuote(); }
+  else if (d.preset && !sent()) { const p = PRESETS[d.preset]; P.base = p.base.map(([t, w]) => ({t, w})); P.wall = p.wall.map(([t, w]) => ({t, w})); P.app = Object.assign({}, p.app); saveP(); renderImpl(); renderQuote(); }
+  else if (d.add && !sent()) { const t = d.add, w = +d.w; const row = SLOT[t] ? SLOT[t].row : (FUR[t].row === 'wall' ? 'wall' : 'base'); P[row].push({t, w}); saveP(); renderImpl(); renderQuote(); }
+  else if (d.rm && !sent()) { const [row, i] = d.rm.split(':'); P[row].splice(+i, 1); saveP(); renderImpl(); renderQuote(); }
+  else if (d.mv && !sent()) { const [row, i, dir] = d.mv.split(':'); const a = P[row], j = +i + +dir; if (j >= 0 && j < a.length) { [a[i], a[j]] = [a[j], a[i]]; saveP(); renderImpl(); } }
+  else if (d.log !== undefined) renderLog(+d.log);
+  else if (d.sim) simPay(d.sim);
+  else if (d.refresh) refreshStatus(d.refresh);
+  else if (b.id === 'btn-resend') sendOrder(true);
+});
+document.addEventListener('change', e => {
+  const el = e.target;
+  if (el.dataset.c) { P.client[el.dataset.c] = el.value; saveP(); renderHeader(); }
+  else if (sent()) return;
+  else if (el.name === 'h') { P.handle = el.value; saveP(); renderImpl(); renderQuote(); }
+  else if (el.name === 'wt') { P.worktop = el.value; saveP(); renderImpl(); renderQuote(); }
+  else if (el.dataset.app) { P.app[el.dataset.app] = el.checked ? 1 : 0; saveP(); renderImpl(); renderQuote(); }
+  else if (el.dataset.opt) { P.opt[el.dataset.opt] = el.checked ? 1 : 0; saveP(); renderImpl(); renderQuote(); }
+});
+$('#btn-validate').onclick = () => { P.status = 'commande'; P.validatedAt = new Date().toISOString(); saveP(); renderAll(); showTab('commande'); };
+$('#btn-send').onclick = () => sendOrder(false);
+$('#btn-refresh').onclick = () => refreshStatus();
+$('#btn-refresh-all').onclick = async () => { for (const k of Object.keys(ORD)) await refreshStatus(k); toast('Statuts actualisés.'); };
+$('#btn-pos').onclick = async () => {
+  try { await navigator.clipboard.writeText(P.docNo); } catch (e) {}
+  if (S.pos) window.open(S.pos, 'openbravo-pos');
+  toast(`N° ${P.docNo} copié : collez-le dans la recherche de commandes de la caisse.`, 4500);
+};
+$('#btn-new').onclick = () => { if (!confirm('Créer un nouveau projet ? Le projet en cours reste consultable dans « Commandes » s\'il a été transmis.')) return; P = newProject(); saveP(); renderAll(); showTab('client'); };
+$('#btn-print').onclick = () => { showTab('chiffrage'); setTimeout(() => window.print(), 100); };
+$('#btn-drawer').onclick = () => openDrawer(); $('#drawer-hd').onclick = () => openDrawer();
+$('#btn-save').onclick = () => { $$('[data-s]').forEach(el => S[el.dataset.s] = el.value.trim()); save(LS.set, S); renderAll(); toast('Paramètres enregistrés.'); };
+$('#btn-test').onclick = async () => {
+  $('#btn-save').click();
+  const r = await api('GET', PATH_GET + '?documentNo=PING-SM2&_pageSize=1', null, 'Test de connexion');
+  const m = r.status === 'ERR' ? '✗ ' + r.res : r.status === 401 || r.status === 403 ? `✗ HTTP ${r.status} : identifiants refusés.` : (r.status === 200 || r.status === 400) ? `✓ API joignable (HTTP ${r.status}${r.status === 400 ? ', aucune commande PING : normal' : ''}).` : `? HTTP ${r.status} : voir le flux API.`;
+  $('#test-res').textContent = m;
+};
+$('#btn-reset').onclick = () => { if (!confirm('Effacer projets, commandes et données de simulation de ce navigateur ? (les paramètres sont conservés)')) return; [LS.prj, LS.ord, LS.sim].forEach(k => localStorage.removeItem(k)); ORD = {}; P = newProject(); saveP(); renderAll(); toast('Données de démo réinitialisées.'); };
+setInterval(() => { if ($('#auto').checked && $('#pane-commande').classList.contains('on') && sent()) refreshStatus(P.docNo, true); }, 10000);
+
+saveP(); renderAll(); renderLog(0);
+</script>
+</body>
+</html>
