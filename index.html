@@ -109,6 +109,7 @@ table.dt td.n,table.dt th.n{text-align:right;font-variant-numeric:tabular-nums}
 table.dt tr.grp td{background:#F0F3F6!important;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:#4B5563}
 table.dt tr.tot td{font-weight:700;background:#F3F7F9!important}
 table.dt code{font-size:11px;color:#475569}
+.thumb{display:inline-block;width:30px;height:30px;vertical-align:middle;margin-right:8px;border:1px solid var(--line2);border-radius:2px;background:#fff;overflow:hidden}.thumb img{width:100%;height:100%;object-fit:contain}
 .cols{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:12px}
 .card{border:1px solid var(--line);border-radius:3px;background:#fff;margin-bottom:10px}
 .card > h3{margin:0;font-size:12px;text-transform:uppercase;letter-spacing:.8px;padding:7px 10px;background:#F3F5F7;border-bottom:1px solid var(--line2);color:#3D4651;display:flex;align-items:center;gap:8px}
@@ -159,7 +160,7 @@ table.dt code{font-size:11px;color:#475569}
 <body>
 <header class="topbar">
   <div class="brand"><b>SM2</b><span>Gestion commerciale cuisiniste</span></div>
-  <span class="demo-tag">Environnement de démonstration</span><span class="demo-tag" id="m-ver" title="Version du site">v2026-12-30.1114</span>
+  <span class="demo-tag">Environnement de démonstration</span><span class="demo-tag" id="m-ver" title="Version du site">v2026-12-30.1406</span>
   <div class="sp"></div>
   <div class="meta">
     <span>Concession <strong id="m-store">Lille-Lomme · 0142</strong></span>
@@ -839,7 +840,7 @@ function renderImpl() {
   $('#c-opt').innerHTML = OPTS.map(([k, l, h]) => `<label class="opt"><input type="checkbox" data-opt="${k}" ${P.opt[k] ? 'checked' : ''}>${l}${h ? `<span class="pr">${h}</span>` : ''}</label>`).join('');
   $('#presets').innerHTML = Object.keys(PRESETS).map(n => `<button class="btn" data-preset="${n}">${n}</button>`).join(' ');
   const cat = [['Meubles bas', 'base'], ['Meubles hauts', 'wall'], ['Colonnes', 'tall']].map(([t, row]) =>
-    `<h5>${t}</h5>` + CAT.furniture.filter(f => f.row === row).map(f => `<div class="it"><span class="nm">${f.fr}</span>${Object.keys(f.prices).map(w => `<button class="w" data-add="${f.key}" data-w="${w}" title="${eur(priceOf(skuOf(f.key, +w, P.finish)))}">${w}</button>`).join('')}</div>`).join('')).join('')
+    `<h5>${t}</h5>` + CAT.furniture.filter(f => f.row === row).map(f => `<div class="it"><span class="thumb"><img src="img/${skuOf(f.key, +Object.keys(f.prices)[0], P.finish)}.png" alt="" loading="lazy" onerror="this.parentNode.remove()"></span><span class="nm">${f.fr}</span>${Object.keys(f.prices).map(w => `<button class="w" data-add="${f.key}" data-w="${w}" title="${eur(priceOf(skuOf(f.key, +w, P.finish)))}">${w}</button>`).join('')}</div>`).join('')).join('')
     + `<h5>Électroménager encastré</h5>` + Object.entries(SLOT).map(([k, s]) => `<div class="it"><span class="nm">${ITEM[s.sku].fr}</span><button class="w" data-add="${k}" data-w="60" title="${eur(ITEM[s.sku].price)}">60</button></div>`).join('');
   $('#catalog').innerHTML = cat;
   const chip = (m, row, i) => `<span class="chip ${SLOT[m.t] ? 'app' : ''}"><b>${esc(labelOf(m.t, m.w))}</b><button data-mv="${row}:${i}:-1" title="Déplacer à gauche">◀</button><button data-mv="${row}:${i}:1" title="Déplacer à droite">▶</button><button data-rm="${row}:${i}" title="Retirer">✕</button></span>`;
@@ -925,7 +926,7 @@ function renderQuote() {
   const c = computeLines(); let h = '<tr><th>Référence</th><th>Désignation</th><th class="n">Qté</th><th class="n">PU TTC</th><th class="n">Total TTC</th></tr>', cur = '';
   for (const l of c.lines) {
     if (l.fam !== cur) { cur = l.fam; const sub = c.lines.filter(x => x.fam === cur).reduce((s, x) => s + x.gross, 0); h += `<tr class="grp"><td colspan="4">${FAM[cur]}</td><td class="n">${eur(sub)}</td></tr>`; }
-    h += `<tr><td><code>${l.sku}</code></td><td>${esc(l.label)}</td><td class="n">${l.qty}</td><td class="n">${eur(l.pu)}</td><td class="n">${eur(l.gross)}</td></tr>`;
+    h += `<tr><td><code>${l.sku}</code></td><td><span class="thumb"><img src="img/${l.sku}.png" alt="" loading="lazy" onerror="this.parentNode.remove()"></span>${esc(l.label)}</td><td class="n">${l.qty}</td><td class="n">${eur(l.pu)}</td><td class="n">${eur(l.gross)}</td></tr>`;
   }
   $('#quote').innerHTML = h;
   $('#totals').innerHTML = `<tr><td>Total HT</td><td class="n">${eur(c.net)}</td></tr><tr><td>TVA 20 %</td><td class="n">${eur(c.tax)}</td></tr><tr class="tot"><td>Total TTC</td><td class="n">${eur(c.gross)}</td></tr><tr><td>Nombre de lignes</td><td class="n">${c.lines.length}</td></tr>`;
