@@ -1,0 +1,61 @@
+{
+ "docNo": "SM2-Store 1-2-1-26000089",
+ "customer": {
+  "at": "2026-12-30T08:35:54+00:00",
+  "nonce": "1848A8547215",
+  "http": 202,
+  "request": [
+   {
+    "client": "",
+    "organization": "*",
+    "searchKey": "CLI-Store 1-2-1-26-0089",
+    "commercialName": "Martin Raymond",
+    "bpCategory": "Customer",
+    "isTaxExempt": false,
+    "language": "English (USA)",
+    "currency": "EUR",
+    "customerConsent": false,
+    "creditLineLimit": 0,
+    "currentBalance": 0,
+    "invoiceTerms": "I",
+    "locations": [
+     {
+      "address": "12 rue des chênes",
+      "city": "LILLE",
+      "zipCode": "59000",
+      "country": "FR",
+      "name": "12 rue des chênes",
+      "shippingAddress": true,
+      "invoiceAddress": true
+     }
+    ],
+    "contactInformation": [],
+    "businessPartnerType": "CO",
+    "consentPaperInfo": false,
+    "isCustomer": true,
+    "isVendor": false,
+    "uniqueCreditNote": true,
+    "vendorBlocking": false,
+    "purchaseOrderBlocking": false,
+    "goodsReceiptBlocking": false,
+    "purchaseInvoiceBlocking": false,
+    "paymentOutBlocking": false,
+    "customerBlocking": false,
+    "transactionMinimumAmt": 0,
+    "loyaltySubscriptions": [],
+    "phmdfMandservicecode": false
+   }
+  ],
+  "response": {
+   "data": {
+    "request": {
+     "id": "1041D4CC9B50413A94C31450AB0F0650"
+    }
+   },
+   "links": {
+    "href": "https://presalesfr.prs.cloud.openbravo.com:443/openbravo/ws/org.openbravo.api.StatusService/1041D4CC9B50413A94C31450AB0F0650"
+   }
+  },
+  "runId": "52713038104"
+ }
+}
