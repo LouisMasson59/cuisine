@@ -351,6 +351,7 @@ table.dt code{font-size:11px;color:#475569}
             <label class="f">Taux de TVA (search key)<input data-s="tax"></label>
             <label class="f">Mode de livraison des lignes<select data-s="delivery"><option>HomeDelivery</option><option>PickupInStore</option><option>PickAndCarry</option></select></label>
             <label class="f">Justificatif<select data-s="receipt"><option>Print</option><option>Email</option><option>Email and Print</option><option>None</option></select></label>
+            <label class="f">État à l'arrivée en caisse<select data-s="draft"><option value="1">Brouillon, non soldée (obpos2Isdraftorder)</option><option value="0">Commande non brouillon</option></select></label>
             <label class="f">Verrouiller la commande en caisse<select data-s="lock"><option value="1">Oui (isEditable / allowAddProduct = false)</option><option value="0">Non</option></select></label>
             <label class="f">Code magasin (numérotation)<input data-s="store"></label>
             <label class="f">URL de la caisse (bouton Encaisser)<input data-s="pos" placeholder="https://serveur/openbravo/web/pos/"></label>
@@ -745,7 +746,7 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;
 function toast(m, ms = 2800) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), ms); }
 
 /* ---------------- Paramètres ---------------- */
-const DEF_SET = {mode:'github', repo:'', ghtoken:'', workflow:'sm2-openbravo.yml', ref:'main', base:'', user:'', pwd:'', terminal:'SM2-0001', bp:'', rep:'', tax:'TVA normale', delivery:'HomeDelivery', mkcust:'1', client:'', bpcat:'Customer', deposit:'30', cfg:2, receipt:'Print', lock:'1', store:'0142', pos:''};
+const DEF_SET = {mode:'github', repo:'', ghtoken:'', workflow:'sm2-openbravo.yml', ref:'main', base:'', user:'', pwd:'', terminal:'SM2-0001', bp:'', rep:'', tax:'TVA normale', delivery:'HomeDelivery', mkcust:'1', draft:'1', client:'', bpcat:'Customer', deposit:'30', cfg:2, receipt:'Print', lock:'1', store:'0142', pos:''};
 let S = Object.assign({}, DEF_SET, load(LS.set, {}));
 if (!['sim', 'direct', 'github'].includes(S.mode)) S.mode = 'github';
 if ((S.cfg || 1) < 2) { S.delivery = 'HomeDelivery'; S.cfg = 2; save(LS.set, S); }
@@ -935,14 +936,14 @@ function buildPayload(messageId) {
   const c = computeLines(), cl = P.client, lock = S.lock === '1';
   const lines = c.lines.map((l, i) => ({
     lineNo:(i + 1) * 10, product:l.sku, qty:l.qty, grossAmount:l.gross, grossListPrice:l.pu, baseGrossUnitPrice:l.pu,
-    netAmount:l.net, taxAmount:l.tax, deliveryMode:S.delivery,
+    netAmount:l.net, taxAmount:l.tax, deliveryMode:S.delivery, description:'',
     taxLines:[{tax:S.tax, rate:20, netAmount:l.net, taxAmount:l.tax}]
   }));
   const o = {
     documentNo:P.docNo, orderDate:today(), pOSSBusinessDate:today(), orderReference:P.no,
     description:`Projet cuisine ${P.no} - ${cl.civ} ${cl.nom} - ${cl.cp} ${cl.ville} - acompte 30 % à la commande, solde à la pose`.slice(0, 255),
     currency:'EUR', step:'create', grossAmount:c.gross, netAmount:c.net, businessPartner:S.mkcust === '1' ? custKey() : (S.bp || 'A_RENSEIGNER'),
-    priceIncludesTax:true, deliveryReceiptOption:S.receipt, obpos2Isdraftorder:false,
+    priceIncludesTax:true, deliveryReceiptOption:S.receipt, obpos2Isdraftorder:S.draft === '1', completeTicket:false,
     lines, taxes:[{tax:S.tax, rate:20, grossAmount:c.gross, netAmount:c.net, taxAmount:c.tax}]
   };
   if (S.receipt.startsWith('Email')) o.deliveryReceiptDestination = cl.mail;
