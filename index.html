@@ -770,12 +770,14 @@ const priceOf = sku => CAT.prices[sku];
 const labelOf = (t, w) => SLOT[t] ? SLOT[t].fr : `${FUR[t].fr} ${w}`;
 
 /* ---------------- Projet ---------------- */
+/* Code magasin compacté (6 caractères alphanumériques max) : orderReference <= 20, documentNo <= 25 */
+const storeCode = () => (String(S.store || '').toUpperCase().replace(/[^A-Z0-9]/g, '') || 'MAG').slice(0, 6);
 function nextSeq() { const s = load(LS.seq, 86) + 1; save(LS.seq, s); return s; }
 function newProject(presetName = 'Linéaire 3,20 m') {
   const seq = nextSeq(), yy = String(new Date().getFullYear()).slice(-2);
   const p = PRESETS[presetName];
   return {
-    seq, no:`PRJ-${S.store}-${yy}-${String(seq).padStart(4,'0')}`, docNo:`SM2-${S.store}-${yy}${String(seq).padStart(6,'0')}`,
+    seq, no:`PRJ-${storeCode()}-${yy}-${String(seq).padStart(4,'0')}`, docNo:`SM2-${storeCode()}-${yy}${String(seq).padStart(6,'0')}`,
     client:{civ:'M. et Mme', nom:'Lefebvre', prenom:'Claire et Thomas', type:'Particulier', adr:'12 rue des Tilleuls', cp:'59160', ville:'Lomme', tel:'06 12 34 56 78', mail:'lefebvre.demo@example.com', nature:'Rénovation', piece:'Cuisine', pose:'', origine:'Visite magasin'},
     finish:'SAGEGREEN', handle:'SCH-POIG-NOI', worktop:'SCH-PDT-BET-300',
     opt:{evier:1, credence:0, led:1, livraison:1, pose:1, metre:0},
@@ -784,6 +786,7 @@ function newProject(presetName = 'Linéaire 3,20 m') {
   };
 }
 let P = load(LS.prj, null) || newProject();
+if (P.no.length > 20 && P.status === 'devis') { const old = P; P = newProject(); Object.assign(P, {client:old.client, finish:old.finish, handle:old.handle, worktop:old.worktop, opt:old.opt, app:old.app, base:old.base, wall:old.wall}); }
 let ORD = load(LS.ord, {});
 const saveP = () => save(LS.prj, P);
 const sent = () => !!(ORD[P.docNo] && ORD[P.docNo].sentAt);
@@ -940,7 +943,7 @@ function buildPayload(messageId) {
     taxLines:[{tax:S.tax, rate:20, netAmount:l.net, taxAmount:l.tax}]
   }));
   const o = {
-    documentNo:P.docNo, orderDate:today(), pOSSBusinessDate:today(), orderReference:P.no,
+    documentNo:P.docNo.slice(0, 25), orderDate:today(), pOSSBusinessDate:today(), orderReference:P.no.slice(0, 20),
     description:`Projet cuisine ${P.no} - ${cl.civ} ${cl.nom} - ${cl.cp} ${cl.ville} - acompte 30 % à la commande, solde à la pose`.slice(0, 255),
     currency:'EUR', step:'create', grossAmount:c.gross, netAmount:c.net, businessPartner:S.mkcust === '1' ? custKey() : (S.bp || 'A_RENSEIGNER'),
     priceIncludesTax:true, deliveryReceiptOption:S.receipt, obpos2Isdraftorder:S.draft === '1', completeTicket:false,
