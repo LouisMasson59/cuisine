@@ -580,7 +580,7 @@
   "runId": "52730475142"
  },
  "status": {
-  "at": "2026-12-30T10:25:40+00:00",
+  "at": "2026-12-30T10:26:13+00:00",
   "http": 200,
   "url": "/ws/org.openbravo.api.ExportService/Order/byDocumentNo?documentNo=SM2-STORE1-26000094",
   "response": {
@@ -2474,6 +2474,25 @@
        "lineNo": 10,
        "creationDate": "2026-12-30 11:11:22",
        "paymentData": "{\"provider\":{\"_identifier\":\"Carte bancaire\",\"provider\":\"OBPOS2_PaymentProvider\"},\"properties\":{},\"nonmergeable\":[],\"subtotalid\":[\"9FA402EB41BDDE98D417C2EFED959BE5\"],\"mergeable\":true,\"processedAmount\":4331.06,\"informationValues\":[]}",
+       "paymentMethod": {
+        "id": "E2F3D3AB8DB741728809150DC466BC23",
+        "description": "Tarjeta"
+       },
+       "giftCardInstanceNo": ""
+      },
+      {
+       "id": "D883537A56DB40708C76B8CDADFA8580",
+       "name": "Tarjeta",
+       "rate": 1,
+       "isNettingPayment": false,
+       "currency": "EUR",
+       "amount": 8662,
+       "paidAmount": 200,
+       "paymentDate": "2026-12-30",
+       "paymentReference": "",
+       "lineNo": 20,
+       "creationDate": "2026-12-30 11:11:22",
+       "paymentData": "{\"provider\":{\"_identifier\":\"Carte bancaire\",\"provider\":\"OBPOS2_PaymentProvider\"},\"properties\":{},\"nonmergeable\":[],\"subtotalid\":[],\"mergeable\":true,\"processedAmount\":200,\"informationValues\":[]}",
        "paymentMethod": {
         "id": "E2F3D3AB8DB741728809150DC466BC23",
         "description": "Tarjeta"
