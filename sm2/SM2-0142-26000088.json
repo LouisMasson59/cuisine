@@ -1,18 +1,18 @@
 {
  "docNo": "SM2-0142-26000088",
  "send": {
-  "at": "2026-12-29T16:26:30+00:00",
-  "nonce": "1367A47F1594",
+  "at": "2026-12-30T08:01:42+00:00",
+  "nonce": "CC577196CB50",
   "http": 200,
   "request": {
-   "messageId": "1EB73E09C314D98FF87CE09973672E47",
+   "messageId": "4EA82A37CE848BF3689BB88D45B51DF8",
    "posTerminal": "SM2-1",
    "channel": "External",
    "data": [
     {
      "documentNo": "SM2-0142-26000088",
-     "orderDate": "2026-12-29",
-     "pOSSBusinessDate": "2026-12-29",
+     "orderDate": "2026-12-30",
+     "pOSSBusinessDate": "2026-12-30",
      "orderReference": "PRJ-0142-26-0088",
      "description": "Projet cuisine PRJ-0142-26-0088 - M. et Mme Lefebvre - 59160 Lomme - acompte 30 % à la commande, solde à la pose",
      "currency": "EUR",
@@ -37,7 +37,7 @@
        "description": "Colonne réfrigérateur 60 cm · Vert sauge",
        "taxLines": [
         {
-         "tax": "TVA normale",
+         "tax": "TVA 20%",
          "rate": 20,
          "netAmount": 457.5,
          "taxAmount": 91.5
@@ -57,7 +57,7 @@
        "description": "Meuble bas 3 tiroirs 60 cm · Vert sauge",
        "taxLines": [
         {
-         "tax": "TVA normale",
+         "tax": "TVA 20%",
          "rate": 20,
          "netAmount": 299.17,
          "taxAmount": 59.83
@@ -77,7 +77,7 @@
        "description": "Meuble bas four encastrable 60 cm · Vert sauge",
        "taxLines": [
         {
-         "tax": "TVA normale",
+         "tax": "TVA 20%",
          "rate": 20,
          "netAmount": 199.17,
          "taxAmount": 39.83
@@ -97,7 +97,7 @@
        "description": "Meuble sous-évier 80 cm · Vert sauge",
        "taxLines": [
         {
-         "tax": "TVA normale",
+         "tax": "TVA 20%",
          "rate": 20,
          "netAmount": 224.17,
          "taxAmount": 44.83
@@ -117,7 +117,7 @@
        "description": "Meuble haut 1 porte 60 cm · Vert sauge",
        "taxLines": [
         {
-         "tax": "TVA normale",
+         "tax": "TVA 20%",
          "rate": 20,
          "netAmount": 265,
          "taxAmount": 53
@@ -137,7 +137,7 @@
        "description": "Meuble haut 2 portes 80 cm · Vert sauge",
        "taxLines": [
         {
-         "tax": "TVA normale",
+         "tax": "TVA 20%",
          "rate": 20,
          "netAmount": 182.5,
          "taxAmount": 36.5
@@ -157,7 +157,7 @@
        "description": "Plan de travail stratifié effet béton 300 cm",
        "taxLines": [
         {
-         "tax": "TVA normale",
+         "tax": "TVA 20%",
          "rate": 20,
          "netAmount": 240.83,
          "taxAmount": 48.17
@@ -177,7 +177,7 @@
        "description": "Plinthe 240 cm",
        "taxLines": [
         {
-         "tax": "TVA normale",
+         "tax": "TVA 20%",
          "rate": 20,
          "netAmount": 65,
          "taxAmount": 13
@@ -197,7 +197,7 @@
        "description": "Poignée barre noir mat",
        "taxLines": [
         {
-         "tax": "TVA normale",
+         "tax": "TVA 20%",
          "rate": 20,
          "netAmount": 151.67,
          "taxAmount": 30.33
@@ -217,7 +217,7 @@
        "description": "Évier inox 1 bac avec égouttoir",
        "taxLines": [
         {
-         "tax": "TVA normale",
+         "tax": "TVA 20%",
          "rate": 20,
          "netAmount": 157.5,
          "taxAmount": 31.5
@@ -237,7 +237,7 @@
        "description": "Mitigeur à douchette extractible",
        "taxLines": [
         {
-         "tax": "TVA normale",
+         "tax": "TVA 20%",
          "rate": 20,
          "netAmount": 132.5,
          "taxAmount": 26.5
@@ -257,7 +257,7 @@
        "description": "Kit éclairage LED sous meuble",
        "taxLines": [
         {
-         "tax": "TVA normale",
+         "tax": "TVA 20%",
          "rate": 20,
          "netAmount": 197.5,
          "taxAmount": 39.5
@@ -277,7 +277,7 @@
        "description": "Lave-vaisselle tout intégrable 60 cm",
        "taxLines": [
         {
-         "tax": "TVA normale",
+         "tax": "TVA 20%",
          "rate": 20,
          "netAmount": 540.83,
          "taxAmount": 108.17
@@ -297,7 +297,7 @@
        "description": "Hotte décorative murale 60 cm",
        "taxLines": [
         {
-         "tax": "TVA normale",
+         "tax": "TVA 20%",
          "rate": 20,
          "netAmount": 332.5,
          "taxAmount": 66.5
@@ -317,7 +317,7 @@
        "description": "Four multifonction pyrolyse 71 L",
        "taxLines": [
         {
-         "tax": "TVA normale",
+         "tax": "TVA 20%",
          "rate": 20,
          "netAmount": 582.5,
          "taxAmount": 116.5
@@ -337,7 +337,7 @@
        "description": "Table induction 4 foyers",
        "taxLines": [
         {
-         "tax": "TVA normale",
+         "tax": "TVA 20%",
          "rate": 20,
          "netAmount": 457.5,
          "taxAmount": 91.5
@@ -357,7 +357,7 @@
        "description": "Réfrigérateur-congélateur intégrable 178 cm",
        "taxLines": [
         {
-         "tax": "TVA normale",
+         "tax": "TVA 20%",
          "rate": 20,
          "netAmount": 749.17,
          "taxAmount": 149.83
@@ -377,7 +377,7 @@
        "description": "Livraison cuisine",
        "taxLines": [
         {
-         "tax": "TVA normale",
+         "tax": "TVA 20%",
          "rate": 20,
          "netAmount": 124.17,
          "taxAmount": 24.83
@@ -397,7 +397,7 @@
        "description": "Pose par module",
        "taxLines": [
         {
-         "tax": "TVA normale",
+         "tax": "TVA 20%",
          "rate": 20,
          "netAmount": 402.5,
          "taxAmount": 80.5
@@ -417,7 +417,7 @@
        "description": "Pose plan de travail",
        "taxLines": [
         {
-         "tax": "TVA normale",
+         "tax": "TVA 20%",
          "rate": 20,
          "netAmount": 124.17,
          "taxAmount": 24.83
@@ -437,7 +437,7 @@
        "description": "Raccordement électroménager",
        "taxLines": [
         {
-         "tax": "TVA normale",
+         "tax": "TVA 20%",
          "rate": 20,
          "netAmount": 245.83,
          "taxAmount": 49.17
@@ -447,7 +447,7 @@
      ],
      "taxes": [
       {
-       "tax": "TVA normale",
+       "tax": "TVA 20%",
        "rate": 20,
        "grossAmount": 7358,
        "netAmount": 6131.68,
@@ -462,18 +462,19 @@
   },
   "response": {
    "response": {
-    "requestStreamConnectionTime": 1798561590442,
-    "responseDataSentTime": 1798561590448,
-    "requestDataLoadedTime": 1798561590448,
-    "status": -1,
-    "error": {
-     "message": "Value TVA normale does not resolve to an instance of FinancialMgmtTaxRate",
-     "messageType": "Error",
-     "title": ""
-    },
-    "totalRows": 0
+    "requestStreamConnectionTime": 1798617701671,
+    "responseDataSentTime": 1798617701676,
+    "requestDataLoadedTime": 1798617701676,
+    "status": 0,
+    "result": "0",
+    "contextInfo": {
+     "userId": "C7CECA873F2E405380261A3B1D337EEC",
+     "roleId": "C48D8E738D0144DD8F4153E581227E0F",
+     "orgId": "AC22B181B38B41B6BB178AA3EF34E9AB",
+     "clientId": "3EE147357B024CAFABD790DE07B007E9"
+    }
    }
   },
-  "runId": "52563490940"
+  "runId": "52707914051"
  }
 }
