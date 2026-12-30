@@ -1,0 +1,61 @@
+{
+ "docNo": "SM2-STORE1-26000094",
+ "customer": {
+  "at": "2026-12-30T10:09:34+00:00",
+  "nonce": "7CCAECDCA151",
+  "http": 202,
+  "request": [
+   {
+    "client": "",
+    "organization": "*",
+    "searchKey": "CLI-STORE1-26-0094",
+    "commercialName": "JUDE Sarah et Paul",
+    "bpCategory": "Customer",
+    "isTaxExempt": false,
+    "language": "English (USA)",
+    "currency": "EUR",
+    "customerConsent": false,
+    "creditLineLimit": 0,
+    "currentBalance": 0,
+    "invoiceTerms": "I",
+    "locations": [
+     {
+      "address": "12 rue des Tilleuls",
+      "city": "LOMME",
+      "zipCode": "59160",
+      "country": "FR",
+      "name": "12 rue des Tilleuls",
+      "shippingAddress": true,
+      "invoiceAddress": true
+     }
+    ],
+    "contactInformation": [],
+    "businessPartnerType": "CO",
+    "consentPaperInfo": false,
+    "isCustomer": true,
+    "isVendor": false,
+    "uniqueCreditNote": true,
+    "vendorBlocking": false,
+    "purchaseOrderBlocking": false,
+    "goodsReceiptBlocking": false,
+    "purchaseInvoiceBlocking": false,
+    "paymentOutBlocking": false,
+    "customerBlocking": false,
+    "transactionMinimumAmt": 0,
+    "loyaltySubscriptions": [],
+    "phmdfMandservicecode": false
+   }
+  ],
+  "response": {
+   "data": {
+    "request": {
+     "id": "656D73E34916444884DA4A5B316E5AF6"
+    }
+   },
+   "links": {
+    "href": "https://presalesfr.prs.cloud.openbravo.com:443/openbravo/ws/org.openbravo.api.StatusService/656D73E34916444884DA4A5B316E5AF6"
+   }
+  },
+  "runId": "52727875747"
+ }
+}
