@@ -1,0 +1,61 @@
+{
+ "docNo": "SM2-STORE1-26000093",
+ "customer": {
+  "at": "2026-12-30T09:56:31+00:00",
+  "nonce": "869B11DD511B",
+  "http": 202,
+  "request": [
+   {
+    "client": "",
+    "organization": "*",
+    "searchKey": "CLI-STORE1-26-0093",
+    "commercialName": "ROGER Jennifer",
+    "bpCategory": "Customer",
+    "isTaxExempt": false,
+    "language": "English (USA)",
+    "currency": "EUR",
+    "customerConsent": false,
+    "creditLineLimit": 0,
+    "currentBalance": 0,
+    "invoiceTerms": "I",
+    "locations": [
+     {
+      "address": "25 rue de la paix",
+      "city": "PARIS",
+      "zipCode": "75000",
+      "country": "FR",
+      "name": "25 rue de la paix",
+      "shippingAddress": true,
+      "invoiceAddress": true
+     }
+    ],
+    "contactInformation": [],
+    "businessPartnerType": "CO",
+    "consentPaperInfo": false,
+    "isCustomer": true,
+    "isVendor": false,
+    "uniqueCreditNote": true,
+    "vendorBlocking": false,
+    "purchaseOrderBlocking": false,
+    "goodsReceiptBlocking": false,
+    "purchaseInvoiceBlocking": false,
+    "paymentOutBlocking": false,
+    "customerBlocking": false,
+    "transactionMinimumAmt": 0,
+    "loyaltySubscriptions": [],
+    "phmdfMandservicecode": false
+   }
+  ],
+  "response": {
+   "data": {
+    "request": {
+     "id": "22378A3C5B7E4E3DB0BF3F1F10B5BD07"
+    }
+   },
+   "links": {
+    "href": "https://presalesfr.prs.cloud.openbravo.com:443/openbravo/ws/org.openbravo.api.StatusService/22378A3C5B7E4E3DB0BF3F1F10B5BD07"
+   }
+  },
+  "runId": "52725767984"
+ }
+}
