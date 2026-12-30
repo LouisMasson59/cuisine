@@ -540,7 +540,7 @@
   "runId": "52760997150"
  },
  "status": {
-  "at": "2026-12-30T13:35:26+00:00",
+  "at": "2026-12-30T13:38:51+00:00",
   "http": 200,
   "url": "/ws/org.openbravo.api.ExportService/Order/byDocumentNo?documentNo=SM2-STORE1-26000097",
   "response": {
@@ -548,6 +548,9 @@
     {
      "id": "6C08D2C2ECFB4086AFE63B7FA87CDC46",
      "client": "Retail Group",
+     "storeInformation": {
+      "fields": []
+     },
      "organization": "Magasin 1-2-1",
      "organization_info": {
       "id": "AC22B181B38B41B6BB178AA3EF34E9AB",
@@ -591,17 +594,17 @@
       "invoiceAddress": true
      },
      "creationDate": "2026-12-30 14:35:22",
-     "updated": "2026-12-30 14:35:23",
+     "updated": "2026-12-30 14:38:44",
      "warehouse": "Stock Magasin - Lille",
      "isSale": true,
-     "isLayaway": true,
+     "isLayaway": false,
      "isCancelled": false,
      "priceIncludesTax": true,
      "currency": "EUR",
-     "obposAppCashup": "-1",
+     "obposAppCashup": "07D71382C9F6F654D59BC7A0FC61A66E",
      "invoiceTerms": "I",
      "grossAmount": 7358,
-     "netAmount": 6131.68,
+     "netAmount": 6131.67,
      "lines": [
       {
        "id": "DDCC4FCFBC014E04906F4A84E404FC02",
@@ -646,7 +649,7 @@
         }
        ],
        "productDescription": "Colonne réfrigérateur - Bleu nuit - 60 cm",
-       "updated": "2026-12-30 14:35:23",
+       "updated": "2026-12-30 14:38:43",
        "relatedServices": [],
        "relatedProducts": [],
        "unitPrice": 457.5,
@@ -662,6 +665,7 @@
        "pickingIncidentQuantity": 0,
        "isPickingCompleted": false,
        "creationDate": "2026-12-30 14:35:22",
+       "contributionAmt": 0,
        "stockIncidents": [],
        "distributionOrderLine": [],
        "productBundleItems": [],
@@ -675,10 +679,10 @@
        "invoicedQuantity": 0,
        "grossAmount": 359,
        "deliveryMode": "HomeDelivery",
-       "netAmount": 299.17,
+       "netAmount": 299.16,
        "uOM": "Unit",
        "grossUnitPrice": 359,
-       "netUnitPrice": 299.17,
+       "netUnitPrice": 299.16,
        "grossListPrice": 359,
        "netListPrice": 299.17,
        "discountPercentage": 0,
@@ -702,18 +706,18 @@
          "id": "142B82EA638633C1B536769E880CC266",
          "tax": "TVA 20%",
          "rate": 20,
-         "taxableAmount": 299.17,
-         "taxAmount": 59.83,
+         "taxableAmount": 299.16,
+         "taxAmount": 59.84,
          "docTaxAmount": "D",
          "lineNo": 10,
          "taxCode": "TVA 20%"
         }
        ],
        "productDescription": "Meuble bas 3 tiroirs - Bleu nuit - 60 cm",
-       "updated": "2026-12-30 14:35:23",
+       "updated": "2026-12-30 14:38:43",
        "relatedServices": [],
        "relatedProducts": [],
-       "unitPrice": 299.17,
+       "unitPrice": 299.16,
        "deliveredQuantity": 0,
        "obposCanbedelivered": true,
        "baseGrossUnitPrice": 359,
@@ -726,6 +730,7 @@
        "pickingIncidentQuantity": 0,
        "isPickingCompleted": false,
        "creationDate": "2026-12-30 14:35:22",
+       "contributionAmt": 0,
        "stockIncidents": [],
        "distributionOrderLine": [],
        "productBundleItems": [],
@@ -774,7 +779,7 @@
         }
        ],
        "productDescription": "Meuble bas four encastrable - Bleu nuit - 60 cm",
-       "updated": "2026-12-30 14:35:23",
+       "updated": "2026-12-30 14:38:43",
        "relatedServices": [],
        "relatedProducts": [],
        "unitPrice": 199.17,
@@ -790,6 +795,7 @@
        "pickingIncidentQuantity": 0,
        "isPickingCompleted": false,
        "creationDate": "2026-12-30 14:35:22",
+       "contributionAmt": 0,
        "stockIncidents": [],
        "distributionOrderLine": [],
        "productBundleItems": [],
@@ -838,7 +844,7 @@
         }
        ],
        "productDescription": "Meuble sous-évier - Bleu nuit - 80 cm",
-       "updated": "2026-12-30 14:35:23",
+       "updated": "2026-12-30 14:38:43",
        "relatedServices": [],
        "relatedProducts": [],
        "unitPrice": 224.17,
@@ -854,6 +860,7 @@
        "pickingIncidentQuantity": 0,
        "isPickingCompleted": false,
        "creationDate": "2026-12-30 14:35:22",
+       "contributionAmt": 0,
        "stockIncidents": [],
        "distributionOrderLine": [],
        "productBundleItems": [],
@@ -902,7 +909,7 @@
         }
        ],
        "productDescription": "Meuble haut 1 porte - Bleu nuit - 60 cm",
-       "updated": "2026-12-30 14:35:23",
+       "updated": "2026-12-30 14:38:43",
        "relatedServices": [],
        "relatedProducts": [],
        "unitPrice": 132.5,
@@ -918,6 +925,7 @@
        "pickingIncidentQuantity": 0,
        "isPickingCompleted": false,
        "creationDate": "2026-12-30 14:35:22",
+       "contributionAmt": 0,
        "stockIncidents": [],
        "distributionOrderLine": [],
        "productBundleItems": [],
@@ -966,7 +974,7 @@
         }
        ],
        "productDescription": "Meuble haut 2 portes - Bleu nuit - 80 cm",
-       "updated": "2026-12-30 14:35:23",
+       "updated": "2026-12-30 14:38:43",
        "relatedServices": [],
        "relatedProducts": [],
        "unitPrice": 182.5,
@@ -982,6 +990,7 @@
        "pickingIncidentQuantity": 0,
        "isPickingCompleted": false,
        "creationDate": "2026-12-30 14:35:22",
+       "contributionAmt": 0,
        "stockIncidents": [],
        "distributionOrderLine": [],
        "productBundleItems": [],
@@ -1030,7 +1039,7 @@
         }
        ],
        "productDescription": "Plan de travail stratifié effet béton 300 cm",
-       "updated": "2026-12-30 14:35:23",
+       "updated": "2026-12-30 14:38:43",
        "relatedServices": [],
        "relatedProducts": [],
        "unitPrice": 240.83,
@@ -1046,6 +1055,7 @@
        "pickingIncidentQuantity": 0,
        "isPickingCompleted": false,
        "creationDate": "2026-12-30 14:35:22",
+       "contributionAmt": 0,
        "stockIncidents": [],
        "distributionOrderLine": [],
        "productBundleItems": [],
@@ -1094,7 +1104,7 @@
         }
        ],
        "productDescription": "Plinthe 240 cm",
-       "updated": "2026-12-30 14:35:23",
+       "updated": "2026-12-30 14:38:43",
        "relatedServices": [],
        "relatedProducts": [],
        "unitPrice": 32.5,
@@ -1110,6 +1120,7 @@
        "pickingIncidentQuantity": 0,
        "isPickingCompleted": false,
        "creationDate": "2026-12-30 14:35:22",
+       "contributionAmt": 0,
        "stockIncidents": [],
        "distributionOrderLine": [],
        "productBundleItems": [],
@@ -1158,7 +1169,7 @@
         }
        ],
        "productDescription": "Poignée barre noir mat",
-       "updated": "2026-12-30 14:35:23",
+       "updated": "2026-12-30 14:38:43",
        "relatedServices": [],
        "relatedProducts": [],
        "unitPrice": 11.67,
@@ -1174,6 +1185,7 @@
        "pickingIncidentQuantity": 0,
        "isPickingCompleted": false,
        "creationDate": "2026-12-30 14:35:22",
+       "contributionAmt": 0,
        "stockIncidents": [],
        "distributionOrderLine": [],
        "productBundleItems": [],
@@ -1222,7 +1234,7 @@
         }
        ],
        "productDescription": "Évier inox 1 bac avec égouttoir",
-       "updated": "2026-12-30 14:35:23",
+       "updated": "2026-12-30 14:38:43",
        "relatedServices": [],
        "relatedProducts": [],
        "unitPrice": 157.5,
@@ -1238,6 +1250,7 @@
        "pickingIncidentQuantity": 0,
        "isPickingCompleted": false,
        "creationDate": "2026-12-30 14:35:22",
+       "contributionAmt": 0,
        "stockIncidents": [],
        "distributionOrderLine": [],
        "productBundleItems": [],
@@ -1286,7 +1299,7 @@
         }
        ],
        "productDescription": "Mitigeur à douchette extractible",
-       "updated": "2026-12-30 14:35:23",
+       "updated": "2026-12-30 14:38:43",
        "relatedServices": [],
        "relatedProducts": [],
        "unitPrice": 132.5,
@@ -1302,6 +1315,7 @@
        "pickingIncidentQuantity": 0,
        "isPickingCompleted": false,
        "creationDate": "2026-12-30 14:35:22",
+       "contributionAmt": 0,
        "stockIncidents": [],
        "distributionOrderLine": [],
        "productBundleItems": [],
@@ -1350,7 +1364,7 @@
         }
        ],
        "productDescription": "Kit éclairage LED sous meuble",
-       "updated": "2026-12-30 14:35:23",
+       "updated": "2026-12-30 14:38:43",
        "relatedServices": [],
        "relatedProducts": [],
        "unitPrice": 65.83,
@@ -1366,6 +1380,7 @@
        "pickingIncidentQuantity": 0,
        "isPickingCompleted": false,
        "creationDate": "2026-12-30 14:35:22",
+       "contributionAmt": 0,
        "stockIncidents": [],
        "distributionOrderLine": [],
        "productBundleItems": [],
@@ -1414,7 +1429,7 @@
         }
        ],
        "productDescription": "Lave-vaisselle tout intégrable 60 cm",
-       "updated": "2026-12-30 14:35:23",
+       "updated": "2026-12-30 14:38:43",
        "relatedServices": [],
        "relatedProducts": [],
        "unitPrice": 540.83,
@@ -1430,6 +1445,7 @@
        "pickingIncidentQuantity": 0,
        "isPickingCompleted": false,
        "creationDate": "2026-12-30 14:35:22",
+       "contributionAmt": 0,
        "stockIncidents": [],
        "distributionOrderLine": [],
        "productBundleItems": [],
@@ -1478,7 +1494,7 @@
         }
        ],
        "productDescription": "Hotte décorative murale 60 cm",
-       "updated": "2026-12-30 14:35:23",
+       "updated": "2026-12-30 14:38:43",
        "relatedServices": [],
        "relatedProducts": [],
        "unitPrice": 332.5,
@@ -1494,6 +1510,7 @@
        "pickingIncidentQuantity": 0,
        "isPickingCompleted": false,
        "creationDate": "2026-12-30 14:35:22",
+       "contributionAmt": 0,
        "stockIncidents": [],
        "distributionOrderLine": [],
        "productBundleItems": [],
@@ -1542,7 +1559,7 @@
         }
        ],
        "productDescription": "Four multifonction pyrolyse 71 L",
-       "updated": "2026-12-30 14:35:23",
+       "updated": "2026-12-30 14:38:43",
        "relatedServices": [],
        "relatedProducts": [],
        "unitPrice": 582.5,
@@ -1558,6 +1575,7 @@
        "pickingIncidentQuantity": 0,
        "isPickingCompleted": false,
        "creationDate": "2026-12-30 14:35:22",
+       "contributionAmt": 0,
        "stockIncidents": [],
        "distributionOrderLine": [],
        "productBundleItems": [],
@@ -1606,7 +1624,7 @@
         }
        ],
        "productDescription": "Table induction 4 foyers",
-       "updated": "2026-12-30 14:35:23",
+       "updated": "2026-12-30 14:38:43",
        "relatedServices": [],
        "relatedProducts": [],
        "unitPrice": 457.5,
@@ -1622,6 +1640,7 @@
        "pickingIncidentQuantity": 0,
        "isPickingCompleted": false,
        "creationDate": "2026-12-30 14:35:22",
+       "contributionAmt": 0,
        "stockIncidents": [],
        "distributionOrderLine": [],
        "productBundleItems": [],
@@ -1670,7 +1689,7 @@
         }
        ],
        "productDescription": "Réfrigérateur-congélateur intégrable 178 cm",
-       "updated": "2026-12-30 14:35:23",
+       "updated": "2026-12-30 14:38:43",
        "relatedServices": [],
        "relatedProducts": [],
        "unitPrice": 749.17,
@@ -1686,6 +1705,7 @@
        "pickingIncidentQuantity": 0,
        "isPickingCompleted": false,
        "creationDate": "2026-12-30 14:35:22",
+       "contributionAmt": 0,
        "stockIncidents": [],
        "distributionOrderLine": [],
        "productBundleItems": [],
@@ -1733,7 +1753,7 @@
         }
        ],
        "productDescription": "Livraison cuisine",
-       "updated": "2026-12-30 14:35:23",
+       "updated": "2026-12-30 14:38:43",
        "relatedServices": [],
        "relatedProducts": [],
        "unitPrice": 124.17,
@@ -1749,6 +1769,7 @@
        "pickingIncidentQuantity": 0,
        "isPickingCompleted": false,
        "creationDate": "2026-12-30 14:35:22",
+       "contributionAmt": 0,
        "stockIncidents": [],
        "distributionOrderLine": [],
        "productBundleItems": [],
@@ -1796,7 +1817,7 @@
         }
        ],
        "productDescription": "Pose par module",
-       "updated": "2026-12-30 14:35:23",
+       "updated": "2026-12-30 14:38:43",
        "relatedServices": [],
        "relatedProducts": [],
        "unitPrice": 57.5,
@@ -1812,6 +1833,7 @@
        "pickingIncidentQuantity": 0,
        "isPickingCompleted": false,
        "creationDate": "2026-12-30 14:35:22",
+       "contributionAmt": 0,
        "stockIncidents": [],
        "distributionOrderLine": [],
        "productBundleItems": [],
@@ -1859,7 +1881,7 @@
         }
        ],
        "productDescription": "Pose plan de travail",
-       "updated": "2026-12-30 14:35:23",
+       "updated": "2026-12-30 14:38:43",
        "relatedServices": [],
        "relatedProducts": [],
        "unitPrice": 124.17,
@@ -1875,6 +1897,7 @@
        "pickingIncidentQuantity": 0,
        "isPickingCompleted": false,
        "creationDate": "2026-12-30 14:35:22",
+       "contributionAmt": 0,
        "stockIncidents": [],
        "distributionOrderLine": [],
        "productBundleItems": [],
@@ -1922,7 +1945,7 @@
         }
        ],
        "productDescription": "Raccordement électroménager",
-       "updated": "2026-12-30 14:35:23",
+       "updated": "2026-12-30 14:38:43",
        "relatedServices": [],
        "relatedProducts": [],
        "unitPrice": 49.17,
@@ -1938,20 +1961,60 @@
        "pickingIncidentQuantity": 0,
        "isPickingCompleted": false,
        "creationDate": "2026-12-30 14:35:22",
+       "contributionAmt": 0,
        "stockIncidents": [],
        "distributionOrderLine": [],
        "productBundleItems": [],
        "returnedQuantity": 0
       }
      ],
-     "payments": [],
+     "payments": [
+      {
+       "id": "88D425904CD94246A9F38369A6266F3D",
+       "name": "Chèque",
+       "rate": 1,
+       "isNettingPayment": false,
+       "currency": "EUR",
+       "amount": 7358,
+       "paidAmount": 2000,
+       "paymentDate": "2026-12-30",
+       "paymentReference": "",
+       "lineNo": 10,
+       "creationDate": "2026-12-30 14:38:44",
+       "paymentData": "{\"provider\":{\"_identifier\":\"Chèque\",\"provider\":\"OBPOS2_PaymentProvider\"},\"properties\":{},\"nonmergeable\":[],\"subtotalid\":[\"91CEEBCE97C969232795588CBEDF050C\"],\"mergeable\":true,\"transaction\":\"1234567\",\"processedAmount\":2000,\"informationValues\":[{\"name\":\"obpos2Txserialdata\",\"value\":\"[]\"}]}",
+       "paymentMethod": {
+        "id": "185B0A65E0D449088930AB6DAFBE6B66",
+        "description": "Chèque"
+       },
+       "giftCardInstanceNo": ""
+      },
+      {
+       "id": "E04E9C05642547F6AF6E6D1CA8C1661C",
+       "name": "Tarjeta",
+       "rate": 1,
+       "isNettingPayment": false,
+       "currency": "EUR",
+       "amount": 7358,
+       "paidAmount": 207.4,
+       "paymentDate": "2026-12-30",
+       "paymentReference": "",
+       "lineNo": 20,
+       "creationDate": "2026-12-30 14:38:44",
+       "paymentData": "{\"provider\":{\"_identifier\":\"Carte bancaire\",\"provider\":\"OBPOS2_PaymentProvider\"},\"properties\":{},\"nonmergeable\":[],\"subtotalid\":[\"91CEEBCE97C969232795588CBEDF050C\"],\"mergeable\":true,\"processedAmount\":207.4,\"informationValues\":[]}",
+       "paymentMethod": {
+        "id": "E2F3D3AB8DB741728809150DC466BC23",
+        "description": "Tarjeta"
+       },
+       "giftCardInstanceNo": ""
+      }
+     ],
      "taxes": [
       {
        "id": "C922830D4F103889AC9E85F338B76189",
        "tax": "TVA 20%",
        "rate": 20,
-       "taxableAmount": 6131.68,
-       "taxAmount": 1226.32,
+       "taxableAmount": 6131.67,
+       "taxAmount": 1226.33,
        "docTaxAmount": "D",
        "lineNo": 10,
        "taxCode": "TVA 20%"
@@ -1959,6 +2022,7 @@
      ],
      "isReturn": false,
      "createdBy": "LMA",
+     "fiscalizationResult": "{\"messageType\":\"RESPONSE\",\"result\":\"SUCCESS\",\"errorCondition\":[],\"additionalResponse\":[],\"storeInformation\":{\"fields\":[]},\"additionalInformation\":[],\"connectionSuccess\":true}",
      "inputsAndApprovals": [],
      "physicalTransactionOrganization": "Magasin 1-2-1",
      "physicalTransactionOrganization_info": {
@@ -1967,8 +2031,10 @@
       "searchKey": "Store 1-2-1"
      },
      "businessDate": "2026-12-30",
+     "fiscalizationErrorCondition": "[]",
+     "fiscalizationAdditionalResponse": "[]",
      "marketingSurveyResult": [],
-     "deliveryReceiptOption": "Print",
+     "deliveryReceiptOption": "None",
      "deliveryReceiptDestination": "",
      "touchpoint": "SM2-1",
      "touchpoint_info": {
@@ -1977,14 +2043,27 @@
       "touchpointType": "Regular - Terminal type"
      },
      "isDeleted": false,
-     "isDraftOrder": true,
-     "createdFromDraftOrder": false,
+     "isDraftOrder": false,
+     "createdFromDraftOrder": true,
      "description": "Projet cuisine PRJ-STORE1-26-0097 - M. DE MONTS - 59160 Lomme - acompte 30 % à la commande, solde à la pose",
      "isDelivered": false,
-     "docStatus": "DR",
+     "docStatus": "CO",
      "isVoid": false,
+     "crmConnectorCallStatus": "ONL",
+     "completeTicketResult": "{\"messageType\":\"RESPONSE\",\"result\":\"SUCCESS\",\"errorCondition\":[],\"additionalResponse\":[],\"storeInformation\":{\"fields\":[]},\"additionalInformation\":[]}",
      "loyaltySubscriptions": [],
-     "connectionStatus": "ONL"
+     "connectionStatus": "ONL",
+     "fiscalData": {
+      "messageType": "RESPONSE",
+      "result": "SUCCESS",
+      "errorCondition": [],
+      "additionalResponse": [],
+      "storeInformation": {
+       "fields": []
+      },
+      "additionalInformation": [],
+      "connectionSuccess": true
+     }
     }
    ]
   }
