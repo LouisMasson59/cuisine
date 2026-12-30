@@ -1,0 +1,61 @@
+{
+ "docNo": "SM2-STORE1-26000095",
+ "customer": {
+  "at": "2026-12-30T10:33:11+00:00",
+  "nonce": "04966B656C49",
+  "http": 202,
+  "request": [
+   {
+    "client": "",
+    "organization": "*",
+    "searchKey": "CLI-STORE1-26-0095",
+    "commercialName": "DUMONT Paul",
+    "bpCategory": "Customer",
+    "isTaxExempt": false,
+    "language": "English (USA)",
+    "currency": "EUR",
+    "customerConsent": false,
+    "creditLineLimit": 0,
+    "currentBalance": 0,
+    "invoiceTerms": "I",
+    "locations": [
+     {
+      "address": "1 rue de la paix",
+      "city": "LILLE",
+      "zipCode": "59000",
+      "country": "FR",
+      "name": "1 rue de la paix",
+      "shippingAddress": true,
+      "invoiceAddress": true
+     }
+    ],
+    "contactInformation": [],
+    "businessPartnerType": "CO",
+    "consentPaperInfo": false,
+    "isCustomer": true,
+    "isVendor": false,
+    "uniqueCreditNote": true,
+    "vendorBlocking": false,
+    "purchaseOrderBlocking": false,
+    "goodsReceiptBlocking": false,
+    "purchaseInvoiceBlocking": false,
+    "paymentOutBlocking": false,
+    "customerBlocking": false,
+    "transactionMinimumAmt": 0,
+    "loyaltySubscriptions": [],
+    "phmdfMandservicecode": false
+   }
+  ],
+  "response": {
+   "data": {
+    "request": {
+     "id": "9BFA66269FFC4254BCAD4D5D489687B1"
+    }
+   },
+   "links": {
+    "href": "https://presalesfr.prs.cloud.openbravo.com:443/openbravo/ws/org.openbravo.api.StatusService/9BFA66269FFC4254BCAD4D5D489687B1"
+   }
+  },
+  "runId": "52731643290"
+ }
+}
