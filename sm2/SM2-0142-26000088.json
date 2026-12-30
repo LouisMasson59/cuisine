@@ -1,11 +1,11 @@
 {
  "docNo": "SM2-0142-26000088",
  "send": {
-  "at": "2026-12-30T08:01:42+00:00",
-  "nonce": "CC577196CB50",
+  "at": "2026-12-30T09:08:05+00:00",
+  "nonce": "87B3D0DF8B91",
   "http": 200,
   "request": {
-   "messageId": "4EA82A37CE848BF3689BB88D45B51DF8",
+   "messageId": "B68EC46D9F359417372F38547CD51CBB",
    "posTerminal": "SM2-1",
    "channel": "External",
    "data": [
@@ -14,158 +14,189 @@
      "orderDate": "2026-12-30",
      "pOSSBusinessDate": "2026-12-30",
      "orderReference": "PRJ-0142-26-0088",
-     "description": "Projet cuisine PRJ-0142-26-0088 - M. et Mme Lefebvre - 59160 Lomme - acompte 30 % à la commande, solde à la pose",
+     "description": "Projet cuisine PRJ-0142-26-0088 - M. Dupond - 59160 Lomme - acompte 30 % à la commande, solde à la pose",
      "currency": "EUR",
      "step": "create",
-     "grossAmount": 7358,
-     "netAmount": 6131.68,
-     "businessPartner": "Client Anonyme",
+     "grossAmount": 8782,
+     "netAmount": 7318.33,
+     "businessPartner": "CLI-0142-26-0088",
      "priceIncludesTax": true,
      "deliveryReceiptOption": "Print",
      "obpos2Isdraftorder": false,
      "lines": [
       {
        "lineNo": 10,
-       "product": "SCH-COL-SAG-60",
+       "product": "SCH-COL-OAK-60",
        "qty": 1,
-       "grossAmount": 549,
-       "grossListPrice": 549,
-       "baseGrossUnitPrice": 549,
-       "netAmount": 457.5,
-       "taxAmount": 91.5,
-       "deliveryMode": "PickAndCarry",
-       "description": "Colonne réfrigérateur 60 cm · Vert sauge",
+       "grossAmount": 569,
+       "grossListPrice": 569,
+       "baseGrossUnitPrice": 569,
+       "netAmount": 474.17,
+       "taxAmount": 94.83,
+       "deliveryMode": "HomeDelivery",
        "taxLines": [
         {
          "tax": "TVA 20%",
          "rate": 20,
-         "netAmount": 457.5,
-         "taxAmount": 91.5
+         "netAmount": 474.17,
+         "taxAmount": 94.83
         }
        ]
       },
       {
        "lineNo": 20,
-       "product": "SCH-MBT3-SAG-60",
+       "product": "SCH-MB2P-OAK-90",
        "qty": 1,
-       "grossAmount": 359,
-       "grossListPrice": 359,
-       "baseGrossUnitPrice": 359,
-       "netAmount": 299.17,
-       "taxAmount": 59.83,
-       "deliveryMode": "PickAndCarry",
-       "description": "Meuble bas 3 tiroirs 60 cm · Vert sauge",
+       "grossAmount": 339,
+       "grossListPrice": 339,
+       "baseGrossUnitPrice": 339,
+       "netAmount": 282.5,
+       "taxAmount": 56.5,
+       "deliveryMode": "HomeDelivery",
        "taxLines": [
         {
          "tax": "TVA 20%",
          "rate": 20,
-         "netAmount": 299.17,
-         "taxAmount": 59.83
+         "netAmount": 282.5,
+         "taxAmount": 56.5
         }
        ]
       },
       {
        "lineNo": 30,
-       "product": "SCH-MBF-SAG-60",
+       "product": "SCH-MBF-OAK-60",
        "qty": 1,
-       "grossAmount": 239,
-       "grossListPrice": 239,
-       "baseGrossUnitPrice": 239,
-       "netAmount": 199.17,
-       "taxAmount": 39.83,
-       "deliveryMode": "PickAndCarry",
-       "description": "Meuble bas four encastrable 60 cm · Vert sauge",
+       "grossAmount": 249,
+       "grossListPrice": 249,
+       "baseGrossUnitPrice": 249,
+       "netAmount": 207.5,
+       "taxAmount": 41.5,
+       "deliveryMode": "HomeDelivery",
        "taxLines": [
         {
          "tax": "TVA 20%",
          "rate": 20,
-         "netAmount": 199.17,
-         "taxAmount": 39.83
+         "netAmount": 207.5,
+         "taxAmount": 41.5
         }
        ]
       },
       {
        "lineNo": 40,
-       "product": "SCH-MSE-SAG-80",
+       "product": "SCH-MBT3-OAK-80",
        "qty": 1,
-       "grossAmount": 269,
-       "grossListPrice": 269,
-       "baseGrossUnitPrice": 269,
-       "netAmount": 224.17,
-       "taxAmount": 44.83,
-       "deliveryMode": "PickAndCarry",
-       "description": "Meuble sous-évier 80 cm · Vert sauge",
+       "grossAmount": 439,
+       "grossListPrice": 439,
+       "baseGrossUnitPrice": 439,
+       "netAmount": 365.83,
+       "taxAmount": 73.17,
+       "deliveryMode": "HomeDelivery",
        "taxLines": [
         {
          "tax": "TVA 20%",
          "rate": 20,
-         "netAmount": 224.17,
-         "taxAmount": 44.83
+         "netAmount": 365.83,
+         "taxAmount": 73.17
         }
        ]
       },
       {
        "lineNo": 50,
-       "product": "SCH-MH1P-SAG-60",
-       "qty": 2,
-       "grossAmount": 318,
-       "grossListPrice": 159,
-       "baseGrossUnitPrice": 159,
-       "netAmount": 265,
-       "taxAmount": 53,
-       "deliveryMode": "PickAndCarry",
-       "description": "Meuble haut 1 porte 60 cm · Vert sauge",
+       "product": "SCH-MSE-OAK-90",
+       "qty": 1,
+       "grossAmount": 309,
+       "grossListPrice": 309,
+       "baseGrossUnitPrice": 309,
+       "netAmount": 257.5,
+       "taxAmount": 51.5,
+       "deliveryMode": "HomeDelivery",
        "taxLines": [
         {
          "tax": "TVA 20%",
          "rate": 20,
-         "netAmount": 265,
-         "taxAmount": 53
+         "netAmount": 257.5,
+         "taxAmount": 51.5
         }
        ]
       },
       {
        "lineNo": 60,
-       "product": "SCH-MH2P-SAG-80",
-       "qty": 1,
-       "grossAmount": 219,
-       "grossListPrice": 219,
-       "baseGrossUnitPrice": 219,
-       "netAmount": 182.5,
-       "taxAmount": 36.5,
-       "deliveryMode": "PickAndCarry",
-       "description": "Meuble haut 2 portes 80 cm · Vert sauge",
+       "product": "SCH-MH2P-OAK-90",
+       "qty": 2,
+       "grossAmount": 498,
+       "grossListPrice": 249,
+       "baseGrossUnitPrice": 249,
+       "netAmount": 415,
+       "taxAmount": 83,
+       "deliveryMode": "HomeDelivery",
        "taxLines": [
         {
          "tax": "TVA 20%",
          "rate": 20,
-         "netAmount": 182.5,
-         "taxAmount": 36.5
+         "netAmount": 415,
+         "taxAmount": 83
         }
        ]
       },
       {
        "lineNo": 70,
-       "product": "SCH-PDT-BET-300",
+       "product": "SCH-MH2P-OAK-80",
        "qty": 1,
-       "grossAmount": 289,
-       "grossListPrice": 289,
-       "baseGrossUnitPrice": 289,
-       "netAmount": 240.83,
-       "taxAmount": 48.17,
-       "deliveryMode": "PickAndCarry",
-       "description": "Plan de travail stratifié effet béton 300 cm",
+       "grossAmount": 229,
+       "grossListPrice": 229,
+       "baseGrossUnitPrice": 229,
+       "netAmount": 190.83,
+       "taxAmount": 38.17,
+       "deliveryMode": "HomeDelivery",
        "taxLines": [
         {
          "tax": "TVA 20%",
          "rate": 20,
-         "netAmount": 240.83,
-         "taxAmount": 48.17
+         "netAmount": 190.83,
+         "taxAmount": 38.17
         }
        ]
       },
       {
        "lineNo": 80,
+       "product": "SCH-MH1P-OAK-60",
+       "qty": 1,
+       "grossAmount": 169,
+       "grossListPrice": 169,
+       "baseGrossUnitPrice": 169,
+       "netAmount": 140.83,
+       "taxAmount": 28.17,
+       "deliveryMode": "HomeDelivery",
+       "taxLines": [
+        {
+         "tax": "TVA 20%",
+         "rate": 20,
+         "netAmount": 140.83,
+         "taxAmount": 28.17
+        }
+       ]
+      },
+      {
+       "lineNo": 90,
+       "product": "SCH-PDT-BET-300",
+       "qty": 2,
+       "grossAmount": 578,
+       "grossListPrice": 289,
+       "baseGrossUnitPrice": 289,
+       "netAmount": 481.67,
+       "taxAmount": 96.33,
+       "deliveryMode": "HomeDelivery",
+       "taxLines": [
+        {
+         "tax": "TVA 20%",
+         "rate": 20,
+         "netAmount": 481.67,
+         "taxAmount": 96.33
+        }
+       ]
+      },
+      {
+       "lineNo": 100,
        "product": "SCH-PLIN-240",
        "qty": 2,
        "grossAmount": 78,
@@ -173,8 +204,7 @@
        "baseGrossUnitPrice": 39,
        "netAmount": 65,
        "taxAmount": 13,
-       "deliveryMode": "PickAndCarry",
-       "description": "Plinthe 240 cm",
+       "deliveryMode": "HomeDelivery",
        "taxLines": [
         {
          "tax": "TVA 20%",
@@ -185,27 +215,26 @@
        ]
       },
       {
-       "lineNo": 90,
+       "lineNo": 110,
        "product": "SCH-POIG-NOI",
-       "qty": 13,
-       "grossAmount": 182,
+       "qty": 18,
+       "grossAmount": 252,
        "grossListPrice": 14,
        "baseGrossUnitPrice": 14,
-       "netAmount": 151.67,
-       "taxAmount": 30.33,
-       "deliveryMode": "PickAndCarry",
-       "description": "Poignée barre noir mat",
+       "netAmount": 210,
+       "taxAmount": 42,
+       "deliveryMode": "HomeDelivery",
        "taxLines": [
         {
          "tax": "TVA 20%",
          "rate": 20,
-         "netAmount": 151.67,
-         "taxAmount": 30.33
+         "netAmount": 210,
+         "taxAmount": 42
         }
        ]
       },
       {
-       "lineNo": 100,
+       "lineNo": 120,
        "product": "SCH-EVI-1B",
        "qty": 1,
        "grossAmount": 189,
@@ -213,8 +242,7 @@
        "baseGrossUnitPrice": 189,
        "netAmount": 157.5,
        "taxAmount": 31.5,
-       "deliveryMode": "PickAndCarry",
-       "description": "Évier inox 1 bac avec égouttoir",
+       "deliveryMode": "HomeDelivery",
        "taxLines": [
         {
          "tax": "TVA 20%",
@@ -225,7 +253,7 @@
        ]
       },
       {
-       "lineNo": 110,
+       "lineNo": 130,
        "product": "SCH-MIT-DCH",
        "qty": 1,
        "grossAmount": 159,
@@ -233,8 +261,7 @@
        "baseGrossUnitPrice": 159,
        "netAmount": 132.5,
        "taxAmount": 26.5,
-       "deliveryMode": "PickAndCarry",
-       "description": "Mitigeur à douchette extractible",
+       "deliveryMode": "HomeDelivery",
        "taxLines": [
         {
          "tax": "TVA 20%",
@@ -245,27 +272,26 @@
        ]
       },
       {
-       "lineNo": 120,
+       "lineNo": 140,
        "product": "SCH-LED-SM",
-       "qty": 3,
-       "grossAmount": 237,
+       "qty": 4,
+       "grossAmount": 316,
        "grossListPrice": 79,
        "baseGrossUnitPrice": 79,
-       "netAmount": 197.5,
-       "taxAmount": 39.5,
-       "deliveryMode": "PickAndCarry",
-       "description": "Kit éclairage LED sous meuble",
+       "netAmount": 263.33,
+       "taxAmount": 52.67,
+       "deliveryMode": "HomeDelivery",
        "taxLines": [
         {
          "tax": "TVA 20%",
          "rate": 20,
-         "netAmount": 197.5,
-         "taxAmount": 39.5
+         "netAmount": 263.33,
+         "taxAmount": 52.67
         }
        ]
       },
       {
-       "lineNo": 130,
+       "lineNo": 150,
        "product": "SCH-EM-LVV",
        "qty": 1,
        "grossAmount": 649,
@@ -273,8 +299,7 @@
        "baseGrossUnitPrice": 649,
        "netAmount": 540.83,
        "taxAmount": 108.17,
-       "deliveryMode": "PickAndCarry",
-       "description": "Lave-vaisselle tout intégrable 60 cm",
+       "deliveryMode": "HomeDelivery",
        "taxLines": [
         {
          "tax": "TVA 20%",
@@ -285,7 +310,7 @@
        ]
       },
       {
-       "lineNo": 140,
+       "lineNo": 160,
        "product": "SCH-EM-HOTTE",
        "qty": 1,
        "grossAmount": 399,
@@ -293,8 +318,7 @@
        "baseGrossUnitPrice": 399,
        "netAmount": 332.5,
        "taxAmount": 66.5,
-       "deliveryMode": "PickAndCarry",
-       "description": "Hotte décorative murale 60 cm",
+       "deliveryMode": "HomeDelivery",
        "taxLines": [
         {
          "tax": "TVA 20%",
@@ -305,7 +329,7 @@
        ]
       },
       {
-       "lineNo": 150,
+       "lineNo": 170,
        "product": "SCH-EM-FOUR",
        "qty": 1,
        "grossAmount": 699,
@@ -313,8 +337,7 @@
        "baseGrossUnitPrice": 699,
        "netAmount": 582.5,
        "taxAmount": 116.5,
-       "deliveryMode": "PickAndCarry",
-       "description": "Four multifonction pyrolyse 71 L",
+       "deliveryMode": "HomeDelivery",
        "taxLines": [
         {
          "tax": "TVA 20%",
@@ -325,7 +348,7 @@
        ]
       },
       {
-       "lineNo": 160,
+       "lineNo": 180,
        "product": "SCH-EM-IND",
        "qty": 1,
        "grossAmount": 549,
@@ -333,8 +356,7 @@
        "baseGrossUnitPrice": 549,
        "netAmount": 457.5,
        "taxAmount": 91.5,
-       "deliveryMode": "PickAndCarry",
-       "description": "Table induction 4 foyers",
+       "deliveryMode": "HomeDelivery",
        "taxLines": [
         {
          "tax": "TVA 20%",
@@ -345,7 +367,7 @@
        ]
       },
       {
-       "lineNo": 170,
+       "lineNo": 190,
        "product": "SCH-EM-REF",
        "qty": 1,
        "grossAmount": 899,
@@ -353,8 +375,7 @@
        "baseGrossUnitPrice": 899,
        "netAmount": 749.17,
        "taxAmount": 149.83,
-       "deliveryMode": "PickAndCarry",
-       "description": "Réfrigérateur-congélateur intégrable 178 cm",
+       "deliveryMode": "HomeDelivery",
        "taxLines": [
         {
          "tax": "TVA 20%",
@@ -365,7 +386,7 @@
        ]
       },
       {
-       "lineNo": 180,
+       "lineNo": 200,
        "product": "SCH-SRV-LIV",
        "qty": 1,
        "grossAmount": 149,
@@ -373,48 +394,7 @@
        "baseGrossUnitPrice": 149,
        "netAmount": 124.17,
        "taxAmount": 24.83,
-       "deliveryMode": "PickAndCarry",
-       "description": "Livraison cuisine",
-       "taxLines": [
-        {
-         "tax": "TVA 20%",
-         "rate": 20,
-         "netAmount": 124.17,
-         "taxAmount": 24.83
-        }
-       ]
-      },
-      {
-       "lineNo": 190,
-       "product": "SCH-SRV-POSE",
-       "qty": 7,
-       "grossAmount": 483,
-       "grossListPrice": 69,
-       "baseGrossUnitPrice": 69,
-       "netAmount": 402.5,
-       "taxAmount": 80.5,
-       "deliveryMode": "PickAndCarry",
-       "description": "Pose par module",
-       "taxLines": [
-        {
-         "tax": "TVA 20%",
-         "rate": 20,
-         "netAmount": 402.5,
-         "taxAmount": 80.5
-        }
-       ]
-      },
-      {
-       "lineNo": 200,
-       "product": "SCH-SRV-PDT",
-       "qty": 1,
-       "grossAmount": 149,
-       "grossListPrice": 149,
-       "baseGrossUnitPrice": 149,
-       "netAmount": 124.17,
-       "taxAmount": 24.83,
-       "deliveryMode": "PickAndCarry",
-       "description": "Pose plan de travail",
+       "deliveryMode": "HomeDelivery",
        "taxLines": [
         {
          "tax": "TVA 20%",
@@ -426,6 +406,44 @@
       },
       {
        "lineNo": 210,
+       "product": "SCH-SRV-POSE",
+       "qty": 9,
+       "grossAmount": 621,
+       "grossListPrice": 69,
+       "baseGrossUnitPrice": 69,
+       "netAmount": 517.5,
+       "taxAmount": 103.5,
+       "deliveryMode": "HomeDelivery",
+       "taxLines": [
+        {
+         "tax": "TVA 20%",
+         "rate": 20,
+         "netAmount": 517.5,
+         "taxAmount": 103.5
+        }
+       ]
+      },
+      {
+       "lineNo": 220,
+       "product": "SCH-SRV-PDT",
+       "qty": 1,
+       "grossAmount": 149,
+       "grossListPrice": 149,
+       "baseGrossUnitPrice": 149,
+       "netAmount": 124.17,
+       "taxAmount": 24.83,
+       "deliveryMode": "HomeDelivery",
+       "taxLines": [
+        {
+         "tax": "TVA 20%",
+         "rate": 20,
+         "netAmount": 124.17,
+         "taxAmount": 24.83
+        }
+       ]
+      },
+      {
+       "lineNo": 230,
        "product": "SCH-SRV-RAC",
        "qty": 5,
        "grossAmount": 295,
@@ -433,8 +451,7 @@
        "baseGrossUnitPrice": 59,
        "netAmount": 245.83,
        "taxAmount": 49.17,
-       "deliveryMode": "PickAndCarry",
-       "description": "Raccordement électroménager",
+       "deliveryMode": "HomeDelivery",
        "taxLines": [
         {
          "tax": "TVA 20%",
@@ -449,11 +466,13 @@
       {
        "tax": "TVA 20%",
        "rate": 20,
-       "grossAmount": 7358,
-       "netAmount": 6131.68,
-       "taxAmount": 1226.32
+       "grossAmount": 8782,
+       "netAmount": 7318.33,
+       "taxAmount": 1463.67
       }
      ],
+     "salesRepresentative": "LEA",
+     "obposOldPrepaymentamt": 2634.6,
      "isEditable": false,
      "allowAddProduct": false,
      "isCustomerUneditable": true
@@ -462,20 +481,19 @@
   },
   "response": {
    "response": {
-    "requestStreamConnectionTime": 1798617701671,
-    "responseDataSentTime": 1798617701676,
-    "requestDataLoadedTime": 1798617701676,
-    "status": 0,
-    "result": "0",
-    "contextInfo": {
-     "userId": "C7CECA873F2E405380261A3B1D337EEC",
-     "roleId": "C48D8E738D0144DD8F4153E581227E0F",
-     "orgId": "AC22B181B38B41B6BB178AA3EF34E9AB",
-     "clientId": "3EE147357B024CAFABD790DE07B007E9"
-    }
+    "requestStreamConnectionTime": 1798621684955,
+    "responseDataSentTime": 1798621684956,
+    "requestDataLoadedTime": 1798621684956,
+    "status": -1,
+    "error": {
+     "message": "Value LEA does not resolve to an instance of ADUser",
+     "messageType": "Error",
+     "title": ""
+    },
+    "totalRows": 0
    }
   },
-  "runId": "52707914051"
+  "runId": "52718005672"
  },
  "watch": {
   "active": false,
