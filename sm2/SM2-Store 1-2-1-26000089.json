@@ -1,15 +1,15 @@
 {
  "docNo": "SM2-Store 1-2-1-26000089",
  "customer": {
-  "at": "2026-12-30T08:35:54+00:00",
-  "nonce": "1848A8547215",
+  "at": "2026-12-30T09:30:15+00:00",
+  "nonce": "B70BF8ADD9CD",
   "http": 202,
   "request": [
    {
     "client": "",
     "organization": "*",
     "searchKey": "CLI-Store 1-2-1-26-0089",
-    "commercialName": "Martin Raymond",
+    "commercialName": "Lefebvre Claire et Thomas",
     "bpCategory": "Customer",
     "isTaxExempt": false,
     "language": "English (USA)",
@@ -20,11 +20,11 @@
     "invoiceTerms": "I",
     "locations": [
      {
-      "address": "12 rue des chênes",
-      "city": "LILLE",
-      "zipCode": "59000",
+      "address": "12 rue des Tilleuls",
+      "city": "LOMME",
+      "zipCode": "59160",
       "country": "FR",
-      "name": "12 rue des chênes",
+      "name": "12 rue des Tilleuls",
       "shippingAddress": true,
       "invoiceAddress": true
      }
@@ -49,14 +49,14 @@
   "response": {
    "data": {
     "request": {
-     "id": "1041D4CC9B50413A94C31450AB0F0650"
+     "id": "BE78688287DD4E2BAFC804428DA2377F"
     }
    },
    "links": {
-    "href": "https://presalesfr.prs.cloud.openbravo.com:443/openbravo/ws/org.openbravo.api.StatusService/1041D4CC9B50413A94C31450AB0F0650"
+    "href": "https://presalesfr.prs.cloud.openbravo.com:443/openbravo/ws/org.openbravo.api.StatusService/BE78688287DD4E2BAFC804428DA2377F"
    }
   },
-  "runId": "52713038104"
+  "runId": "52721520163"
  },
  "send": {
   "at": "2026-12-30T08:35:56+00:00",
