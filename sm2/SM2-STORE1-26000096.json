@@ -1,0 +1,61 @@
+{
+ "docNo": "SM2-STORE1-26000096",
+ "customer": {
+  "at": "2026-12-30T10:36:22+00:00",
+  "nonce": "C6707C387104",
+  "http": 202,
+  "request": [
+   {
+    "client": "",
+    "organization": "*",
+    "searchKey": "CLI-STORE1-26-0096",
+    "commercialName": "SALHI Sonia",
+    "bpCategory": "Customer",
+    "isTaxExempt": false,
+    "language": "English (USA)",
+    "currency": "EUR",
+    "customerConsent": false,
+    "creditLineLimit": 0,
+    "currentBalance": 0,
+    "invoiceTerms": "I",
+    "locations": [
+     {
+      "address": "12 rue des Tilleuls",
+      "city": "LOMME",
+      "zipCode": "59160",
+      "country": "FR",
+      "name": "12 rue des Tilleuls",
+      "shippingAddress": true,
+      "invoiceAddress": true
+     }
+    ],
+    "contactInformation": [],
+    "businessPartnerType": "CO",
+    "consentPaperInfo": false,
+    "isCustomer": true,
+    "isVendor": false,
+    "uniqueCreditNote": true,
+    "vendorBlocking": false,
+    "purchaseOrderBlocking": false,
+    "goodsReceiptBlocking": false,
+    "purchaseInvoiceBlocking": false,
+    "paymentOutBlocking": false,
+    "customerBlocking": false,
+    "transactionMinimumAmt": 0,
+    "loyaltySubscriptions": [],
+    "phmdfMandservicecode": false
+   }
+  ],
+  "response": {
+   "data": {
+    "request": {
+     "id": "FDF32A4FDAF649079563EB380E29F541"
+    }
+   },
+   "links": {
+    "href": "https://presalesfr.prs.cloud.openbravo.com:443/openbravo/ws/org.openbravo.api.StatusService/FDF32A4FDAF649079563EB380E29F541"
+   }
+  },
+  "runId": "52732192703"
+ }
+}
