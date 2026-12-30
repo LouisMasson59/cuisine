@@ -543,7 +543,7 @@
   "runId": "52732399024"
  },
  "status": {
-  "at": "2026-12-30T09:56:36+00:00",
+  "at": "2026-12-30T10:37:43+00:00",
   "http": 200,
   "url": "/ws/org.openbravo.api.ExportService/Order/byDocumentNo?documentNo=SM2-STORE1-26000093",
   "response": {
