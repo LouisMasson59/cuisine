@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Pont SM2 de démonstration -> API standard Openbravo, exécuté par GitHub Actions.
 
-action = send  : POST External Order Loader, puis suivi (GET Order/byDocumentNo) pendant N minutes
+action = send  : POST ImportService/BusinessPartner (fiche client, si fournie), POST External Order Loader, puis suivi (GET Order/byDocumentNo) pendant N minutes
 action = watch : suivi seul (relance depuis le bouton « Actualiser »)
 action = ping  : test de connexion Openbravo
 
@@ -21,6 +21,7 @@ MINUTES = int(os.environ.get('MINUTES') or 20)
 INTERVAL = int(os.environ.get('INTERVAL') or 15)
 PATH_OL = '/org.openbravo.mobile.core.service.jsonrest/org.openbravo.retail.posterminal.ExternalOrderLoader'
 PATH_GET = '/ws/org.openbravo.api.ExportService/Order/byDocumentNo?documentNo='
+PATH_BP = '/ws/org.openbravo.api.ImportService/BusinessPartner'
 
 
 def now():
@@ -105,6 +106,15 @@ def main():
     rec['docNo'] = DOC
     if ACTION == 'send':
         payload = json.loads(os.environ['PAYLOAD'])
+        if os.environ.get('CUSTOMER'):
+            customer = json.loads(os.environ['CUSTOMER'])
+            code, res = ob('POST', PATH_BP, customer)
+            ok = isinstance(code, int) and 200 <= code < 300 and not (isinstance(res, dict) and (res.get('errors') or res.get('error')))
+            rec['customer'] = {'at': now(), 'nonce': NONCE, 'http': code, 'request': customer, 'response': res, 'runId': RUN}
+            write(DOC, rec, f'customer {DOC}')
+            print('customer', code, json.dumps(res)[:300])
+            if not ok:
+                return
         code, res = ob('POST', PATH_OL, payload)
         rec['send'] = {'at': now(), 'nonce': NONCE, 'http': code, 'request': payload, 'response': res, 'runId': RUN}
         write(DOC, rec, f'send {DOC}')

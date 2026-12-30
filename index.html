@@ -342,10 +342,14 @@ table.dt code{font-size:11px;color:#475569}
         <fieldset><legend>Commande Openbravo</legend>
           <div class="grid3">
             <label class="f">Touchpoint (posTerminal, type External)<input data-s="terminal"></label>
-            <label class="f">Client (businessPartner, client anonyme du magasin)<input data-s="bp"></label>
+            <label class="f">Client Openbravo (CLIENT, comme dans Postman)<input data-s="client"></label>
+            <label class="f">Créer la fiche client avant l'envoi<select data-s="mkcust"><option value="1">Oui (ImportService/BusinessPartner)</option><option value="0">Non, client anonyme</option></select></label>
+            <label class="f">Catégorie de tiers des clients (bpCategory)<input data-s="bpcat"></label>
+            <label class="f">Client anonyme (si pas de fiche client)<input data-s="bp"></label>
+            <label class="f">Acompte attendu (% , livraison hors PickAndCarry)<input data-s="deposit" type="number" min="0" max="100"></label>
             <label class="f">Vendeur (salesRepresentative, optionnel)<input data-s="rep"></label>
             <label class="f">Taux de TVA (search key)<input data-s="tax"></label>
-            <label class="f">Mode de livraison des lignes<select data-s="delivery"><option>PickAndCarry</option><option>HomeDelivery</option><option>PickupInStore</option></select></label>
+            <label class="f">Mode de livraison des lignes<select data-s="delivery"><option>HomeDelivery</option><option>PickupInStore</option><option>PickAndCarry</option></select></label>
             <label class="f">Justificatif<select data-s="receipt"><option>Print</option><option>Email</option><option>Email and Print</option><option>None</option></select></label>
             <label class="f">Verrouiller la commande en caisse<select data-s="lock"><option value="1">Oui (isEditable / allowAddProduct = false)</option><option value="0">Non</option></select></label>
             <label class="f">Code magasin (numérotation)<input data-s="store"></label>
@@ -741,9 +745,10 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;
 function toast(m, ms = 2800) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), ms); }
 
 /* ---------------- Paramètres ---------------- */
-const DEF_SET = {mode:'github', repo:'', ghtoken:'', workflow:'sm2-openbravo.yml', ref:'main', base:'', user:'', pwd:'', terminal:'SM2-0001', bp:'', rep:'', tax:'TVA normale', delivery:'PickAndCarry', receipt:'Print', lock:'1', store:'0142', pos:''};
+const DEF_SET = {mode:'github', repo:'', ghtoken:'', workflow:'sm2-openbravo.yml', ref:'main', base:'', user:'', pwd:'', terminal:'SM2-0001', bp:'', rep:'', tax:'TVA normale', delivery:'HomeDelivery', mkcust:'1', client:'', bpcat:'Customer', deposit:'30', cfg:2, receipt:'Print', lock:'1', store:'0142', pos:''};
 let S = Object.assign({}, DEF_SET, load(LS.set, {}));
 if (!['sim', 'direct', 'github'].includes(S.mode)) S.mode = 'github';
+if ((S.cfg || 1) < 2) { S.delivery = 'HomeDelivery'; S.cfg = 2; save(LS.set, S); }
 
 /* ---------------- Catalogue ---------------- */
 const FUR = Object.fromEntries(CAT.furniture.map(f => [f.key, f]));
@@ -930,21 +935,35 @@ function buildPayload(messageId) {
   const c = computeLines(), cl = P.client, lock = S.lock === '1';
   const lines = c.lines.map((l, i) => ({
     lineNo:(i + 1) * 10, product:l.sku, qty:l.qty, grossAmount:l.gross, grossListPrice:l.pu, baseGrossUnitPrice:l.pu,
-    netAmount:l.net, taxAmount:l.tax, deliveryMode:S.delivery, description:l.label.slice(0, 255),
+    netAmount:l.net, taxAmount:l.tax, deliveryMode:S.delivery,
     taxLines:[{tax:S.tax, rate:20, netAmount:l.net, taxAmount:l.tax}]
   }));
   const o = {
     documentNo:P.docNo, orderDate:today(), pOSSBusinessDate:today(), orderReference:P.no,
     description:`Projet cuisine ${P.no} - ${cl.civ} ${cl.nom} - ${cl.cp} ${cl.ville} - acompte 30 % à la commande, solde à la pose`.slice(0, 255),
-    currency:'EUR', step:'create', grossAmount:c.gross, netAmount:c.net, businessPartner:S.bp || 'A_RENSEIGNER',
+    currency:'EUR', step:'create', grossAmount:c.gross, netAmount:c.net, businessPartner:S.mkcust === '1' ? custKey() : (S.bp || 'A_RENSEIGNER'),
     priceIncludesTax:true, deliveryReceiptOption:S.receipt, obpos2Isdraftorder:false,
     lines, taxes:[{tax:S.tax, rate:20, grossAmount:c.gross, netAmount:c.net, taxAmount:c.tax}]
   };
   if (S.receipt.startsWith('Email')) o.deliveryReceiptDestination = cl.mail;
   if (S.rep) o.salesRepresentative = S.rep;
+  if (S.delivery !== 'PickAndCarry' && +S.deposit > 0) o.obposOldPrepaymentamt = r2(c.gross * +S.deposit / 100);
   if (lock) Object.assign(o, {isEditable:false, allowAddProduct:false, isCustomerUneditable:true});
   return {messageId, posTerminal:S.terminal, channel:'External', data:[o]};
 }
+
+const PATH_BP = '/ws/org.openbravo.api.ImportService/BusinessPartner';
+const custKey = () => P.no.replace(/^PRJ/, 'CLI');
+function buildCustomer() {
+  const c = P.client, nm = `${c.nom} ${c.prenom}`.trim(), adr = c.adr || '-';
+  return [{client:S.client, organization:'*', searchKey:custKey(), commercialName:nm.slice(0, 60), bpCategory:S.bpcat, isTaxExempt:false,
+    language:'English (USA)', currency:'EUR', customerConsent:false, creditLineLimit:0, currentBalance:0, invoiceTerms:'I',
+    locations:[{address:adr, city:(c.ville || '').toUpperCase(), zipCode:c.cp, country:'FR', name:adr, shippingAddress:true, invoiceAddress:true}],
+    contactInformation:[], businessPartnerType:'CO', consentPaperInfo:false, isCustomer:true, isVendor:false, uniqueCreditNote:true,
+    vendorBlocking:false, purchaseOrderBlocking:false, goodsReceiptBlocking:false, purchaseInvoiceBlocking:false, paymentOutBlocking:false,
+    customerBlocking:false, transactionMinimumAmt:0, loyaltySubscriptions:[], phmdfMandservicecode:false}];
+}
+const importOk = (status, res) => status >= 200 && status < 300 && !(res && typeof res === 'object' && (res.errors || res.error || (res.response && res.response.status === -1)));
 
 /* ---------------- Couche API (réel / simulation) + journal ---------------- */
 const LOG = [];
@@ -988,12 +1007,12 @@ async function gh(method, path, body, accept) {
   const txt = await r.text(); let res; try { res = JSON.parse(txt); } catch (e) { res = txt; }
   return {status:r.status, res};
 }
-async function ghDispatch(action, docNo, payload, label) {
+async function ghDispatch(action, docNo, payload, label, customer) {
   const nonce = hex32().slice(0, 12), t0 = performance.now(), ts = new Date().toLocaleTimeString('fr-FR');
-  const inputs = {action, docno:docNo, payload:payload ? JSON.stringify(payload) : '', minutes:'20', nonce};
+  const inputs = {action, docno:docNo, payload:payload ? JSON.stringify(payload) : '', minutes:'20', nonce, customer:customer ? JSON.stringify(customer) : ''};
   let r; try { r = await gh('POST', `/actions/workflows/${S.workflow}/dispatches`, {ref:S.ref || 'main', inputs}); } catch (e) { r = {status:'ERR', res:e.message}; }
   const ok = r.status === 204;
-  logCall({method:'POST', url:`api.github.com · workflow ${S.workflow} (${action})`, label, req:{ref:S.ref || 'main', inputs:Object.assign({}, inputs, {payload:payload || ''})}, res:ok ? 'Workflow déclenché (HTTP 204). Résultat Openbravo dans ~30 s.' : r.res, status:r.status, ok, ms:Math.round(performance.now() - t0), ts});
+  logCall({method:'POST', url:`api.github.com · workflow ${S.workflow} (${action})`, label, req:{ref:S.ref || 'main', inputs:Object.assign({}, inputs, {payload:payload || '', customer:customer || ''})}, res:ok ? 'Workflow déclenché (HTTP 204). Résultat Openbravo dans ~30 s.' : r.res, status:r.status, ok, ms:Math.round(performance.now() - t0), ts});
   return ok ? nonce : null;
 }
 async function ghRead(file) {
@@ -1005,6 +1024,12 @@ async function ghSync(docNo) {
   const o = ORD[docNo]; if (!o) return;
   const rec = await ghRead(docNo); if (!rec) return;
   o.gh = o.gh || {};
+  if (rec.customer && rec.customer.nonce !== o.gh.custSeen && (!o.pendingNonce || rec.customer.nonce === o.pendingNonce)) {
+    o.gh.custSeen = rec.customer.nonce;
+    const ok = importOk(rec.customer.http, rec.customer.response);
+    logCall({method:'POST', url:'(via GitHub Actions) ' + PATH_BP, label:'BusinessPartner · fiche client', req:rec.customer.request, res:rec.customer.response, status:rec.customer.http, ok, ms:'—', ts:new Date(rec.customer.at).toLocaleTimeString('fr-FR')});
+    if (!ok && o.pendingNonce === rec.customer.nonce) { delete o.pendingNonce; toast('Création de la fiche client refusée : voir le flux API.', 6000); openDrawer(true); if (!o.sentAt) delete ORD[docNo]; save(LS.ord, ORD); renderAll(); return; }
+  }
   if (rec.send && rec.send.nonce !== o.gh.sendSeen && (!o.pendingNonce || rec.send.nonce === o.pendingNonce)) {
     o.gh.sendSeen = rec.send.nonce;
     const ok = rec.send.http === 200 && rec.send.response && rec.send.response.response && rec.send.response.response.status === 0;
@@ -1052,6 +1077,7 @@ async function simServer(method, path, body) {
     const res = {response:{status:0, result:'0', contextInfo:{userId:'100', roleId:'463683CFA16C40C0A4EC8CF934114146', orgId:'D270A5AC50874F8BA67A88EE977F8E3B', clientId:'39363B0921BB4293B48383844325E84C'}}};
     db.msg[body.messageId] = res; save(LS.sim, db); return {status:200, res};
   }
+  if (method === 'POST' && path === PATH_BP) return {status:200, res:{result:'OK', imported:body.length}};
   if (method === 'GET' && path.startsWith(PATH_GET)) {
     const dn = decodeURIComponent(path.split('documentNo=')[1] || '');
     const o = db.orders[dn];
@@ -1078,11 +1104,15 @@ async function sendOrder(resend = false) {
   const payload = (prev && prev.payload && resend) ? prev.payload : buildPayload(messageId);
   $('#btn-send').disabled = true;
   if (S.mode === 'github') {
-    const nonce = await ghDispatch('send', P.docNo, payload, resend ? 'Déclenchement · renvoi (même messageId)' : 'Déclenchement · envoi en caisse');
+    const nonce = await ghDispatch('send', P.docNo, payload, resend ? 'Déclenchement · renvoi (même messageId)' : 'Déclenchement · fiche client + envoi en caisse', S.mkcust === '1' && !resend ? buildCustomer() : null);
     if (!nonce) { toast('Déclenchement du workflow refusé : voir le flux API.', 6000); openDrawer(true); $('#btn-send').disabled = false; return; }
     ORD[P.docNo] = Object.assign(prev || {}, {docNo:P.docNo, project:P.no, client:`${P.client.civ} ${P.client.nom}`, date:today(), gross:payload.data[0].grossAmount, messageId, payload, pendingNonce:nonce, dispatchedAt:new Date().toISOString()});
     save(LS.ord, ORD); renderAll(); toast('Envoi lancé via GitHub Actions : résultat Openbravo dans environ 30 s.', 4000);
     return;
+  }
+  if (S.mkcust === '1' && !resend) {
+    const rc = await api('POST', PATH_BP, buildCustomer(), 'BusinessPartner · fiche client');
+    if (!importOk(rc.status, rc.res)) { toast('Création de la fiche client refusée : voir le flux API.', 6000); openDrawer(true); $('#btn-send').disabled = false; return; }
   }
   const r = await api('POST', PATH_OL, payload, resend ? 'Order Loader · renvoi (même messageId)' : 'Order Loader · création commande');
   const c = computeLines();
@@ -1139,7 +1169,7 @@ function renderCommande() {
   const steps = [['Devis validé', true], ['Transmise à la caisse', isSent], ['Intégrée dans Openbravo', !!(s && s.found)], ['Acompte encaissé', !!(s && s.paid > 0)], ['Soldée', !!(s && s.found && s.paid >= s.gross - 0.005)]];
   const curIdx = steps.findIndex(x => !x[1]);
   $('#timeline').innerHTML = steps.map(([l, ok], i) => `<div class="step ${ok ? 'ok' : (i === curIdx ? 'cur' : '')}"><span class="dot">${ok ? '✓' : i + 1}</span><div>${l}</div></div>`).join('');
-  $('#cmd-kv').innerHTML = `<dt>N° de commande</dt><dd class="mono">${P.docNo}</dd><dt>Référence projet</dt><dd class="mono">${P.no}</dd><dt>Client</dt><dd>${esc(P.client.civ + ' ' + P.client.nom)}</dd><dt>Date</dt><dd>${new Date(P.validatedAt || Date.now()).toLocaleDateString('fr-FR')}</dd><dt>Montant TTC</dt><dd>${eur(gross)}</dd><dt>Lignes</dt><dd>${c.lines.length}</dd><dt>Touchpoint</dt><dd class="mono">${esc(S.terminal)}</dd>`;
+  $('#cmd-kv').innerHTML = `<dt>N° de commande</dt><dd class="mono">${P.docNo}</dd><dt>Référence projet</dt><dd class="mono">${P.no}</dd><dt>Client</dt><dd>${esc(P.client.civ + ' ' + P.client.nom)}</dd><dt>Date</dt><dd>${new Date(P.validatedAt || Date.now()).toLocaleDateString('fr-FR')}</dd><dt>Montant TTC</dt><dd>${eur(gross)}</dd><dt>Lignes</dt><dd>${c.lines.length}</dd><dt>Touchpoint</dt><dd class="mono">${esc(S.terminal)}</dd><dt>Client Openbravo</dt><dd class="mono">${esc(S.mkcust === '1' ? custKey() : S.bp)}</dd><dt>Livraison</dt><dd>${esc(S.delivery)}${S.delivery !== 'PickAndCarry' && +S.deposit > 0 ? ` · acompte attendu ${S.deposit} %` : ''}</dd>`;
   const pending = !!(o && o.pendingNonce);
   $('#auto').parentElement.style.display = S.mode === 'github' ? 'none' : '';
   $('#btn-send').disabled = isSent || pending;
