@@ -159,7 +159,7 @@ table.dt code{font-size:11px;color:#475569}
 <body>
 <header class="topbar">
   <div class="brand"><b>SM2</b><span>Gestion commerciale cuisiniste</span></div>
-  <span class="demo-tag">Environnement de démonstration</span>
+  <span class="demo-tag">Environnement de démonstration</span><span class="demo-tag" id="m-ver" title="Version du site">v2026-12-30.1046</span>
   <div class="sp"></div>
   <div class="meta">
     <span>Concession <strong id="m-store">Lille-Lomme · 0142</strong></span>
@@ -970,9 +970,10 @@ function buildCustomer() {
 const importOk = (status, res) => status >= 200 && status < 300 && !(res && typeof res === 'object' && (res.errors || res.error || (res.response && res.response.status === -1)));
 
 /* ---------------- Couche API (réel / simulation) + journal ---------------- */
-const LOG = [];
-function logCall(e) { LOG.unshift(e); renderLog(0); }
-function renderLog(sel) {
+const LOG = []; let LOGPIN = null;
+function logCall(e) { LOG.unshift(e); renderLog(LOGPIN && LOG.includes(LOGPIN) ? LOG.indexOf(LOGPIN) : 0, true); }
+function renderLog(sel, auto) {
+  if (!auto) LOGPIN = LOG[sel] || null;
   $('#drawer-cnt').textContent = LOG.length;
   $('#log-list').innerHTML = LOG.map((e, i) => `<div class="ent ${i === sel ? 'on' : ''}" data-log="${i}"><span class="m ${e.method}">${e.method}</span>${esc(e.label)}<span class="st ${e.ok ? 'ok' : 'ko'}">${e.status}</span><span class="u">${esc(e.url)} · ${e.ms} ms · ${e.ts}</span></div>`).join('') || '<div class="ent">Aucun appel pour le moment.</div>';
   const e = LOG[sel];
@@ -1185,7 +1186,7 @@ function renderCommande() {
   if (!isSent) { $('#track-msg').innerHTML = '<div class="banner info">La commande n\'est pas encore transmise à la caisse.</div>'; $('#track-kpis').innerHTML = ''; $('#pay-table').innerHTML = ''; $('#track-read').textContent = ''; $('#simbar').innerHTML = ''; return; }
   const [lab, col] = sm2Status(o);
   $('#track-msg').innerHTML = !s ? '<div class="banner info">Lecture du statut en cours…</div>'
-    : !s.found ? `<div class="banner warn">Commande pas encore visible via l'API (intégration en cours ou paramétrage à vérifier). Dernière réponse : HTTP ${esc(s.err)}.</div>`
+    : !s.found ? `<div class="banner warn">Commande pas encore visible via l'API (dernière réponse : HTTP ${esc(s.err)}).${Date.now() - new Date(o.sentAt).getTime() > 60000 ? ' Au-delà d\'une minute, l\'import a probablement échoué côté Openbravo : voir l\'erreur dans la file d\'import du back-office (Import Entry).' : ' Intégration en cours…'}</div>`
     : `<div class="banner ${col === 'green' ? 'ok' : 'info'}">Statut SM2 : <b>${lab}</b> · statut Openbravo : ${DOCST[s.docStatus] || esc(s.docStatus)}${s.isDelivered ? ' · livrée' : ''}</div>`;
   const paid = s && s.found ? s.paid : 0, rest = r2(gross - paid);
   $('#track-kpis').innerHTML = `<div class="kpi"><small>Total TTC</small><b>${eur(gross)}</b></div><div class="kpi"><small>Réglé en caisse</small><b style="color:var(--ok)">${eur(paid)}</b></div><div class="kpi"><small>Reste dû</small><b style="color:${rest > 0 ? 'var(--warn)' : 'var(--ok)'}">${eur(rest)}</b></div>`;
@@ -1225,7 +1226,7 @@ function showView(v) { $$('nav.side a[data-view]').forEach(a => a.classList.togg
 function openDrawer(f) { $('#drawer').classList.toggle('open', f ?? !$('#drawer').classList.contains('open')); $('#drawer-arrow').textContent = $('#drawer').classList.contains('open') ? '▼' : '▲'; }
 
 document.addEventListener('click', e => {
-  const b = e.target.closest('button, a'); if (!b) return;
+  const b = e.target.closest('button, a, [data-log]'); if (!b) return;
   const d = b.dataset;
   if (d.view) { e.preventDefault(); showView(d.view); }
   else if (d.tab) showTab(d.tab);
