@@ -1,0 +1,61 @@
+{
+ "docNo": "SM2-STORE1-26000097",
+ "customer": {
+  "at": "2026-12-30T13:35:21+00:00",
+  "nonce": "6298E906DDCC",
+  "http": 202,
+  "request": [
+   {
+    "client": "",
+    "organization": "*",
+    "searchKey": "CLI-STORE1-26-0097",
+    "commercialName": "DE MONTS Romain",
+    "bpCategory": "Customer",
+    "isTaxExempt": false,
+    "language": "English (USA)",
+    "currency": "EUR",
+    "customerConsent": false,
+    "creditLineLimit": 0,
+    "currentBalance": 0,
+    "invoiceTerms": "I",
+    "locations": [
+     {
+      "address": "12 rue de la soie",
+      "city": "LOMME",
+      "zipCode": "59160",
+      "country": "FR",
+      "name": "12 rue de la soie",
+      "shippingAddress": true,
+      "invoiceAddress": true
+     }
+    ],
+    "contactInformation": [],
+    "businessPartnerType": "CO",
+    "consentPaperInfo": false,
+    "isCustomer": true,
+    "isVendor": false,
+    "uniqueCreditNote": true,
+    "vendorBlocking": false,
+    "purchaseOrderBlocking": false,
+    "goodsReceiptBlocking": false,
+    "purchaseInvoiceBlocking": false,
+    "paymentOutBlocking": false,
+    "customerBlocking": false,
+    "transactionMinimumAmt": 0,
+    "loyaltySubscriptions": [],
+    "phmdfMandservicecode": false
+   }
+  ],
+  "response": {
+   "data": {
+    "request": {
+     "id": "057B9E234C0646178FA17D4EB2550FFA"
+    }
+   },
+   "links": {
+    "href": "https://presalesfr.prs.cloud.openbravo.com:443/openbravo/ws/org.openbravo.api.StatusService/057B9E234C0646178FA17D4EB2550FFA"
+   }
+  },
+  "runId": "52760997150"
+ }
+}
