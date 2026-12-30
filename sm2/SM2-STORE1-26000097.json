@@ -540,7 +540,7 @@
   "runId": "52760997150"
  },
  "status": {
-  "at": "2026-12-30T13:38:51+00:00",
+  "at": "2026-12-30T13:39:23+00:00",
   "http": 200,
   "url": "/ws/org.openbravo.api.ExportService/Order/byDocumentNo?documentNo=SM2-STORE1-26000097",
   "response": {
@@ -2004,6 +2004,25 @@
        "paymentMethod": {
         "id": "E2F3D3AB8DB741728809150DC466BC23",
         "description": "Tarjeta"
+       },
+       "giftCardInstanceNo": ""
+      },
+      {
+       "id": "22D23F5263B349B2AD03361D642524A5",
+       "name": "Espèce",
+       "rate": 1,
+       "isNettingPayment": false,
+       "currency": "EUR",
+       "amount": 7358,
+       "paidAmount": 1000,
+       "paymentDate": "2026-12-30",
+       "paymentReference": "",
+       "lineNo": 30,
+       "creationDate": "2026-12-30 14:38:44",
+       "paymentData": "{\"provider\":{\"_identifier\":\"Espèces\",\"provider\":\"OBPOS2_PaymentProvider\"},\"properties\":{},\"nonmergeable\":[],\"subtotalid\":[],\"mergeable\":true,\"processedAmount\":1000,\"informationValues\":[]}",
+       "paymentMethod": {
+        "id": "40244F4F63084639BD6D4B81A0A8489F",
+        "description": "Espèce"
        },
        "giftCardInstanceNo": ""
       }
