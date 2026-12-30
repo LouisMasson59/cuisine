@@ -1,0 +1,61 @@
+{
+ "docNo": "SM2-Store 1-2-1-26000090",
+ "customer": {
+  "at": "2026-12-30T09:39:52+00:00",
+  "nonce": "A9315024ADAB",
+  "http": 202,
+  "request": [
+   {
+    "client": "",
+    "organization": "*",
+    "searchKey": "CLI-Store 1-2-1-26-0090",
+    "commercialName": "THOMAS Pauline et Jean",
+    "bpCategory": "Customer",
+    "isTaxExempt": false,
+    "language": "English (USA)",
+    "currency": "EUR",
+    "customerConsent": false,
+    "creditLineLimit": 0,
+    "currentBalance": 0,
+    "invoiceTerms": "I",
+    "locations": [
+     {
+      "address": "12 rue Faidherbe",
+      "city": "LILLE",
+      "zipCode": "59800",
+      "country": "FR",
+      "name": "12 rue Faidherbe",
+      "shippingAddress": true,
+      "invoiceAddress": true
+     }
+    ],
+    "contactInformation": [],
+    "businessPartnerType": "CO",
+    "consentPaperInfo": false,
+    "isCustomer": true,
+    "isVendor": false,
+    "uniqueCreditNote": true,
+    "vendorBlocking": false,
+    "purchaseOrderBlocking": false,
+    "goodsReceiptBlocking": false,
+    "purchaseInvoiceBlocking": false,
+    "paymentOutBlocking": false,
+    "customerBlocking": false,
+    "transactionMinimumAmt": 0,
+    "loyaltySubscriptions": [],
+    "phmdfMandservicecode": false
+   }
+  ],
+  "response": {
+   "data": {
+    "request": {
+     "id": "A54141F33E614EF4852507E23A021208"
+    }
+   },
+   "links": {
+    "href": "https://presalesfr.prs.cloud.openbravo.com:443/openbravo/ws/org.openbravo.api.StatusService/A54141F33E614EF4852507E23A021208"
+   }
+  },
+  "runId": "52723115547"
+ }
+}
