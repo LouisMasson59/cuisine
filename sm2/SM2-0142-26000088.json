@@ -1963,5 +1963,63 @@
     }
    ]
   }
+ },
+ "customer": {
+  "at": "2026-12-30T09:08:02+00:00",
+  "nonce": "87B3D0DF8B91",
+  "http": 202,
+  "request": [
+   {
+    "client": "",
+    "organization": "*",
+    "searchKey": "CLI-0142-26-0088",
+    "commercialName": "Dupond Remi",
+    "bpCategory": "Customer",
+    "isTaxExempt": false,
+    "language": "English (USA)",
+    "currency": "EUR",
+    "customerConsent": false,
+    "creditLineLimit": 0,
+    "currentBalance": 0,
+    "invoiceTerms": "I",
+    "locations": [
+     {
+      "address": "12 rue des Tilleuls",
+      "city": "LOMME",
+      "zipCode": "59160",
+      "country": "FR",
+      "name": "12 rue des Tilleuls",
+      "shippingAddress": true,
+      "invoiceAddress": true
+     }
+    ],
+    "contactInformation": [],
+    "businessPartnerType": "CO",
+    "consentPaperInfo": false,
+    "isCustomer": true,
+    "isVendor": false,
+    "uniqueCreditNote": true,
+    "vendorBlocking": false,
+    "purchaseOrderBlocking": false,
+    "goodsReceiptBlocking": false,
+    "purchaseInvoiceBlocking": false,
+    "paymentOutBlocking": false,
+    "customerBlocking": false,
+    "transactionMinimumAmt": 0,
+    "loyaltySubscriptions": [],
+    "phmdfMandservicecode": false
+   }
+  ],
+  "response": {
+   "data": {
+    "request": {
+     "id": "BEC45287B0AB44A890F9EE2D49D3E724"
+    }
+   },
+   "links": {
+    "href": "https://presalesfr.prs.cloud.openbravo.com:443/openbravo/ws/org.openbravo.api.StatusService/BEC45287B0AB44A890F9EE2D49D3E724"
+   }
+  },
+  "runId": "52718005672"
  }
 }
