@@ -580,7 +580,7 @@
   "runId": "52728260360"
  },
  "status": {
-  "at": "2026-12-30T10:11:30+00:00",
+  "at": "2026-12-30T10:11:57+00:00",
   "http": 200,
   "url": "/ws/org.openbravo.api.ExportService/Order/byDocumentNo?documentNo=SM2-STORE1-26000094",
   "response": {
