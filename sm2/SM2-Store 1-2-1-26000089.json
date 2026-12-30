@@ -57,5 +57,537 @@
    }
   },
   "runId": "52713038104"
+ },
+ "send": {
+  "at": "2026-12-30T08:35:56+00:00",
+  "nonce": "1848A8547215",
+  "http": 200,
+  "request": {
+   "messageId": "D9C65221B8F582BD1426794497111870",
+   "posTerminal": "SM2-1",
+   "channel": "External",
+   "data": [
+    {
+     "documentNo": "SM2-Store 1-2-1-26000089",
+     "orderDate": "2026-12-30",
+     "pOSSBusinessDate": "2026-12-30",
+     "orderReference": "PRJ-Store 1-2-1-26-0089",
+     "description": "Projet cuisine PRJ-Store 1-2-1-26-0089 - M. Martin - 59000 LILLE - acompte 30 % à la commande, solde à la pose",
+     "currency": "EUR",
+     "step": "create",
+     "grossAmount": 11041,
+     "netAmount": 9200.82,
+     "businessPartner": "CLI-Store 1-2-1-26-0089",
+     "priceIncludesTax": true,
+     "deliveryReceiptOption": "Print",
+     "obpos2Isdraftorder": false,
+     "lines": [
+      {
+       "lineNo": 10,
+       "product": "SCH-COL-OAK-60",
+       "qty": 1,
+       "grossAmount": 569,
+       "grossListPrice": 569,
+       "baseGrossUnitPrice": 569,
+       "netAmount": 474.17,
+       "taxAmount": 94.83,
+       "deliveryMode": "PickAndCarry",
+       "taxLines": [
+        {
+         "tax": "TVA 20%",
+         "rate": 20,
+         "netAmount": 474.17,
+         "taxAmount": 94.83
+        }
+       ]
+      },
+      {
+       "lineNo": 20,
+       "product": "SCH-MB2P-OAK-90",
+       "qty": 1,
+       "grossAmount": 339,
+       "grossListPrice": 339,
+       "baseGrossUnitPrice": 339,
+       "netAmount": 282.5,
+       "taxAmount": 56.5,
+       "deliveryMode": "PickAndCarry",
+       "taxLines": [
+        {
+         "tax": "TVA 20%",
+         "rate": 20,
+         "netAmount": 282.5,
+         "taxAmount": 56.5
+        }
+       ]
+      },
+      {
+       "lineNo": 30,
+       "product": "SCH-MBF-OAK-60",
+       "qty": 1,
+       "grossAmount": 249,
+       "grossListPrice": 249,
+       "baseGrossUnitPrice": 249,
+       "netAmount": 207.5,
+       "taxAmount": 41.5,
+       "deliveryMode": "PickAndCarry",
+       "taxLines": [
+        {
+         "tax": "TVA 20%",
+         "rate": 20,
+         "netAmount": 207.5,
+         "taxAmount": 41.5
+        }
+       ]
+      },
+      {
+       "lineNo": 40,
+       "product": "SCH-MBT3-OAK-80",
+       "qty": 1,
+       "grossAmount": 439,
+       "grossListPrice": 439,
+       "baseGrossUnitPrice": 439,
+       "netAmount": 365.83,
+       "taxAmount": 73.17,
+       "deliveryMode": "PickAndCarry",
+       "taxLines": [
+        {
+         "tax": "TVA 20%",
+         "rate": 20,
+         "netAmount": 365.83,
+         "taxAmount": 73.17
+        }
+       ]
+      },
+      {
+       "lineNo": 50,
+       "product": "SCH-MSE-OAK-90",
+       "qty": 1,
+       "grossAmount": 309,
+       "grossListPrice": 309,
+       "baseGrossUnitPrice": 309,
+       "netAmount": 257.5,
+       "taxAmount": 51.5,
+       "deliveryMode": "PickAndCarry",
+       "taxLines": [
+        {
+         "tax": "TVA 20%",
+         "rate": 20,
+         "netAmount": 257.5,
+         "taxAmount": 51.5
+        }
+       ]
+      },
+      {
+       "lineNo": 60,
+       "product": "SCH-MH2P-OAK-90",
+       "qty": 2,
+       "grossAmount": 498,
+       "grossListPrice": 249,
+       "baseGrossUnitPrice": 249,
+       "netAmount": 415,
+       "taxAmount": 83,
+       "deliveryMode": "PickAndCarry",
+       "taxLines": [
+        {
+         "tax": "TVA 20%",
+         "rate": 20,
+         "netAmount": 415,
+         "taxAmount": 83
+        }
+       ]
+      },
+      {
+       "lineNo": 70,
+       "product": "SCH-MH2P-OAK-80",
+       "qty": 1,
+       "grossAmount": 229,
+       "grossListPrice": 229,
+       "baseGrossUnitPrice": 229,
+       "netAmount": 190.83,
+       "taxAmount": 38.17,
+       "deliveryMode": "PickAndCarry",
+       "taxLines": [
+        {
+         "tax": "TVA 20%",
+         "rate": 20,
+         "netAmount": 190.83,
+         "taxAmount": 38.17
+        }
+       ]
+      },
+      {
+       "lineNo": 80,
+       "product": "SCH-MH1P-OAK-60",
+       "qty": 1,
+       "grossAmount": 169,
+       "grossListPrice": 169,
+       "baseGrossUnitPrice": 169,
+       "netAmount": 140.83,
+       "taxAmount": 28.17,
+       "deliveryMode": "PickAndCarry",
+       "taxLines": [
+        {
+         "tax": "TVA 20%",
+         "rate": 20,
+         "netAmount": 140.83,
+         "taxAmount": 28.17
+        }
+       ]
+      },
+      {
+       "lineNo": 90,
+       "product": "SCH-PDT-QTZ-300",
+       "qty": 2,
+       "grossAmount": 2380,
+       "grossListPrice": 1190,
+       "baseGrossUnitPrice": 1190,
+       "netAmount": 1983.33,
+       "taxAmount": 396.67,
+       "deliveryMode": "PickAndCarry",
+       "taxLines": [
+        {
+         "tax": "TVA 20%",
+         "rate": 20,
+         "netAmount": 1983.33,
+         "taxAmount": 396.67
+        }
+       ]
+      },
+      {
+       "lineNo": 100,
+       "product": "SCH-CRED-300",
+       "qty": 2,
+       "grossAmount": 358,
+       "grossListPrice": 179,
+       "baseGrossUnitPrice": 179,
+       "netAmount": 298.33,
+       "taxAmount": 59.67,
+       "deliveryMode": "PickAndCarry",
+       "taxLines": [
+        {
+         "tax": "TVA 20%",
+         "rate": 20,
+         "netAmount": 298.33,
+         "taxAmount": 59.67
+        }
+       ]
+      },
+      {
+       "lineNo": 110,
+       "product": "SCH-PLIN-240",
+       "qty": 2,
+       "grossAmount": 78,
+       "grossListPrice": 39,
+       "baseGrossUnitPrice": 39,
+       "netAmount": 65,
+       "taxAmount": 13,
+       "deliveryMode": "PickAndCarry",
+       "taxLines": [
+        {
+         "tax": "TVA 20%",
+         "rate": 20,
+         "netAmount": 65,
+         "taxAmount": 13
+        }
+       ]
+      },
+      {
+       "lineNo": 120,
+       "product": "SCH-POIG-NOI",
+       "qty": 18,
+       "grossAmount": 252,
+       "grossListPrice": 14,
+       "baseGrossUnitPrice": 14,
+       "netAmount": 210,
+       "taxAmount": 42,
+       "deliveryMode": "PickAndCarry",
+       "taxLines": [
+        {
+         "tax": "TVA 20%",
+         "rate": 20,
+         "netAmount": 210,
+         "taxAmount": 42
+        }
+       ]
+      },
+      {
+       "lineNo": 130,
+       "product": "SCH-EVI-1B",
+       "qty": 1,
+       "grossAmount": 189,
+       "grossListPrice": 189,
+       "baseGrossUnitPrice": 189,
+       "netAmount": 157.5,
+       "taxAmount": 31.5,
+       "deliveryMode": "PickAndCarry",
+       "taxLines": [
+        {
+         "tax": "TVA 20%",
+         "rate": 20,
+         "netAmount": 157.5,
+         "taxAmount": 31.5
+        }
+       ]
+      },
+      {
+       "lineNo": 140,
+       "product": "SCH-MIT-DCH",
+       "qty": 1,
+       "grossAmount": 159,
+       "grossListPrice": 159,
+       "baseGrossUnitPrice": 159,
+       "netAmount": 132.5,
+       "taxAmount": 26.5,
+       "deliveryMode": "PickAndCarry",
+       "taxLines": [
+        {
+         "tax": "TVA 20%",
+         "rate": 20,
+         "netAmount": 132.5,
+         "taxAmount": 26.5
+        }
+       ]
+      },
+      {
+       "lineNo": 150,
+       "product": "SCH-LED-SM",
+       "qty": 4,
+       "grossAmount": 316,
+       "grossListPrice": 79,
+       "baseGrossUnitPrice": 79,
+       "netAmount": 263.33,
+       "taxAmount": 52.67,
+       "deliveryMode": "PickAndCarry",
+       "taxLines": [
+        {
+         "tax": "TVA 20%",
+         "rate": 20,
+         "netAmount": 263.33,
+         "taxAmount": 52.67
+        }
+       ]
+      },
+      {
+       "lineNo": 160,
+       "product": "SCH-EM-LVV",
+       "qty": 1,
+       "grossAmount": 649,
+       "grossListPrice": 649,
+       "baseGrossUnitPrice": 649,
+       "netAmount": 540.83,
+       "taxAmount": 108.17,
+       "deliveryMode": "PickAndCarry",
+       "taxLines": [
+        {
+         "tax": "TVA 20%",
+         "rate": 20,
+         "netAmount": 540.83,
+         "taxAmount": 108.17
+        }
+       ]
+      },
+      {
+       "lineNo": 170,
+       "product": "SCH-EM-HOTTE",
+       "qty": 1,
+       "grossAmount": 399,
+       "grossListPrice": 399,
+       "baseGrossUnitPrice": 399,
+       "netAmount": 332.5,
+       "taxAmount": 66.5,
+       "deliveryMode": "PickAndCarry",
+       "taxLines": [
+        {
+         "tax": "TVA 20%",
+         "rate": 20,
+         "netAmount": 332.5,
+         "taxAmount": 66.5
+        }
+       ]
+      },
+      {
+       "lineNo": 180,
+       "product": "SCH-EM-FOUR",
+       "qty": 1,
+       "grossAmount": 699,
+       "grossListPrice": 699,
+       "baseGrossUnitPrice": 699,
+       "netAmount": 582.5,
+       "taxAmount": 116.5,
+       "deliveryMode": "PickAndCarry",
+       "taxLines": [
+        {
+         "tax": "TVA 20%",
+         "rate": 20,
+         "netAmount": 582.5,
+         "taxAmount": 116.5
+        }
+       ]
+      },
+      {
+       "lineNo": 190,
+       "product": "SCH-EM-IND",
+       "qty": 1,
+       "grossAmount": 549,
+       "grossListPrice": 549,
+       "baseGrossUnitPrice": 549,
+       "netAmount": 457.5,
+       "taxAmount": 91.5,
+       "deliveryMode": "PickAndCarry",
+       "taxLines": [
+        {
+         "tax": "TVA 20%",
+         "rate": 20,
+         "netAmount": 457.5,
+         "taxAmount": 91.5
+        }
+       ]
+      },
+      {
+       "lineNo": 200,
+       "product": "SCH-EM-REF",
+       "qty": 1,
+       "grossAmount": 899,
+       "grossListPrice": 899,
+       "baseGrossUnitPrice": 899,
+       "netAmount": 749.17,
+       "taxAmount": 149.83,
+       "deliveryMode": "PickAndCarry",
+       "taxLines": [
+        {
+         "tax": "TVA 20%",
+         "rate": 20,
+         "netAmount": 749.17,
+         "taxAmount": 149.83
+        }
+       ]
+      },
+      {
+       "lineNo": 210,
+       "product": "SCH-SRV-METRE",
+       "qty": 1,
+       "grossAmount": 99,
+       "grossListPrice": 99,
+       "baseGrossUnitPrice": 99,
+       "netAmount": 82.5,
+       "taxAmount": 16.5,
+       "deliveryMode": "PickAndCarry",
+       "taxLines": [
+        {
+         "tax": "TVA 20%",
+         "rate": 20,
+         "netAmount": 82.5,
+         "taxAmount": 16.5
+        }
+       ]
+      },
+      {
+       "lineNo": 220,
+       "product": "SCH-SRV-LIV",
+       "qty": 1,
+       "grossAmount": 149,
+       "grossListPrice": 149,
+       "baseGrossUnitPrice": 149,
+       "netAmount": 124.17,
+       "taxAmount": 24.83,
+       "deliveryMode": "PickAndCarry",
+       "taxLines": [
+        {
+         "tax": "TVA 20%",
+         "rate": 20,
+         "netAmount": 124.17,
+         "taxAmount": 24.83
+        }
+       ]
+      },
+      {
+       "lineNo": 230,
+       "product": "SCH-SRV-POSE",
+       "qty": 9,
+       "grossAmount": 621,
+       "grossListPrice": 69,
+       "baseGrossUnitPrice": 69,
+       "netAmount": 517.5,
+       "taxAmount": 103.5,
+       "deliveryMode": "PickAndCarry",
+       "taxLines": [
+        {
+         "tax": "TVA 20%",
+         "rate": 20,
+         "netAmount": 517.5,
+         "taxAmount": 103.5
+        }
+       ]
+      },
+      {
+       "lineNo": 240,
+       "product": "SCH-SRV-PDT",
+       "qty": 1,
+       "grossAmount": 149,
+       "grossListPrice": 149,
+       "baseGrossUnitPrice": 149,
+       "netAmount": 124.17,
+       "taxAmount": 24.83,
+       "deliveryMode": "PickAndCarry",
+       "taxLines": [
+        {
+         "tax": "TVA 20%",
+         "rate": 20,
+         "netAmount": 124.17,
+         "taxAmount": 24.83
+        }
+       ]
+      },
+      {
+       "lineNo": 250,
+       "product": "SCH-SRV-RAC",
+       "qty": 5,
+       "grossAmount": 295,
+       "grossListPrice": 59,
+       "baseGrossUnitPrice": 59,
+       "netAmount": 245.83,
+       "taxAmount": 49.17,
+       "deliveryMode": "PickAndCarry",
+       "taxLines": [
+        {
+         "tax": "TVA 20%",
+         "rate": 20,
+         "netAmount": 245.83,
+         "taxAmount": 49.17
+        }
+       ]
+      }
+     ],
+     "taxes": [
+      {
+       "tax": "TVA 20%",
+       "rate": 20,
+       "grossAmount": 11041,
+       "netAmount": 9200.82,
+       "taxAmount": 1840.18
+      }
+     ],
+     "isEditable": false,
+     "allowAddProduct": false,
+     "isCustomerUneditable": true
+    }
+   ]
+  },
+  "response": {
+   "response": {
+    "requestStreamConnectionTime": 1798619756114,
+    "responseDataSentTime": 1798619756115,
+    "requestDataLoadedTime": 1798619756115,
+    "status": 0,
+    "result": "0",
+    "contextInfo": {
+     "userId": "C7CECA873F2E405380261A3B1D337EEC",
+     "roleId": "C48D8E738D0144DD8F4153E581227E0F",
+     "orgId": "AC22B181B38B41B6BB178AA3EF34E9AB",
+     "clientId": "3EE147357B024CAFABD790DE07B007E9"
+    }
+   }
+  },
+  "runId": "52713038104"
  }
 }
