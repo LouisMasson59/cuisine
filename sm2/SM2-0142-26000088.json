@@ -1,11 +1,11 @@
 {
  "docNo": "SM2-0142-26000088",
  "send": {
-  "at": "2026-12-30T09:08:05+00:00",
-  "nonce": "87B3D0DF8B91",
+  "at": "2026-12-30T09:09:05+00:00",
+  "nonce": "8D307626B789",
   "http": 200,
   "request": {
-   "messageId": "B68EC46D9F359417372F38547CD51CBB",
+   "messageId": "17AEAA0CDDF4E40B9EC53D9F0FCDEC38",
    "posTerminal": "SM2-1",
    "channel": "External",
    "data": [
@@ -471,7 +471,6 @@
        "taxAmount": 1463.67
       }
      ],
-     "salesRepresentative": "LEA",
      "obposOldPrepaymentamt": 2634.6,
      "isEditable": false,
      "allowAddProduct": false,
@@ -481,19 +480,20 @@
   },
   "response": {
    "response": {
-    "requestStreamConnectionTime": 1798621684955,
-    "responseDataSentTime": 1798621684956,
-    "requestDataLoadedTime": 1798621684956,
-    "status": -1,
-    "error": {
-     "message": "Value LEA does not resolve to an instance of ADUser",
-     "messageType": "Error",
-     "title": ""
-    },
-    "totalRows": 0
+    "requestStreamConnectionTime": 1798621745556,
+    "responseDataSentTime": 1798621745558,
+    "requestDataLoadedTime": 1798621745558,
+    "status": 0,
+    "result": "0",
+    "contextInfo": {
+     "userId": "C7CECA873F2E405380261A3B1D337EEC",
+     "roleId": "C48D8E738D0144DD8F4153E581227E0F",
+     "orgId": "AC22B181B38B41B6BB178AA3EF34E9AB",
+     "clientId": "3EE147357B024CAFABD790DE07B007E9"
+    }
    }
   },
-  "runId": "52718005672"
+  "runId": "52718131181"
  },
  "watch": {
   "active": false,
