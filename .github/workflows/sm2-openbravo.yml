@@ -23,6 +23,10 @@ on:
         description: "Identifiant d'appel (fourni par le site)"
         required: false
         default: ""
+      customer:
+        description: "Fiche client à créer avant la commande (JSON), pour action=send"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -51,4 +55,5 @@ jobs:
           PAYLOAD: ${{ inputs.payload }}
           MINUTES: ${{ inputs.minutes }}
           NONCE: ${{ inputs.nonce }}
+          CUSTOMER: ${{ inputs.customer }}
         run: python3 sm2_bridge.py
