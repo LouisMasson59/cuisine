@@ -137,7 +137,7 @@ def main():
             last = sig
             print('status', code, item and item.get('docStatus'))
         if item:
-            paid = sum(float(p.get('amount', p.get('paidAmount', 0)) or 0) for p in item.get('payments') or [])
+            paid = sum(float(p.get('paidAmount', p.get('amount', 0)) or 0) for p in item.get('payments') or [] if not p.get('isNettingPayment'))
             if item.get('isCancelled') or paid >= float(item.get('grossAmount') or 0) - 0.005:
                 break  # soldée ou annulée : fin du suivi
         time.sleep(INTERVAL)

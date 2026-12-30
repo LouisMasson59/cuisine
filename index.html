@@ -159,7 +159,7 @@ table.dt code{font-size:11px;color:#475569}
 <body>
 <header class="topbar">
   <div class="brand"><b>SM2</b><span>Gestion commerciale cuisiniste</span></div>
-  <span class="demo-tag">Environnement de démonstration</span><span class="demo-tag" id="m-ver" title="Version du site">v2026-12-30.1046</span>
+  <span class="demo-tag">Environnement de démonstration</span><span class="demo-tag" id="m-ver" title="Version du site">v2026-12-30.1114</span>
   <div class="sp"></div>
   <div class="meta">
     <span>Concession <strong id="m-store">Lille-Lomme · 0142</strong></span>
@@ -351,8 +351,9 @@ table.dt code{font-size:11px;color:#475569}
             <label class="f">Taux de TVA (search key)<input data-s="tax"></label>
             <label class="f">Mode de livraison des lignes<select data-s="delivery"><option>HomeDelivery</option><option>PickupInStore</option><option>PickAndCarry</option></select></label>
             <label class="f">Justificatif<select data-s="receipt"><option>Print</option><option>Email</option><option>Email and Print</option><option>None</option></select></label>
-            <label class="f">État à l'arrivée en caisse<select data-s="draft"><option value="1">Brouillon, non soldée (obpos2Isdraftorder)</option><option value="0">Commande non brouillon</option></select></label>
-            <label class="f">Verrouiller la commande en caisse<select data-s="lock"><option value="1">Oui (isEditable / allowAddProduct = false)</option><option value="0">Non</option></select></label>
+            <label class="f">État à l'arrivée en caisse<select data-s="draft"><option value="0">Commande non brouillon (recommandé)</option><option value="1">Brouillon (obpos2Isdraftorder)</option></select></label>
+            <label class="f">Acompte : champs de prépaiement explicites<select data-s="prepay"><option value="1">Oui (entête obposPrepayment… + lignes obrdmAmttoprepay)</option><option value="0">Non (obposOldPrepaymentamt seul)</option></select></label>
+            <label class="f">Verrouiller la commande en caisse<select data-s="lock"><option value="0">Non (recommandé : la caisse calcule l'acompte)</option><option value="1">Oui (isEditable / allowAddProduct = false, pas d'acompte)</option></select></label>
             <label class="f">Code magasin (numérotation)<input data-s="store"></label>
             <label class="f">URL de la caisse (bouton Encaisser)<input data-s="pos" placeholder="https://serveur/openbravo/web/pos/"></label>
           </div>
@@ -746,10 +747,11 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;
 function toast(m, ms = 2800) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), ms); }
 
 /* ---------------- Paramètres ---------------- */
-const DEF_SET = {mode:'github', repo:'', ghtoken:'', workflow:'sm2-openbravo.yml', ref:'main', base:'', user:'', pwd:'', terminal:'SM2-0001', bp:'', rep:'', tax:'TVA normale', delivery:'HomeDelivery', mkcust:'1', draft:'1', client:'', bpcat:'Customer', deposit:'30', cfg:2, receipt:'Print', lock:'1', store:'0142', pos:''};
+const DEF_SET = {mode:'github', repo:'', ghtoken:'', workflow:'sm2-openbravo.yml', ref:'main', base:'', user:'', pwd:'', terminal:'SM2-0001', bp:'', rep:'', tax:'TVA normale', delivery:'HomeDelivery', mkcust:'1', draft:'0', prepay:'1', client:'', bpcat:'Customer', deposit:'30', cfg:3, receipt:'Print', lock:'0', store:'0142', pos:''};
 let S = Object.assign({}, DEF_SET, load(LS.set, {}));
 if (!['sim', 'direct', 'github'].includes(S.mode)) S.mode = 'github';
 if ((S.cfg || 1) < 2) { S.delivery = 'HomeDelivery'; S.cfg = 2; save(LS.set, S); }
+if (S.cfg < 3) { S.lock = '0'; S.draft = '0'; S.cfg = 3; save(LS.set, S); }
 
 /* ---------------- Catalogue ---------------- */
 const FUR = Object.fromEntries(CAT.furniture.map(f => [f.key, f]));
@@ -951,7 +953,14 @@ function buildPayload(messageId) {
   };
   if (S.receipt.startsWith('Email')) o.deliveryReceiptDestination = cl.mail;
   if (S.rep) o.salesRepresentative = S.rep;
-  if (S.delivery !== 'PickAndCarry' && +S.deposit > 0) o.obposOldPrepaymentamt = r2(c.gross * +S.deposit / 100);
+  if (S.delivery !== 'PickAndCarry' && +S.deposit > 0) {
+    const pct = +S.deposit / 100;
+    if (S.prepay === '1') {
+      lines.forEach(l => { l.obrdmAmttoprepay = r2(l.grossAmount * pct); });
+      const dep = r2(lines.reduce((s, l) => s + l.obrdmAmttoprepay, 0));
+      Object.assign(o, {obposOldPrepaymentamt:dep, obposPrepaymentamt:dep, obposPrepaymentlimitamt:dep, obposPrepaymentlaylimitamt:dep});
+    } else o.obposOldPrepaymentamt = r2(c.gross * pct);
+  }
   if (lock) Object.assign(o, {isEditable:false, allowAddProduct:false, isCustomerUneditable:true});
   return {messageId, posTerminal:S.terminal, channel:'External', data:[o]};
 }
@@ -1147,7 +1156,7 @@ async function refreshStatus(docNo = P.docNo, quiet = false) {
 function applyStatus(o, ok, res, http, at) {
   const d = ok && res && res.data && res.data[0];
   if (d) {
-    const pays = (d.payments || []).map(p => ({name:p.name || (p.paymentMethod && p.paymentMethod.description) || p.paymentType, type:p.paymentType, amount:+(p.amount ?? p.paidAmount ?? 0), date:p.paymentDate || p.creationDate}));
+    const pays = (d.payments || []).filter(p => !p.isNettingPayment).map(p => ({name:p.name || (p.paymentMethod && p.paymentMethod.description) || p.paymentType, type:p.paymentType, amount:+(p.paidAmount ?? p.amount ?? 0), date:p.paymentDate || p.creationDate}));
     const paid = r2(pays.reduce((s, p) => s + p.amount, 0));
     o.status = {found:true, docStatus:d.docStatus, gross:d.grossAmount, paid, rest:r2(d.grossAmount - paid), pays, isCancelled:d.isCancelled, isDelivered:d.isDelivered, terminal:d.touchpoint || d.terminal, readAt:at};
   } else {
@@ -1170,7 +1179,7 @@ function renderCommande() {
   $('#cmd-empty').style.display = validated ? 'none' : ''; $('#cmd-body').style.display = validated ? '' : 'none';
   if (!validated) return;
   const s = o && o.status, isSent = !!(o && o.sentAt);
-  const gross = isSent ? o.gross : c.gross;
+  const gross = s && s.found ? s.gross : (isSent ? o.gross : c.gross);
   const steps = [['Devis validé', true], ['Transmise à la caisse', isSent], ['Intégrée dans Openbravo', !!(s && s.found)], ['Acompte encaissé', !!(s && s.paid > 0)], ['Soldée', !!(s && s.found && s.paid >= s.gross - 0.005)]];
   const curIdx = steps.findIndex(x => !x[1]);
   $('#timeline').innerHTML = steps.map(([l, ok], i) => `<div class="step ${ok ? 'ok' : (i === curIdx ? 'cur' : '')}"><span class="dot">${ok ? '✓' : i + 1}</span><div>${l}</div></div>`).join('');
@@ -1189,7 +1198,7 @@ function renderCommande() {
     : !s.found ? `<div class="banner warn">Commande pas encore visible via l'API (dernière réponse : HTTP ${esc(s.err)}).${Date.now() - new Date(o.sentAt).getTime() > 60000 ? ' Au-delà d\'une minute, l\'import a probablement échoué côté Openbravo : voir l\'erreur dans la file d\'import du back-office (Import Entry).' : ' Intégration en cours…'}</div>`
     : `<div class="banner ${col === 'green' ? 'ok' : 'info'}">Statut SM2 : <b>${lab}</b> · statut Openbravo : ${DOCST[s.docStatus] || esc(s.docStatus)}${s.isDelivered ? ' · livrée' : ''}</div>`;
   const paid = s && s.found ? s.paid : 0, rest = r2(gross - paid);
-  $('#track-kpis').innerHTML = `<div class="kpi"><small>Total TTC</small><b>${eur(gross)}</b></div><div class="kpi"><small>Réglé en caisse</small><b style="color:var(--ok)">${eur(paid)}</b></div><div class="kpi"><small>Reste dû</small><b style="color:${rest > 0 ? 'var(--warn)' : 'var(--ok)'}">${eur(rest)}</b></div>`;
+  $('#track-kpis').innerHTML = `<div class="kpi"><small>Total TTC${s && s.found && Math.abs(s.gross - o.gross) > 0.005 ? ` <span title="Montant envoyé par SM2 : ${eur(o.gross)}">(recalculé en caisse)</span>` : ''}</small><b>${eur(gross)}</b></div><div class="kpi"><small>Réglé en caisse</small><b style="color:var(--ok)">${eur(paid)}</b></div><div class="kpi"><small>Reste dû</small><b style="color:${rest > 0 ? 'var(--warn)' : 'var(--ok)'}">${eur(rest)}</b></div>`;
   const pays = (s && s.pays) || [];
   $('#pay-table').innerHTML = '<tr><th>Date</th><th>Mode de règlement</th><th class="n">Montant</th></tr>' + (pays.length ? pays.map(p => `<tr><td>${p.date ? new Date(p.date).toLocaleString('fr-FR') : '—'}</td><td>${esc(p.name || PT[p.type] || p.type || '—')}${p.type && PT[p.type] && p.name !== PT[p.type] ? ` <span class="hint">(${PT[p.type]})</span>` : ''}</td><td class="n">${eur(p.amount)}</td></tr>`).join('') : '<tr><td colspan="3" class="hint">Aucun règlement reçu pour le moment.</td></tr>');
   const w = o.gh && o.gh.watch, wa = S.mode === 'github' && w && w.active && new Date(w.until) > new Date();
@@ -1201,7 +1210,7 @@ function renderOrders() {
   const rows = Object.values(ORD).filter(o => o.sentAt).sort((a, b) => b.sentAt.localeCompare(a.sentAt));
   $('#orders').innerHTML = '<tr><th>N° commande</th><th>Projet</th><th>Client</th><th>Date</th><th class="n">Total TTC</th><th class="n">Réglé</th><th class="n">Reste dû</th><th>Statut</th><th></th></tr>' + (rows.map(o => {
     const [l, c] = sm2Status(o), s = o.status || {};
-    return `<tr><td class="mono">${o.docNo}</td><td class="mono">${o.project}</td><td>${esc(o.client)}</td><td>${new Date(o.sentAt).toLocaleDateString('fr-FR')}</td><td class="n">${eur(o.gross)}</td><td class="n">${s.found ? eur(s.paid) : '—'}</td><td class="n">${s.found ? eur(s.rest) : '—'}</td><td><span class="badge ${c}">${l}</span></td><td><button class="btn link" data-refresh="${o.docNo}">actualiser</button></td></tr>`;
+    return `<tr><td class="mono">${o.docNo}</td><td class="mono">${o.project}</td><td>${esc(o.client)}</td><td>${new Date(o.sentAt).toLocaleDateString('fr-FR')}</td><td class="n">${eur(s.found ? s.gross : o.gross)}</td><td class="n">${s.found ? eur(s.paid) : '—'}</td><td class="n">${s.found ? eur(s.rest) : '—'}</td><td><span class="badge ${c}">${l}</span></td><td><button class="btn link" data-refresh="${o.docNo}">actualiser</button></td></tr>`;
   }).join('') || '<tr><td colspan="9" class="empty">Aucune commande transmise depuis ce poste.</td></tr>');
 }
 
