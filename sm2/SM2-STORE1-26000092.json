@@ -1,0 +1,61 @@
+{
+ "docNo": "SM2-STORE1-26000092",
+ "customer": {
+  "at": "2026-12-30T09:51:56+00:00",
+  "nonce": "ACFB95BA98C2",
+  "http": 202,
+  "request": [
+   {
+    "client": "",
+    "organization": "*",
+    "searchKey": "CLI-STORE1-26-0092",
+    "commercialName": "MASSON Louis",
+    "bpCategory": "Customer",
+    "isTaxExempt": false,
+    "language": "English (USA)",
+    "currency": "EUR",
+    "customerConsent": false,
+    "creditLineLimit": 0,
+    "currentBalance": 0,
+    "invoiceTerms": "I",
+    "locations": [
+     {
+      "address": "66 rue Cabanis",
+      "city": "LILLE",
+      "zipCode": "59800",
+      "country": "FR",
+      "name": "66 rue Cabanis",
+      "shippingAddress": true,
+      "invoiceAddress": true
+     }
+    ],
+    "contactInformation": [],
+    "businessPartnerType": "CO",
+    "consentPaperInfo": false,
+    "isCustomer": true,
+    "isVendor": false,
+    "uniqueCreditNote": true,
+    "vendorBlocking": false,
+    "purchaseOrderBlocking": false,
+    "goodsReceiptBlocking": false,
+    "purchaseInvoiceBlocking": false,
+    "paymentOutBlocking": false,
+    "customerBlocking": false,
+    "transactionMinimumAmt": 0,
+    "loyaltySubscriptions": [],
+    "phmdfMandservicecode": false
+   }
+  ],
+  "response": {
+   "data": {
+    "request": {
+     "id": "1351CF57446D4C93A4EF14447ACEA672"
+    }
+   },
+   "links": {
+    "href": "https://presalesfr.prs.cloud.openbravo.com:443/openbravo/ws/org.openbravo.api.StatusService/1351CF57446D4C93A4EF14447ACEA672"
+   }
+  },
+  "runId": "52725037532"
+ }
+}
